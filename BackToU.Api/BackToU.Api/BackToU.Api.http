@@ -1,0 +1,6 @@
+@BackToU.Api_HostAddress = http://localhost:5156
+
+GET {{BackToU.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
