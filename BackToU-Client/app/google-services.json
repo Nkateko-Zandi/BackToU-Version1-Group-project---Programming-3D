@@ -1,0 +1,35 @@
+{
+  "_comment": "PLACEHOLDER FILE - replace with the real google-services.json from your Firebase console before running the app. Project Settings > General > Your apps > Android app (package com.emerispretoria.backtou) > google-services.json. Keep the applicationId in app/build.gradle.kts in sync with 'package_name' below.",
+  "project_info": {
+    "project_number": "000000000000",
+    "project_id": "backtou-placeholder",
+    "storage_bucket": "backtou-placeholder.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:000000000000:android:0000000000000000000000",
+        "android_client_info": {
+          "package_name": "com.emerispretoria.backtou"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "000000000000-placeholder.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "REPLACE_WITH_REAL_API_KEY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
