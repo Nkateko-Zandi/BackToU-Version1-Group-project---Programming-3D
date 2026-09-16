@@ -1,4 +1,4 @@
-package com.emerispretoria.backtou
+package com.emerispretoria.backtou.ui
 
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
