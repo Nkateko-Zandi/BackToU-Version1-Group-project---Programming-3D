@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="backtou_primary">#5C8CD9</color>
+    <color name="backtou_primary_dark">#1E5AA8</color>
+    <color name="backtou_primary_light">#8FB3EA</color>
+    <color name="backtou_accent">#F2A93B</color>
+    <color name="backtou_success">#3FBE76</color>
+    <color name="backtou_error">#E77373</color>
+
+    <color name="backtou_background">#12151B</color>
+    <color name="backtou_surface">#1B1F27</color>
+    <color name="backtou_on_primary">#0A0E14</color>
+    <color name="backtou_on_surface">#F2F4F8</color>
+    <color name="backtou_on_surface_muted">#9AA3B2</color>
+    <color name="backtou_outline">#2C323D</color>
+</resources>
