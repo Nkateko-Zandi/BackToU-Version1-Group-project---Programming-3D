@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/backtou_background"
+    tools:context=".ui.settings.SettingsFragment">
+
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbarSettings"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:background="@color/backtou_primary"
+        android:titleTextColor="@color/white"
+        app:title="@string/settings_title" />
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginTop="?attr/actionBarSize">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingBottom="@dimen/spacing_xl">
+
+            <ProgressBar
+                android:id="@+id/progressSettings"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_marginTop="@dimen/spacing_lg" />
+
+            <!-- Account -->
+            <TextView
+                style="@style/TextLabel.SectionHeader"
+                android:text="@string/settings_section_account" />
+
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Card.Settings">
+                <LinearLayout
+                    android:id="@+id/rowViewProfile"
+                    style="@style/Row.Settings.Clickable">
+
+                    <ImageView
+                        style="@style/Icon.Settings"
+                        android:src="@drawable/ic_person" />
+
+                    <TextView
+                        style="@style/TextLabel.RowTitle"
+                        android:text="@string/settings_view_profile" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Preferences -->
+            <TextView
+                style="@style/TextLabel.SectionHeader"
+                android:text="@string/settings_section_preferences" />
+
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Card.Settings">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <LinearLayout style="@style/Row.Settings">
+                        <TextView
+                            style="@style/TextLabel.RowTitle"
+                            android:text="@string/settings_language" />
+
+                        <Spinner
+                            android:id="@+id/spinnerLanguage"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:entries="@array/language_options"
+                            android:minWidth="140dp" />
+                    </LinearLayout>
+
+                    <View style="@style/Divider.Settings" />
+
+                    <LinearLayout style="@style/Row.Settings">
+                        <TextView
+                            style="@style/TextLabel.RowTitle"
+                            android:text="@string/settings_theme" />
+
+                        <Spinner
+                            android:id="@+id/spinnerTheme"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:entries="@array/theme_options"
+                            android:minWidth="140dp" />
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Security -->
+            <TextView
+                style="@style/TextLabel.SectionHeader"
+                android:text="@string/settings_section_security" />
+
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Card.Settings">
+                <LinearLayout style="@style/Row.Settings">
+                    <TextView
+                        style="@style/TextLabel.RowTitle"
+                        android:text="@string/settings_biometric" />
+
+                    <com.google.android.material.switchmaterial.SwitchMaterial
+                        android:id="@+id/switchBiometric"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <TextView
+                android:id="@+id/textBiometricUnavailable"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/spacing_md"
+                android:layout_marginTop="@dimen/spacing_xs"
+                android:text="@string/settings_biometric_unavailable"
+                android:textColor="@color/backtou_error"
+                android:textSize="12sp"
+                android:visibility="gone"
+                tools:visibility="visible" />
+
+            <!-- Notifications -->
+            <TextView
+                style="@style/TextLabel.SectionHeader"
+                android:text="@string/settings_section_notifications" />
+
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Card.Settings">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <LinearLayout style="@style/Row.Settings">
+                        <TextView
+                            style="@style/TextLabel.RowTitle"
+                            android:text="@string/settings_notifications_enabled" />
+
+                        <com.google.android.material.switchmaterial.SwitchMaterial
+                            android:id="@+id/switchNotifications"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content" />
+                    </LinearLayout>
+
+                    <View style="@style/Divider.Settings" />
+
+                    <LinearLayout style="@style/Row.Settings">
+                        <TextView
+                            style="@style/TextLabel.RowTitle"
+                            android:text="@string/settings_notifications_lost_alerts" />
+
+                        <com.google.android.material.switchmaterial.SwitchMaterial
+                            android:id="@+id/switchLostAlerts"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content" />
+                    </LinearLayout>
+
+                    <View style="@style/Divider.Settings" />
+
+                    <LinearLayout style="@style/Row.Settings">
+                        <TextView
+                            style="@style/TextLabel.RowTitle"
+                            android:text="@string/settings_notifications_match_alerts" />
+
+                        <com.google.android.material.switchmaterial.SwitchMaterial
+                            android:id="@+id/switchMatchAlerts"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content" />
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/buttonSaveSettings"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/spacing_md"
+                android:layout_marginTop="@dimen/spacing_lg"
+                android:text="@string/settings_save"
+                android:textAllCaps="false" />
+
+            <!-- About -->
+            <TextView
+                style="@style/TextLabel.SectionHeader"
+                android:text="@string/settings_section_about" />
+
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Card.Settings">
+                <LinearLayout style="@style/Row.Settings">
+                    <TextView
+                        style="@style/TextLabel.RowTitle"
+                        android:text="@string/settings_app_version" />
+
+                    <TextView
+                        android:id="@+id/textAppVersion"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/backtou_on_surface_muted"
+                        tools:text="0.1.0-prototype" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>
