@@ -11,6 +11,8 @@
     <string name="login_error_generic">We couldn\'t sign you in. Please try again.</string>
     <string name="login_error_cancelled">Sign-in was cancelled.</string>
     <string name="login_error_no_network">No internet connection. Connect and try again.</string>
+    <string name="login_error_play_services">Google Play Services is missing or outdated on this device. Update it and try again.</string>
+    <string name="login_error_misconfigured">Sign-in failed (app not registered for Google sign-in on this build). Check logcat BackToU/LoginActivity for the status code.</string>
     <string name="login_terms_notice">By continuing you agree to use BackToU responsibly within your campus community.</string>
 
     <!-- Profile -->

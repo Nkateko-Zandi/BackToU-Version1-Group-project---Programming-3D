@@ -18,6 +18,9 @@ import com.emerispretoria.backtou.util.ViewModelFactory
 import com.google.android.gms.auth.api.signin.GoogleSignIn
 import com.google.android.gms.auth.api.signin.GoogleSignInClient
 import com.google.android.gms.auth.api.signin.GoogleSignInOptions
+import com.google.android.gms.auth.api.signin.GoogleSignInStatusCodes
+import com.google.android.gms.common.ConnectionResult
+import com.google.android.gms.common.GoogleApiAvailability
 import com.google.android.gms.common.api.ApiException
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.GoogleAuthProvider
@@ -82,8 +85,25 @@ class LoginActivity : AppCompatActivity() {
                 Toast.makeText(this, R.string.login_error_no_network, Toast.LENGTH_LONG).show()
                 return@setOnClickListener
             }
+            if (!checkPlayServices()) return@setOnClickListener
             signInLauncher.launch(googleSignInClient.signInIntent)
         }
+    }
+
+    /**
+     * BlueStacks/emulator Play Services can be missing or outdated, which
+     * makes the account picker fail instantly and surface as "cancelled".
+     * Fail fast with the real message instead.
+     */
+    private fun checkPlayServices(): Boolean {
+        val availability = GoogleApiAvailability.getInstance()
+            .isGooglePlayServicesAvailable(this)
+        if (availability != ConnectionResult.SUCCESS) {
+            AppLogger.w(TAG, "Google Play Services unavailable (code=$availability)")
+            Toast.makeText(this, R.string.login_error_play_services, Toast.LENGTH_LONG).show()
+            return false
+        }
+        return true
     }
 
     private fun setupGoogleSignIn() {
@@ -106,8 +126,17 @@ class LoginActivity : AppCompatActivity() {
             AppLogger.i(TAG, "Google sign-in succeeded, exchanging credential with Firebase")
             firebaseSignIn(idToken, account.displayName, account.email)
         } catch (e: ApiException) {
-            AppLogger.w(TAG, "Google sign-in failed or was cancelled (status=${e.statusCode})", e)
-            showError(getString(R.string.login_error_cancelled))
+            // SIGN_IN_CANCELLED (12501) is a genuine user dismiss. Anything
+            // else - most commonly DEVELOPER_ERROR (10) when this machine's
+            // debug SHA-1 isn't registered in Firebase - used to be
+            // misreported as "cancelled", hiding the real cause.
+            AppLogger.w(TAG, "Google sign-in failed (status=${e.statusCode})", e)
+            val message = when (e.statusCode) {
+                GoogleSignInStatusCodes.SIGN_IN_CANCELLED ->
+                    getString(R.string.login_error_cancelled)
+                else -> getString(R.string.login_error_misconfigured)
+            }
+            showError(message)
         }
     }
 

@@ -10,3 +10,9 @@ obj/
 *.nupkg
 *.snupkg
 appsettings.Development.json
+# Android / IntelliJ
+.idea/
+*.iml
+local.properties
+.gradle/
+build/
