@@ -7,7 +7,7 @@ plugins {
 
 android {
     namespace = "com.emerispretoria.backtou"
-    compileSdk = 37
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "com.emerispretoria.backtou"
@@ -26,6 +26,15 @@ android {
             "API_BASE_URL",
             "${project.findProperty("BACKTOU_API_BASE_URL_DEBUG") ?: "\"http://10.0.2.2:5000/\""}"
         )
+    }
+
+    signingConfigs {
+        getByName("debug") {
+            storeFile = file("debug.keystore")
+            storePassword = "android"
+            keyAlias = "androiddebugkey"
+            keyPassword = "android"
+        }
     }
 
     buildTypes {

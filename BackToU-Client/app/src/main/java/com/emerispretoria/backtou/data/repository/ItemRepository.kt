@@ -1,0 +1,148 @@
+package com.emerispretoria.backtou.data.repository
+
+import com.emerispretoria.backtou.data.local.dao.ItemDao
+import com.emerispretoria.backtou.data.local.entity.ItemEntity
+import com.emerispretoria.backtou.data.local.entity.ItemImageEntity
+import com.emerispretoria.backtou.data.remote.ApiService
+import com.emerispretoria.backtou.data.remote.dto.CreateItemRequest
+import com.emerispretoria.backtou.data.remote.dto.ItemDto
+import com.emerispretoria.backtou.data.session.SessionManager
+import com.emerispretoria.backtou.util.AppLogger
+import com.emerispretoria.backtou.util.Resource
+import java.io.IOException
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
+import java.util.TimeZone
+
+/**
+ * Member 2 — wires [ApiService] + [ItemDao] for lost/found reporting.
+ * Offline: saves as PENDING and queues; online: posts to API and caches.
+ */
+class ItemRepository(
+    private val apiService: ApiService,
+    private val itemDao: ItemDao,
+    private val sessionManager: SessionManager
+) {
+
+    suspend fun createItem(
+        type: String,
+        name: String,
+        description: String,
+        categoryId: Int?,
+        locationId: Int?,
+        dateReported: String,
+        timeReported: String? = null,
+        safeCollectionLocation: String? = null,
+        imageUrls: List<String> = emptyList()
+    ): Resource<ItemDto> {
+        val userId = sessionManager.getUserId() ?: 1
+        val nowIso = isoNow()
+
+        // Always write local first for offline support
+        val entity = ItemEntity(
+            localId = 0,
+            id = null,
+            type = type,
+            name = name.trim(),
+            description = description.trim(),
+            categoryId = categoryId,
+            locationId = locationId,
+            dateReported = dateReported,
+            timeReported = timeReported,
+            status = "ACTIVE",
+            createdBy = userId,
+            safeCollectionLocation = safeCollectionLocation,
+            createdAt = nowIso,
+            updatedAt = nowIso,
+            syncStatus = "PENDING"
+        )
+
+        return try {
+            val request = CreateItemRequest(
+                type = type,
+                name = name.trim(),
+                description = description.trim(),
+                categoryId = categoryId,
+                locationId = locationId,
+                dateReported = dateReported,
+                timeReported = timeReported,
+                safeCollectionLocation = safeCollectionLocation
+            )
+            val response = apiService.createItem(request)
+            val body = response.body()
+            if (response.isSuccessful && body != null) {
+                val synced = entity.copy(id = body.id, syncStatus = "SYNCED")
+                val localId = safeInsert(synced)
+                if (imageUrls.isNotEmpty()) {
+                    val imgs = imageUrls.take(3).map {
+                        ItemImageEntity(itemLocalId = localId, remoteId = null, imageUrl = it, uploadedAt = nowIso)
+                    }
+                    itemDao.insertImages(imgs)
+                }
+                AppLogger.i(TAG, "Item created server id=${body.id} type=$type")
+                Resource.Success(body)
+            } else {
+                AppLogger.w(TAG, "createItem rejected HTTP ${response.code()}")
+                // Keep PENDING so sync can retry
+                val localId = safeInsert(entity)
+                if (imageUrls.isNotEmpty()) {
+                    itemDao.insertImages(imageUrls.take(3).map {
+                        ItemImageEntity(itemLocalId = localId, remoteId = null, imageUrl = it, uploadedAt = nowIso)
+                    })
+                }
+                Resource.Error("Server rejected item (HTTP ${response.code()}). Saved offline and will retry.")
+            }
+        } catch (io: IOException) {
+            AppLogger.w(TAG, "createItem offline, queuing PENDING", io)
+            val localId = safeInsert(entity)
+            if (imageUrls.isNotEmpty()) {
+                itemDao.insertImages(imageUrls.take(3).map {
+                    ItemImageEntity(itemLocalId = localId, remoteId = null, imageUrl = it, uploadedAt = nowIso)
+                })
+            }
+            Resource.Success(
+                ItemDto(
+                    id = localId.toInt(),
+                    type = type,
+                    name = name.trim(),
+                    description = description.trim(),
+                    categoryId = categoryId,
+                    locationId = locationId,
+                    dateReported = dateReported,
+                    timeReported = timeReported,
+                    status = "ACTIVE",
+                    createdBy = userId,
+                    safeCollectionLocation = safeCollectionLocation,
+                    images = imageUrls.take(3)
+                ),
+                fromCache = true
+            )
+        } catch (t: Throwable) {
+            AppLogger.e(TAG, "createItem failed", t)
+            Resource.Error("Couldn't create item: ${t.message}")
+        }
+    }
+
+    suspend fun getPendingCount(): Int = itemDao.getPendingSyncItems().size
+
+    private suspend fun safeInsert(entity: ItemEntity): Long {
+        return try {
+            itemDao.insertItem(entity)
+        } catch (e: Exception) {
+            if (e.message?.contains("FOREIGN KEY", ignoreCase = true) == true) {
+                AppLogger.w(TAG, "FK failed for categoryId=${entity.categoryId} createdBy=${entity.createdBy}, retrying with null FKs", e)
+                // Retry without FKs so offline queue never blocks — server is source of truth
+                itemDao.insertItem(entity.copy(categoryId = null, locationId = null))
+            } else throw e
+        }
+    }
+
+    private fun isoNow(): String {
+        val sdf = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss'Z'", Locale.US)
+        sdf.timeZone = TimeZone.getTimeZone("UTC")
+        return sdf.format(Date())
+    }
+
+    companion object { private const val TAG = "ItemRepository" }
+}

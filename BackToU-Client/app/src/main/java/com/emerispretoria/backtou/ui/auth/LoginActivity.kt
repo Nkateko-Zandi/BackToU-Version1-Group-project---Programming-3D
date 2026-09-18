@@ -1,15 +1,199 @@
 package com.emerispretoria.backtou.ui.auth
 
+import android.content.Intent
 import android.os.Bundle
-import androidx.activity.enableEdgeToEdge
+import android.widget.Toast
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
+import androidx.lifecycle.ViewModelProvider
+import com.emerispretoria.backtou.BackToUApplication
 import com.emerispretoria.backtou.R
+import com.emerispretoria.backtou.data.repository.AuthRepository
+import com.emerispretoria.backtou.databinding.ActivityLoginBinding
+import com.emerispretoria.backtou.ui.main.MainActivity
+import com.emerispretoria.backtou.util.AppLogger
+import com.emerispretoria.backtou.util.NetworkUtils
+import com.emerispretoria.backtou.util.Resource
+import com.emerispretoria.backtou.util.ViewModelFactory
+import com.google.android.gms.auth.api.signin.GoogleSignIn
+import com.google.android.gms.auth.api.signin.GoogleSignInClient
+import com.google.android.gms.auth.api.signin.GoogleSignInOptions
+import com.google.android.gms.auth.api.signin.GoogleSignInStatusCodes
+import com.google.android.gms.common.ConnectionResult
+import com.google.android.gms.common.GoogleApiAvailability
+import com.google.android.gms.common.api.ApiException
+import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.auth.GoogleAuthProvider
 
+/**
+ * App entry point. Implements the "user must be able to register and log
+ * in to the app using single sign-on (SSO)" requirement via Google
+ * Sign-In + Firebase Authentication:
+ *
+ * 1. Google Sign-In returns an ID token for the chosen Google account.
+ * 2. Firebase Auth exchanges it for a [com.google.firebase.auth.FirebaseUser]
+ *    (this is what gives us "SSO" rather than a bare OAuth token).
+ * 3. [AuthViewModel] hands the same ID token to the custom REST API so the
+ *    backend can verify it and return/create the matching `Users` row -
+ *    per the Part 1 design, the app never talks to the database directly.
+ *
+ * A returning user with a saved session skips straight to [MainActivity].
+ */
 class LoginActivity : AppCompatActivity() {
+
+    private lateinit var binding: ActivityLoginBinding
+    private lateinit var googleSignInClient: GoogleSignInClient
+    private lateinit var authViewModel: AuthViewModel
+    private val firebaseAuth: FirebaseAuth by lazy { FirebaseAuth.getInstance() }
+
+    private val signInLauncher = registerForActivityResult(
+        ActivityResultContracts.StartActivityForResult()
+    ) { result ->
+        val task = GoogleSignIn.getSignedInAccountFromIntent(result.data)
+        handleGoogleSignInResult(task)
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
-        setContentView(R.layout.activity_login)
+        binding = ActivityLoginBinding.inflate(layoutInflater)
+        setContentView(binding.root)
+        AppLogger.i(TAG, "LoginActivity onCreate")
 
+        val app = application as BackToUApplication
+        val authRepository = AuthRepository(
+            apiService = app.apiService,
+            userDao = app.database.userDao(),
+            sessionManager = app.sessionManager
+        )
+        authViewModel = ViewModelProvider(
+            this,
+            ViewModelFactory { AuthViewModel(authRepository) }
+        )[AuthViewModel::class.java]
+
+        if (authViewModel.isAlreadyLoggedIn()) {
+            AppLogger.i(TAG, "Existing session found, skipping straight to MainActivity")
+            goToMain()
+            return
+        }
+
+        setupGoogleSignIn()
+        observeLoginState()
+
+        binding.buttonGoogleSignIn.setOnClickListener {
+            AppLogger.d(TAG, "Sign-in with Google tapped")
+            if (!NetworkUtils.isOnline(this)) {
+                Toast.makeText(this, R.string.login_error_no_network, Toast.LENGTH_LONG).show()
+                return@setOnClickListener
+            }
+            if (!checkPlayServices()) return@setOnClickListener
+            signInLauncher.launch(googleSignInClient.signInIntent)
+        }
+    }
+
+    /**
+     * BlueStacks/emulator Play Services can be missing or outdated, which
+     * makes the account picker fail instantly and surface as "cancelled".
+     * Fail fast with the real message instead.
+     */
+    private fun checkPlayServices(): Boolean {
+        val availability = GoogleApiAvailability.getInstance()
+            .isGooglePlayServicesAvailable(this)
+        if (availability != ConnectionResult.SUCCESS) {
+            AppLogger.w(TAG, "Google Play Services unavailable (code=$availability)")
+            Toast.makeText(this, R.string.login_error_play_services, Toast.LENGTH_LONG).show()
+            return false
+        }
+        return true
+    }
+
+    private fun setupGoogleSignIn() {
+        val gso = GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN)
+            .requestIdToken(getString(R.string.default_web_client_id))
+            .requestEmail()
+            .build()
+        googleSignInClient = GoogleSignIn.getClient(this, gso)
+    }
+
+    private fun handleGoogleSignInResult(task: com.google.android.gms.tasks.Task<com.google.android.gms.auth.api.signin.GoogleSignInAccount>) {
+        try {
+            val account = task.getResult(ApiException::class.java)
+            val idToken = account.idToken
+            if (idToken == null) {
+                AppLogger.e(TAG, "Google sign-in returned no ID token")
+                showError(getString(R.string.login_error_generic))
+                return
+            }
+            AppLogger.i(TAG, "Google sign-in succeeded, exchanging credential with Firebase")
+            firebaseSignIn(idToken, account.displayName, account.email)
+        } catch (e: ApiException) {
+            // SIGN_IN_CANCELLED (12501) is a genuine user dismiss. Anything
+            // else - most commonly DEVELOPER_ERROR (10) when this machine's
+            // debug SHA-1 isn't registered in Firebase - used to be
+            // misreported as "cancelled", hiding the real cause.
+            AppLogger.w(TAG, "Google sign-in failed (status=${e.statusCode})", e)
+            val message = when (e.statusCode) {
+                GoogleSignInStatusCodes.SIGN_IN_CANCELLED ->
+                    getString(R.string.login_error_cancelled)
+                else -> getString(R.string.login_error_misconfigured)
+            }
+            showError(message)
+        }
+    }
+
+    private fun firebaseSignIn(idToken: String, fallbackName: String?, fallbackEmail: String?) {
+        setLoading(true)
+        val credential = GoogleAuthProvider.getCredential(idToken, null)
+        firebaseAuth.signInWithCredential(credential)
+            .addOnSuccessListener { result ->
+                val firebaseUser = result.user
+                AppLogger.i(TAG, "Firebase sign-in succeeded (uid=${firebaseUser?.uid})")
+                authViewModel.completeLogin(
+                    idToken = idToken,
+                    fullName = firebaseUser?.displayName ?: fallbackName,
+                    email = firebaseUser?.email ?: fallbackEmail
+                )
+            }
+            .addOnFailureListener { exception ->
+                AppLogger.e(TAG, "Firebase sign-in failed", exception)
+                setLoading(false)
+                showError(getString(R.string.login_error_generic))
+            }
+    }
+
+    private fun observeLoginState() {
+        authViewModel.loginState.observe(this) { resource ->
+            when (resource) {
+                is Resource.Loading -> setLoading(true)
+                is Resource.Success -> {
+                    setLoading(false)
+                    AppLogger.i(TAG, "Backend session established, navigating to MainActivity")
+                    goToMain()
+                }
+                is Resource.Error -> {
+                    setLoading(false)
+                    showError(resource.message)
+                }
+            }
+        }
+    }
+
+    private fun setLoading(isLoading: Boolean) {
+        binding.progressSignIn.visibility = if (isLoading) android.view.View.VISIBLE else android.view.View.GONE
+        binding.textSignInStatus.visibility = if (isLoading) android.view.View.VISIBLE else android.view.View.GONE
+        binding.textSignInStatus.text = getString(R.string.login_signing_in)
+        binding.buttonGoogleSignIn.isEnabled = !isLoading
+    }
+
+    private fun showError(message: String) {
+        Toast.makeText(this, message, Toast.LENGTH_LONG).show()
+    }
+
+    private fun goToMain() {
+        startActivity(Intent(this, MainActivity::class.java))
+        finish()
+    }
+
+    companion object {
+        private const val TAG = "LoginActivity"
     }
 }

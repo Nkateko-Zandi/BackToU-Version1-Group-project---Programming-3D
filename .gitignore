@@ -1,0 +1,18 @@
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.cache
+*.dll
+*.exe
+*.pdb
+*.nupkg
+*.snupkg
+appsettings.Development.json
+# Android / IntelliJ
+.idea/
+*.iml
+local.properties
+.gradle/
+build/

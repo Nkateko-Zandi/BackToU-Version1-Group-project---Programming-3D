@@ -1,32 +1,52 @@
 {
-  "_comment": "PLACEHOLDER FILE - replace with the real google-services.json from your Firebase console before running the app. Project Settings > General > Your apps > Android app (package com.emerispretoria.backtou) > google-services.json. Keep the applicationId in app/build.gradle.kts in sync with 'package_name' below.",
   "project_info": {
-    "project_number": "000000000000",
-    "project_id": "backtou-placeholder",
-    "storage_bucket": "backtou-placeholder.appspot.com"
+    "project_number": "612507918919",
+    "project_id": "backtou-e7a3c",
+    "storage_bucket": "backtou-e7a3c.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:000000000000:android:0000000000000000000000",
+        "mobilesdk_app_id": "1:612507918919:android:0f9fd9d76c277708124762",
         "android_client_info": {
           "package_name": "com.emerispretoria.backtou"
         }
       },
       "oauth_client": [
         {
-          "client_id": "000000000000-placeholder.apps.googleusercontent.com",
+          "client_id": "612507918919-bjc5k666cv2a8srsud5tboh6k84gij98.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.emerispretoria.backtou",
+            "certificate_hash": "bf920a26313a836b716f6ceb05359e19876c9c31"
+          }
+        },
+        {
+          "client_id": "612507918919-tp9ld5ll60ain94nn694uocj6nhbkshl.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.emerispretoria.backtou",
+            "certificate_hash": "5cb6b31b618b5d3bb893e67cfa294f7b59f5bbc7"
+          }
+        },
+        {
+          "client_id": "612507918919-rmrsck8l53qp2tq4t0sd8sjvh2nvmrnp.apps.googleusercontent.com",
           "client_type": 3
         }
       ],
       "api_key": [
         {
-          "current_key": "REPLACE_WITH_REAL_API_KEY"
+          "current_key": "AIzaSyAgBwNyar1X0pyNRxSYX1NZED6UJen7G9A"
         }
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "612507918919-rmrsck8l53qp2tq4t0sd8sjvh2nvmrnp.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
         }
       }
     }

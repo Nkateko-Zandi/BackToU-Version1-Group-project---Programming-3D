@@ -21,7 +21,7 @@
     </style>
 
     <!-- Settings screen building blocks -->
-    <style name="TextLabel.SectionHeader">
+    <style name="TextLabel.SectionHeader" parent="">
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
         <item name="android:layout_marginStart">@dimen/spacing_md</item>
@@ -33,7 +33,7 @@
         <item name="android:letterSpacing">0.05</item>
     </style>
 
-    <style name="Card.Settings">
+    <style name="Card.Settings" parent="">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>
         <item name="android:layout_marginHorizontal">@dimen/spacing_md</item>
@@ -41,7 +41,7 @@
         <item name="cardElevation">1dp</item>
     </style>
 
-    <style name="Row.Settings">
+    <style name="Row.Settings" parent="">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>
         <item name="android:orientation">horizontal</item>
@@ -55,14 +55,14 @@
         <item name="android:background">?attr/selectableItemBackground</item>
     </style>
 
-    <style name="Icon.Settings">
+    <style name="Icon.Settings" parent="">
         <item name="android:layout_width">24dp</item>
         <item name="android:layout_height">24dp</item>
         <item name="android:layout_marginEnd">@dimen/spacing_md</item>
         <item name="tint">@color/backtou_primary</item>
     </style>
 
-    <style name="TextLabel.RowTitle">
+    <style name="TextLabel.RowTitle" parent="">
         <item name="android:layout_width">0dp</item>
         <item name="android:layout_height">wrap_content</item>
         <item name="android:layout_weight">1</item>
@@ -70,7 +70,7 @@
         <item name="android:textSize">@dimen/text_subtitle</item>
     </style>
 
-    <style name="Divider.Settings">
+    <style name="Divider.Settings" parent="">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">1dp</item>
         <item name="android:layout_marginStart">@dimen/spacing_md</item>

@@ -17,11 +17,11 @@
         <argument
             android:name="screenTitle"
             app:argType="string"
-            android:defaultValue="@string/nav_home" />
+            android:defaultValue="Home" />
         <argument
             android:name="screenDescription"
             app:argType="string"
-            android:defaultValue="@string/placeholder_home" />
+            android:defaultValue="Home / dashboard will list recent and nearby reports here." />
     </fragment>
 
     <fragment
@@ -32,27 +32,38 @@
         <argument
             android:name="screenTitle"
             app:argType="string"
-            android:defaultValue="@string/nav_search" />
+            android:defaultValue="Search" />
         <argument
             android:name="screenDescription"
             app:argType="string"
-            android:defaultValue="@string/placeholder_search" />
+            android:defaultValue="Item search and filters will live here." />
+    </fragment>
+
+    <!-- Member 2 — Chooser replaces placeholder so Bottom Nav Create shows Lost/Found options -->
+    <fragment
+        android:id="@+id/createReportFragment"
+        android:name="com.emerispretoria.backtou.ui.report.ReportChooserFragment"
+        android:label="Report"
+        tools:layout="@layout/fragment_report_chooser">
+        <action
+            android:id="@+id/action_chooser_to_createReport"
+            app:destination="@id/reportLostFragment" />
+        <action
+            android:id="@+id/action_chooser_to_found"
+            app:destination="@id/reportFoundFragment" />
     </fragment>
 
     <fragment
-        android:id="@+id/createReportFragment"
-        android:name="com.emerispretoria.backtou.ui.placeholder.PlaceholderFragment"
-        android:label="@string/nav_create"
-        tools:layout="@layout/fragment_placeholder">
-        <argument
-            android:name="screenTitle"
-            app:argType="string"
-            android:defaultValue="@string/nav_create" />
-        <argument
-            android:name="screenDescription"
-            app:argType="string"
-            android:defaultValue="@string/placeholder_create" />
-    </fragment>
+        android:id="@+id/reportLostFragment"
+        android:name="com.emerispretoria.backtou.ui.report.ReportLostItemFragment"
+        android:label="Report Lost"
+        tools:layout="@layout/fragment_report_lost_item" />
+
+    <fragment
+        android:id="@+id/reportFoundFragment"
+        android:name="com.emerispretoria.backtou.ui.report.ReportFoundItemFragment"
+        android:label="Report Found"
+        tools:layout="@layout/fragment_report_found_item" />
 
     <fragment
         android:id="@+id/chatFragment"
@@ -62,11 +73,11 @@
         <argument
             android:name="screenTitle"
             app:argType="string"
-            android:defaultValue="@string/nav_chat" />
+            android:defaultValue="Chat" />
         <argument
             android:name="screenDescription"
             app:argType="string"
-            android:defaultValue="@string/placeholder_chat" />
+            android:defaultValue="In-app chat between finders and owners will live here." />
     </fragment>
 
     <!-- Owned by Member 1 (this scope). -->
