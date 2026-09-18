@@ -52,6 +52,15 @@ interface ApiService {
 
     // ---- Lost/Found reporting (Member 2) ----
 
+    @GET("api/items/categories")
+    suspend fun getCategories(): Response<List<com.emerispretoria.backtou.data.remote.dto.CategoryDto>>
+
+    @GET("api/items/locations")
+    suspend fun getLocations(): Response<List<com.emerispretoria.backtou.data.remote.dto.LocationDto>>
+
+    @GET("api/items/campuses")
+    suspend fun getCampuses(): Response<List<com.emerispretoria.backtou.data.remote.dto.CampusDto>>
+
     @GET("api/items")
     suspend fun getItems(): Response<List<ItemDto>>
 
