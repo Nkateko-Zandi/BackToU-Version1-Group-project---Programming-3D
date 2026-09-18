@@ -29,5 +29,7 @@ data class CreateItemRequest(
     @SerializedName("description") val description: String,
     @SerializedName("categoryId") val categoryId: Int?,
     @SerializedName("locationId") val locationId: Int?,
-    @SerializedName("dateReported") val dateReported: String
+    @SerializedName("dateReported") val dateReported: String,
+    @SerializedName("timeReported") val timeReported: String? = null,
+    @SerializedName("safeCollectionLocation") val safeCollectionLocation: String? = null
 )

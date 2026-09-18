@@ -39,20 +39,31 @@
             android:defaultValue="Item search and filters will live here." />
     </fragment>
 
+    <!-- Member 2 — Chooser replaces placeholder so Bottom Nav Create shows Lost/Found options -->
     <fragment
         android:id="@+id/createReportFragment"
-        android:name="com.emerispretoria.backtou.ui.placeholder.PlaceholderFragment"
-        android:label="@string/nav_create"
-        tools:layout="@layout/fragment_placeholder">
-        <argument
-            android:name="screenTitle"
-            app:argType="string"
-            android:defaultValue="Report" />
-        <argument
-            android:name="screenDescription"
-            app:argType="string"
-            android:defaultValue="The lost/found report form will live here." />
+        android:name="com.emerispretoria.backtou.ui.report.ReportChooserFragment"
+        android:label="Report"
+        tools:layout="@layout/fragment_report_chooser">
+        <action
+            android:id="@+id/action_chooser_to_createReport"
+            app:destination="@id/reportLostFragment" />
+        <action
+            android:id="@+id/action_chooser_to_found"
+            app:destination="@id/reportFoundFragment" />
     </fragment>
+
+    <fragment
+        android:id="@+id/reportLostFragment"
+        android:name="com.emerispretoria.backtou.ui.report.ReportLostItemFragment"
+        android:label="Report Lost"
+        tools:layout="@layout/fragment_report_lost_item" />
+
+    <fragment
+        android:id="@+id/reportFoundFragment"
+        android:name="com.emerispretoria.backtou.ui.report.ReportFoundItemFragment"
+        android:label="Report Found"
+        tools:layout="@layout/fragment_report_found_item" />
 
     <fragment
         android:id="@+id/chatFragment"
