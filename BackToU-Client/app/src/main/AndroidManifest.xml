@@ -15,6 +15,7 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.BackToUClient"
+        android:usesCleartextTraffic="true"
         tools:targetApi="31">
 
         <!-- Entry point: decides (via SessionManager) whether to show the

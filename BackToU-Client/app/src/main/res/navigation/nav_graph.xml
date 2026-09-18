@@ -17,11 +17,11 @@
         <argument
             android:name="screenTitle"
             app:argType="string"
-            android:defaultValue="@string/nav_home" />
+            android:defaultValue="Home" />
         <argument
             android:name="screenDescription"
             app:argType="string"
-            android:defaultValue="@string/placeholder_home" />
+            android:defaultValue="Home / dashboard will list recent and nearby reports here." />
     </fragment>
 
     <fragment
@@ -32,11 +32,11 @@
         <argument
             android:name="screenTitle"
             app:argType="string"
-            android:defaultValue="@string/nav_search" />
+            android:defaultValue="Search" />
         <argument
             android:name="screenDescription"
             app:argType="string"
-            android:defaultValue="@string/placeholder_search" />
+            android:defaultValue="Item search and filters will live here." />
     </fragment>
 
     <fragment
@@ -47,11 +47,11 @@
         <argument
             android:name="screenTitle"
             app:argType="string"
-            android:defaultValue="@string/nav_create" />
+            android:defaultValue="Report" />
         <argument
             android:name="screenDescription"
             app:argType="string"
-            android:defaultValue="@string/placeholder_create" />
+            android:defaultValue="The lost/found report form will live here." />
     </fragment>
 
     <fragment
@@ -62,11 +62,11 @@
         <argument
             android:name="screenTitle"
             app:argType="string"
-            android:defaultValue="@string/nav_chat" />
+            android:defaultValue="Chat" />
         <argument
             android:name="screenDescription"
             app:argType="string"
-            android:defaultValue="@string/placeholder_chat" />
+            android:defaultValue="In-app chat between finders and owners will live here." />
     </fragment>
 
     <!-- Owned by Member 1 (this scope). -->
