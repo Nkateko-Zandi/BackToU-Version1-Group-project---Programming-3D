@@ -7,7 +7,7 @@ plugins {
 
 android {
     namespace = "com.emerispretoria.backtou"
-    compileSdk = 37
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "com.emerispretoria.backtou"
