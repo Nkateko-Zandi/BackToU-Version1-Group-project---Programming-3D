@@ -1,0 +1,63 @@
+using Microsoft.EntityFrameworkCore;
+using BackToU.Api.Models;
+
+namespace BackToU.Api.Data
+{
+    public class AppDbContext : DbContext
+    {
+        public AppDbContext(DbContextOptions<AppDbContext> options) : base(options) { }
+
+        public DbSet<Item> Items => Set<Item>();
+        public DbSet<ItemImage> ItemImages => Set<ItemImage>();
+        public DbSet<Category> Categories => Set<Category>();
+        public DbSet<Campus> Campuses => Set<Campus>();
+        public DbSet<Location> Locations => Set<Location>();
+
+        protected override void OnModelCreating(ModelBuilder builder)
+        {
+            base.OnModelCreating(builder);
+
+            builder.Entity<Item>()
+                .HasOne(i => i.Category)
+                .WithMany()
+                .HasForeignKey(i => i.CategoryId)
+                .OnDelete(DeleteBehavior.SetNull);
+
+            builder.Entity<Item>()
+                .HasOne(i => i.Location)
+                .WithMany()
+                .HasForeignKey(i => i.LocationId)
+                .OnDelete(DeleteBehavior.SetNull);
+
+            builder.Entity<ItemImage>()
+                .HasOne(img => img.Item)
+                .WithMany(i => i.Images)
+                .HasForeignKey(img => img.ItemId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            builder.Entity<Location>()
+                .HasOne(l => l.Campus)
+                .WithMany()
+                .HasForeignKey(l => l.CampusId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            builder.Entity<Item>()
+                .HasIndex(i => i.Type);
+
+            builder.Entity<Item>()
+                .HasIndex(i => i.Status);
+
+            builder.Entity<Item>()
+                .HasIndex(i => i.CategoryId);
+
+            builder.Entity<Item>()
+                .HasIndex(i => i.LocationId);
+
+            builder.Entity<Item>()
+                .HasIndex(i => i.CreatedBy);
+
+            builder.Entity<Item>()
+                .HasIndex(i => i.DateReported);
+        }
+    }
+}
