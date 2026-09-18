@@ -56,23 +56,35 @@ namespace BackToU.Api.Controllers
             _logger.LogInformation("POST /api/items - Type: {Type}, Name: {Name}", request.Type, request.Name);
 
             if (string.IsNullOrWhiteSpace(request.Name))
+            {
+                _logger.LogWarning("POST /api/items validation failed: Name missing");
                 return BadRequest(new { message = "Item name is required." });
+            }
 
             if (string.IsNullOrWhiteSpace(request.Type) || (request.Type != "LOST" && request.Type != "FOUND"))
+            {
+                _logger.LogWarning("POST /api/items validation failed: Type invalid {Type}", request.Type);
                 return BadRequest(new { message = "Type must be 'LOST' or 'FOUND'." });
+            }
 
             if (request.CategoryId.HasValue)
             {
                 var catExists = await _db.Categories.AnyAsync(c => c.Id == request.CategoryId.Value);
                 if (!catExists)
+                {
+                    _logger.LogWarning("POST /api/items validation failed: Category {Cat} not found", request.CategoryId);
                     return BadRequest(new { message = $"Category {request.CategoryId} not found." });
+                }
             }
 
             if (request.LocationId.HasValue)
             {
                 var locExists = await _db.Locations.AnyAsync(l => l.Id == request.LocationId.Value);
                 if (!locExists)
+                {
+                    _logger.LogWarning("POST /api/items validation failed: Location {Loc} not found", request.LocationId);
                     return BadRequest(new { message = $"Location {request.LocationId} not found." });
+                }
             }
 
             var item = new Item
