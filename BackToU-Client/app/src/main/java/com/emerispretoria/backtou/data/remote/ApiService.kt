@@ -76,6 +76,9 @@ interface ApiService {
     @DELETE("api/items/{id}")
     suspend fun deleteItem(@Path("id") id: Int): Response<Unit>
 
+    @POST("api/items/{id}/images")
+    suspend fun uploadImage(@Path("id") id: Int, @Body request: Map<String, String>): Response<Unit>
+
     // ---- Browse / search / recovery (Member 3) ----
 
     @GET("api/items/search")

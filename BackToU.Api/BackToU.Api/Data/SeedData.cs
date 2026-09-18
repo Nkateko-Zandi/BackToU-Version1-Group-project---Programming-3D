@@ -27,6 +27,7 @@ public static class SeedData
         db.Locations.AddRange(
             new Location { CampusId = campus.Id, Building = "Main Building" },
             new Location { CampusId = campus.Id, Building = "Library" },
+            new Location { CampusId = campus.Id, Building = "IT Building" },
             new Location { CampusId = campus.Id, Building = "Student Centre" },
             new Location { CampusId = campus.Id, Building = "Cafeteria" },
             new Location { CampusId = campus.Id, Building = "Parking Area" }

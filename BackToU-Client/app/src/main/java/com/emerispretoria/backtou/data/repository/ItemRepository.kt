@@ -79,6 +79,14 @@ class ItemRepository(
                         ItemImageEntity(itemLocalId = localId, remoteId = null, imageUrl = it, uploadedAt = nowIso)
                     }
                     itemDao.insertImages(imgs)
+                    // Upload each photo reference to API (prototype stores URL string)
+                    imageUrls.take(3).forEach { url ->
+                        try {
+                            val up = apiService.uploadImage(body.id, mapOf("imageUrl" to url))
+                            if (up.isSuccessful) AppLogger.d(TAG, "Photo uploaded for ${body.id} url=$url")
+                            else AppLogger.w(TAG, "Photo upload rejected ${up.code()} for ${body.id}")
+                        } catch (e: Exception) { AppLogger.w(TAG, "Photo upload failed for ${body.id}", e) }
+                    }
                 }
                 AppLogger.i(TAG, "Item created server id=${body.id} type=$type")
                 Resource.Success(body)

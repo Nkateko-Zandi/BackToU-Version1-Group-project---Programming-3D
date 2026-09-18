@@ -120,6 +120,8 @@ dependencies {
     implementation(libs.firebase.analytics.ktx)
 
     implementation(libs.play.services.auth)
+    implementation(libs.play.services.location)
+    implementation(libs.osmdroid.android)
     implementation(libs.androidx.security.crypto)
     implementation(libs.glide)
 
