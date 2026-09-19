@@ -89,6 +89,9 @@ class MyReportFragment : Fragment() {
                             updatedAt = ""
                         )
                     }
+                    //Updates the number shown for each status
+                    updateReportCounts()
+
                     //Active reports are displayed by default after the data loads
                     filterReports("ACTIVE")
                 }
@@ -117,6 +120,24 @@ class MyReportFragment : Fragment() {
         reportsAdapter.submitList(filteredReports)
 
         updateSelectedFilter(status)
+    }
+    private fun updateReportCounts(){
+        val activeCount = myReports.count {
+            it.status.equals("ACTIVE", ignoreCase = true)
+        }
+        val claimedCount = myReports.count {
+            it.status.equals("CLAIMED", ignoreCase = true)
+        }
+        val returnedCount = myReports.count {
+            it.status.equals("RETURNED", ignoreCase = true)
+        }
+        val resolvedCount = myReports.count {
+            it.status.equals("RESOLVED", ignoreCase = true)
+        }
+        binding.tvActive.text = "$activeCount\nActive\nReports"
+        binding.tvClaimed.text = "$claimedCount\nClaimed"
+        binding.tvReturned.text = "$returnedCount\nReturned"
+        binding.tvResolved.text = "$resolvedCount\nResolved"
     }
     /**
      * Updates the status tabs so the currently selected filter is highlighted.
