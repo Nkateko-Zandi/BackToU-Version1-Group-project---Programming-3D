@@ -94,4 +94,21 @@
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
 
+    <!-- My Reports -->
+    <string name="my_reports_title">My Reports</string>
+    <string name="track_all_items">Track all Items</string>
+
+    <string name="active_reports_count">3\nActive\nReports</string>
+    <string name="claimed_reports_count">2\nClaimed</string>
+    <string name="returned_reports_count">1\nReturned</string>
+    <string name="resolved_reports_count">1\nResolved</string>
+
+    <!-- Report card -->
+    <string name="report_item_image">Report item image</string>
+    <string name="sample_item_name">iPhone 13</string>
+    <string name="sample_report_location">Library</string>
+    <string name="sample_report_info">2h ago - Found</string>
+    <string name="status_active">Active</string>
+    <string name="view_report_details">View report details</string>
+
 </resources>
