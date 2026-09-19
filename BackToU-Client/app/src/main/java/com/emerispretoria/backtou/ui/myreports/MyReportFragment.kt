@@ -4,87 +4,28 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-//import androidx.browser.R
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.emerispretoria.backtou.data.local.entity.ItemEntity
 import com.emerispretoria.backtou.databinding.FragmentMyReportsBinding
-import com.google.android.gms.common.api.Status
 import com.emerispretoria.backtou.R
-
+import androidx.lifecycle.ViewModelProvider
+import com.emerispretoria.backtou.BackToUApplication
+import com.emerispretoria.backtou.data.repository.ItemRepository
+import com.emerispretoria.backtou.util.Resource
+import com.emerispretoria.backtou.util.ViewModelFactory
+import com.google.android.material.snackbar.Snackbar
 
 class MyReportFragment : Fragment() {
     private var _binding: FragmentMyReportsBinding? = null
     private val binding get() = _binding!!
 
     private lateinit var reportsAdapter: MyReportsAdapter
+    private lateinit var viewModel: MyReportsViewModel
+    // REST API connection - reports belonging to the logged-in user
+    private var myReports: List<ItemEntity> = emptyList()
 
-    // Temporary data used while the REST API connection is being completed.
-    // This will later be replaced with reports belonging to the logged-in user
-    private val sampleReports = listOf(
-        ItemEntity(
-            id = 1,
-            type = "FOUND",
-            name = "iPhone 13",
-            description = "Black iPhone found in the library.",
-            categoryId = 1,
-            locationId = 1,
-            dateReported = "2h ago",
-            timeReported = null,
-            status = "ACTIVE",
-            createdBy = 1,
-            safeCollectionLocation = "Library",
-            createdAt = "",
-            updatedAt = ""
-        ),
-        ItemEntity(
-            id = 2,
-            type = "LOST",
-            name = "Car Keys",
-            description = "Car keys lost near the parking lot.",
-            categoryId = 2,
-            locationId = 2,
-            dateReported = "1h ago",
-            timeReported = null,
-            status = "ACTIVE",
-            createdBy = 1,
-            safeCollectionLocation = "Parking Lot",
-            createdAt = "",
-            updatedAt = ""
-        ),
-        ItemEntity(
-            id = 3,
-            type = "FOUND",
-            name = "Student Card",
-            description = "Student card found near the library.",
-            categoryId = 3,
-            locationId = 1,
-            dateReported = "Yesterday",
-            timeReported = null,
-            status = "CLAIMED",
-            createdBy = 1,
-            safeCollectionLocation = "Library",
-            createdAt = "",
-            updatedAt = ""
-        ),
-
-        ItemEntity(
-            id = 4,
-            type = "LOST",
-            name = "Backpack",
-            description = "Black backpack lost on campus.",
-            categoryId = 4,
-            locationId = 3,
-            dateReported = "2 days ago",
-            timeReported = null,
-            status = "RESOLVED",
-            createdBy = 1,
-            safeCollectionLocation = "Student Centre",
-            createdAt = "",
-            updatedAt = ""
-        )
-    )
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
@@ -97,18 +38,79 @@ class MyReportFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
+        //use the same repository setup as the reporting screens
+        val app = requireActivity().application as BackToUApplication
+
+        val repo = ItemRepository(
+            app.apiService,
+            app.database.itemDao(),
+            app.sessionManager
+        )
+        //Initailise the ViewModel using the shared repository for loading the user's reports
+        viewModel = ViewModelProvider(
+            this, ViewModelFactory{ MyReportsViewModel(repo)}
+        )[MyReportsViewModel::class.java]
+
         setupRecyclerView()
         setupStatusFilters()
         setupBackButton()
 
+        observeMyReports()
+
+        viewModel.loadMyReports()
         // Active reports are displayed when the page first opens.
-        filterReports("ACTIVE")
+//        filterReports("ACTIVE")
     }
+
+    private fun observeMyReports() {
+        //Observes changes to the user's reports returned by ViewModel
+        viewModel.myReportsState.observe(viewLifecycleOwner) { result ->
+            when (result) {
+                is Resource.Loading -> {
+                    binding.progressMyReports.visibility = View.VISIBLE
+                }
+                is Resource.Success -> {
+                    //Converts the API report data ItemEntity objects
+                    //that can displayed by the My Reports adapter
+                    myReports = result.data.map { item ->
+                        ItemEntity(
+                            id = item.id,
+                            type = item.type,
+                            name = item.name,
+                            description = item.description,
+                            categoryId = item.categoryId,
+                            locationId = item.locationId,
+                            dateReported = item.dateReported,
+                            timeReported =  item.timeReported,
+                            status = item.status,
+                            createdBy = item.createdBy,
+                            safeCollectionLocation = item.safeCollectionLocation,
+                            createdAt = "",
+                            updatedAt = ""
+                        )
+                    }
+                    //Active reports are displayed by default after the data loads
+                    filterReports("ACTIVE")
+                }
+                //Handles errors that occur while loading the reports
+                is Resource.Error -> {
+                    binding.progressMyReports.visibility = View.GONE
+
+                    Snackbar.make(
+                        binding.root,
+                        result.message,
+                        Snackbar.LENGTH_LONG
+                    ).show()
+                }
+            }
+        }
+    }
+
     /**
      * Filters the reports according to the status selected by the user.
      */
     private fun filterReports(status: String) {
-        val filteredReports = sampleReports.filter {
+        val filteredReports = myReports.filter {
             it.status.equals(status, ignoreCase = true)
         }
 
@@ -158,9 +160,9 @@ class MyReportFragment : Fragment() {
 
     private fun setupStatusFilters() {
         binding.tvActive.setOnClickListener { filterReports("ACTIVE") }
-        binding.tvActive.setOnClickListener { filterReports("CLAIMED") }
-        binding.tvActive.setOnClickListener { filterReports("RETURNED") }
-        binding.tvActive.setOnClickListener { filterReports("RESOLVED") }
+        binding.tvClaimed.setOnClickListener { filterReports("CLAIMED") }
+        binding.tvReturned.setOnClickListener { filterReports("RETURNED") }
+        binding.tvResolved.setOnClickListener { filterReports("RESOLVED") }
     }
 
     private fun setupRecyclerView() {
