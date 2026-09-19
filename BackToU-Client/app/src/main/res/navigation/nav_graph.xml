@@ -97,4 +97,11 @@
         android:label="@string/profile_title"
         tools:layout="@layout/fragment_profile" />
 
+    <!-- Member 3 - Displays reports created by the logged-in user -->
+    <fragment
+        android:id="@+id/myReportsFragment"
+        android:name="com.emerispretoria.backtou.ui.myreports.MyReportFragment"
+        android:label="@string/my_reports_title"
+        tools:layout="@layout/fragment_my_reports" />
+
 </navigation>
