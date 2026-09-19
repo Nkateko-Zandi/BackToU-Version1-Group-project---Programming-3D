@@ -13,7 +13,7 @@
         android:id="@+id/homeFragment"
         android:name="com.emerispretoria.backtou.ui.placeholder.PlaceholderFragment"
         android:label="@string/nav_home"
-        tools:layout="@layout/fragment_placeholder">
+        tools:layout="@layout/fragment_home">
         <argument
             android:name="screenTitle"
             app:argType="string"
