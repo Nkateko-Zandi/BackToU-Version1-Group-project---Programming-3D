@@ -26,9 +26,12 @@ object Validators {
     fun isValidFullName(name: String): Boolean =
         name.trim().length >= 2 && NAME_REGEX.matches(name.trim())
 
+
     /** Phone number is optional across the app, so a blank value is valid. */
     fun isValidOptionalPhone(phone: String): Boolean =
         phone.isBlank() || SA_PHONE_REGEX.matches(phone.trim())
+
+    fun isValidPassword(password: String): Boolean = password.length >= 8
 
     fun isNotBlank(value: String): Boolean = value.isNotBlank()
 }

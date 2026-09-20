@@ -6,6 +6,8 @@ import com.emerispretoria.backtou.data.remote.dto.LoginRequest
 import com.emerispretoria.backtou.data.remote.dto.LoginResponse
 import com.emerispretoria.backtou.data.remote.dto.MessageDto
 import com.emerispretoria.backtou.data.remote.dto.NotificationDto
+import com.emerispretoria.backtou.data.remote.dto.PasswordLoginRequest
+import com.emerispretoria.backtou.data.remote.dto.RegisterRequest
 import com.emerispretoria.backtou.data.remote.dto.SendMessageRequest
 import com.emerispretoria.backtou.data.remote.dto.SettingsDto
 import com.emerispretoria.backtou.data.remote.dto.SyncItemsRequest
@@ -37,7 +39,12 @@ interface ApiService {
 
     @POST("api/auth/login")
     suspend fun login(@Body request: LoginRequest): Response<LoginResponse>
+    @POST("api/auth/register")
 
+    suspend fun register(@Body request: RegisterRequest): Response<LoginResponse>
+
+    @POST("api/auth/login-password")
+    suspend fun loginWithPassword(@Body request: PasswordLoginRequest): Response<LoginResponse>
     @GET("api/users/me")
     suspend fun getCurrentUser(): Response<UserDto>
 

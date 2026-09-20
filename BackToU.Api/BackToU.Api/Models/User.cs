@@ -7,8 +7,11 @@ namespace BackToU.Api.Models
         [Key]
         public int Id { get; set; }
 
-        [Required, MaxLength(128)]
-        public string FirebaseUid { get; set; } = string.Empty;
+        [MaxLength(128)]
+        public string? FirebaseUid { get; set; }
+
+        [MaxLength(255)]
+        public string? PasswordHash { get; set; }
 
         [Required, MaxLength(200)]
         public string FullName { get; set; } = string.Empty;
