@@ -134,6 +134,29 @@ class ItemRepository(
 
     suspend fun getPendingCount(): Int = itemDao.getPendingSyncItems().size
 
+    //Member 3 - Get reports created by the logged-in user
+    suspend fun getMyReports(): Resource<List<ItemDto>>{
+        val userId = sessionManager.getUserId()?: return Resource.Error("User is not logged in")
+        return try{
+            val response = apiService.getItems()
+            val items = response.body()
+
+            if(response.isSuccessful && items != null){
+                val myReports = items.filter { item ->
+                    item.createdBy == userId
+                }
+                Resource.Success(myReports)
+            }else {
+                Resource.Error("Couldn't load reports (HTTP ${response.code()})" )
+            }
+        }catch (io: IOException){
+            AppLogger.w(TAG, "Unable to load My Reports", io)
+            Resource.Error("No internet connection")
+        }catch (t: Throwable) {
+            AppLogger.e(TAG, "getMyReports failed", t)
+            Resource.Error("Couldn't load your reports: ${t.message}")
+        }
+    }
     private suspend fun safeInsert(entity: ItemEntity): Long {
         return try {
             itemDao.insertItem(entity)

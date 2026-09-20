@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<com.google.android.material.card.MaterialCardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginStart="4dp"
+    android:layout_marginTop="6dp"
+    android:layout_marginEnd="4dp"
+    android:layout_marginBottom="6dp"
+    app:cardCornerRadius="12dp"
+    app:cardElevation="0dp"
+    app:strokeColor="#D9D9D9"
+    app:strokeWidth="1dp">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="100dp">
+
+        <!-- Item image -->
+        <ImageView
+            android:id="@+id/imgReportItem"
+            android:layout_width="82dp"
+            android:layout_height="0dp"
+            android:contentDescription="@string/report_item_image"
+            android:scaleType="centerCrop"
+            android:src="@mipmap/ic_launcher"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <!-- Item name -->
+        <TextView
+            android:id="@+id/tvReportItemName"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="14dp"
+            android:layout_marginTop="12dp"
+            android:text="@string/sample_item_name"
+            android:textColor="#000000"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            app:layout_constraintEnd_toStartOf="@id/tvReportStatus"
+            app:layout_constraintStart_toEndOf="@id/imgReportItem"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <!-- Location -->
+        <TextView
+            android:id="@+id/tvReportLocation"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="14dp"
+            android:layout_marginTop="3dp"
+            android:text="@string/sample_report_location"
+            android:textColor="#333333"
+            android:textSize="14sp"
+            app:layout_constraintEnd_toStartOf="@id/btnReportDetails"
+            app:layout_constraintStart_toEndOf="@id/imgReportItem"
+            app:layout_constraintTop_toBottomOf="@id/tvReportItemName" />
+
+        <!-- Time and report type -->
+        <TextView
+            android:id="@+id/tvReportInfo"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="14dp"
+            android:layout_marginTop="4dp"
+            android:text="@string/sample_report_info"
+            android:textColor="#666666"
+            android:textSize="13sp"
+            app:layout_constraintEnd_toStartOf="@id/btnReportDetails"
+            app:layout_constraintStart_toEndOf="@id/imgReportItem"
+            app:layout_constraintTop_toBottomOf="@id/tvReportLocation" />
+
+        <!-- Status -->
+        <TextView
+            android:id="@+id/tvReportStatus"
+            android:layout_width="wrap_content"
+            android:layout_height="32dp"
+            android:layout_marginEnd="42dp"
+            android:background="#F7DEA0"
+            android:gravity="center"
+            android:minWidth="72dp"
+            android:paddingStart="10dp"
+            android:paddingEnd="10dp"
+            android:text="@string/status_active"
+            android:textColor="#000000"
+            android:textSize="12sp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <!-- Open report -->
+        <ImageButton
+            android:id="@+id/btnReportDetails"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/view_report_details"
+            android:src="@android:drawable/ic_media_next"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:tint="#000000" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</com.google.android.material.card.MaterialCardView>
