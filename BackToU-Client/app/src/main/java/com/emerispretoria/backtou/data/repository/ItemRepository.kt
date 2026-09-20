@@ -179,7 +179,7 @@ class ItemRepository(
         }
     }
     //Member 3 - Gets the most recent items for the dashboard
-    suspend fun geteRecentItems(): Resource<List<ItemDto>> {
+    suspend fun getRecentItems(): Resource<List<ItemDto>> {
         return try {
             val response = apiService.getItems()
             val items = response.body()
@@ -196,6 +196,35 @@ class ItemRepository(
             Resource.Error("No internet connection")
         }catch (t: Throwable){
             Resource.Error("Couldn't load recent items: ${t.message}")
+        }
+    }
+    //Member 3 - Searches for items using the selected search filters
+    suspend fun searchItems (
+        keyword: String? = null,
+        categoryId: Int? = null,
+        campusId: Int? = null,
+        type: String? = null,
+        date: String? = null
+    ): Resource<List<ItemDto>>{
+        return try{
+            val response = apiService.searchItems(
+                keyword = keyword,
+                categoryId = categoryId,
+                campusId= campusId,
+                type = type,
+                date = date
+            )
+            val items = response.body()
+
+            if (response.isSuccessful && items != null){
+                Resource.Success(items)
+            }else {
+                Resource.Error("Couldn't search for items (HTTP ${response.code()}")
+            }
+        }catch (io: IOException){
+            Resource.Error("No internet connection")
+        }catch (t: Throwable){
+            Resource.Error("Couldn't search for items: ${t.message}")
         }
     }
     private suspend fun safeInsert(entity: ItemEntity): Long {
