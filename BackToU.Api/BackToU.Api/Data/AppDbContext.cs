@@ -12,6 +12,7 @@ namespace BackToU.Api.Data
         public DbSet<Category> Categories => Set<Category>();
         public DbSet<Campus> Campuses => Set<Campus>();
         public DbSet<Location> Locations => Set<Location>();
+        public DbSet<User> Users => Set<User>();
 
         protected override void OnModelCreating(ModelBuilder builder)
         {
@@ -41,23 +42,26 @@ namespace BackToU.Api.Data
                 .HasForeignKey(l => l.CampusId)
                 .OnDelete(DeleteBehavior.Cascade);
 
-            builder.Entity<Item>()
-                .HasIndex(i => i.Type);
+            builder.Entity<Item>().HasIndex(i => i.Type);
+            builder.Entity<Item>().HasIndex(i => i.Status);
+            builder.Entity<Item>().HasIndex(i => i.CategoryId);
+            builder.Entity<Item>().HasIndex(i => i.LocationId);
+            builder.Entity<Item>().HasIndex(i => i.CreatedBy);
+            builder.Entity<Item>().HasIndex(i => i.DateReported);
 
-            builder.Entity<Item>()
-                .HasIndex(i => i.Status);
+            builder.Entity<User>()
+                .HasOne(u => u.Campus)
+                .WithMany()
+                .HasForeignKey(u => u.CampusId)
+                .OnDelete(DeleteBehavior.SetNull);
 
-            builder.Entity<Item>()
-                .HasIndex(i => i.CategoryId);
+            builder.Entity<User>()
+                .HasIndex(u => u.FirebaseUid)
+                .IsUnique();
 
-            builder.Entity<Item>()
-                .HasIndex(i => i.LocationId);
-
-            builder.Entity<Item>()
-                .HasIndex(i => i.CreatedBy);
-
-            builder.Entity<Item>()
-                .HasIndex(i => i.DateReported);
+            builder.Entity<User>()
+                .HasIndex(u => u.Email)
+                .IsUnique();
         }
     }
 }
