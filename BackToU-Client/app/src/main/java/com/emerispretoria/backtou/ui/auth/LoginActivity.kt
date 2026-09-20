@@ -14,6 +14,7 @@ import com.emerispretoria.backtou.ui.main.MainActivity
 import com.emerispretoria.backtou.util.AppLogger
 import com.emerispretoria.backtou.util.NetworkUtils
 import com.emerispretoria.backtou.util.Resource
+import com.emerispretoria.backtou.util.Validators
 import com.emerispretoria.backtou.util.ViewModelFactory
 import com.google.android.gms.auth.api.signin.GoogleSignIn
 import com.google.android.gms.auth.api.signin.GoogleSignInClient
@@ -87,6 +88,35 @@ class LoginActivity : AppCompatActivity() {
             }
             if (!checkPlayServices()) return@setOnClickListener
             signInLauncher.launch(googleSignInClient.signInIntent)
+        }
+
+        binding.buttonPasswordSignIn.setOnClickListener {
+            val email = binding.editLoginEmail.text?.toString().orEmpty().trim()
+            val password = binding.editLoginPassword.text?.toString().orEmpty()
+
+            if (!Validators.isValidEmail(email)) {
+                binding.layoutLoginEmail.error = getString(R.string.login_error_invalid_email)
+                return@setOnClickListener
+            }
+            binding.layoutLoginEmail.error = null
+
+            if (password.isBlank()) {
+                binding.layoutLoginPassword.error = getString(R.string.create_account_error_password)
+                return@setOnClickListener
+            }
+            binding.layoutLoginPassword.error = null
+
+            if (!NetworkUtils.isOnline(this)) {
+                Toast.makeText(this, R.string.login_error_no_network, Toast.LENGTH_LONG).show()
+                return@setOnClickListener
+            }
+
+            AppLogger.d(TAG, "Password sign-in tapped")
+            authViewModel.loginWithPassword(email, password)
+        }
+
+        binding.textCreateAccountLink.setOnClickListener {
+            startActivity(Intent(this, com.emerispretoria.backtou.ui.auth.CreateAccountActivity::class.java))
         }
     }
 

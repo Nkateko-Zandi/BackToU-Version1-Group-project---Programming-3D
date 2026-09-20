@@ -20,3 +20,13 @@ data class LoginResponse(
     @SerializedName("user") val user: UserDto,
     @SerializedName("isNewUser") val isNewUser: Boolean
 )
+data class RegisterRequest(
+    @SerializedName("fullName") val fullName: String,
+    @SerializedName("email") val email: String,
+    @SerializedName("password") val password: String
+)
+
+data class PasswordLoginRequest(
+    @SerializedName("email") val email: String,
+    @SerializedName("password") val password: String
+)
