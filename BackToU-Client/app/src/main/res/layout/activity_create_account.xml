@@ -4,7 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/backtou_primary"
+    android:background="@color/backtou_surface"
     tools:context=".ui.auth.CreateAccountActivity">
 
     <TextView
@@ -14,13 +14,14 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="64dp"
         android:text="@string/create_account_title"
-        android:textColor="@color/white"
+        android:textColor="@color/backtou_on_surface"
         android:textStyle="bold"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
     <TextView
+        android:id="@+id/textCreateAccountSubtitle"
         style="@style/TextAppearance.Material3.BodyLarge"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
@@ -28,7 +29,7 @@
         android:layout_marginHorizontal="@dimen/spacing_lg"
         android:gravity="center"
         android:text="@string/create_account_subtitle"
-        android:textColor="@color/white"
+        android:textColor="@color/backtou_on_surface_muted"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/textCreateAccountTitle" />
@@ -40,7 +41,7 @@
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="parent">
+        app:layout_constraintTop_toBottomOf="@id/textCreateAccountSubtitle">
 
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"

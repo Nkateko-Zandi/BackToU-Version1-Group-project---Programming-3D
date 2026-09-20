@@ -13,6 +13,7 @@ namespace BackToU.Api.Data
         public DbSet<Campus> Campuses => Set<Campus>();
         public DbSet<Location> Locations => Set<Location>();
         public DbSet<User> Users => Set<User>();
+        public DbSet<UserSettings> UserSettings => Set<UserSettings>();
 
         protected override void OnModelCreating(ModelBuilder builder)
         {
@@ -61,6 +62,16 @@ namespace BackToU.Api.Data
 
             builder.Entity<User>()
                 .HasIndex(u => u.Email)
+                .IsUnique();
+
+            builder.Entity<UserSettings>()
+                .HasOne(s => s.User)
+                .WithMany()
+                .HasForeignKey(s => s.UserId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            builder.Entity<UserSettings>()
+                .HasIndex(s => s.UserId)
                 .IsUnique();
         }
     }

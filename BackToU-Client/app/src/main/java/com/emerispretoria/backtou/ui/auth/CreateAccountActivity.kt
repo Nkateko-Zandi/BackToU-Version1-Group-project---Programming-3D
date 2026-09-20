@@ -1,6 +1,5 @@
 package com.emerispretoria.backtou.ui.auth
 
-import android.content.Intent
 import android.os.Bundle
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
@@ -9,7 +8,6 @@ import com.emerispretoria.backtou.BackToUApplication
 import com.emerispretoria.backtou.R
 import com.emerispretoria.backtou.data.repository.AuthRepository
 import com.emerispretoria.backtou.databinding.ActivityCreateAccountBinding
-import com.emerispretoria.backtou.ui.main.MainActivity
 import com.emerispretoria.backtou.util.AppLogger
 import com.emerispretoria.backtou.util.NetworkUtils
 import com.emerispretoria.backtou.util.Resource
@@ -85,13 +83,13 @@ class CreateAccountActivity : AppCompatActivity() {
     }
 
     private fun observeState() {
-        authViewModel.loginState.observe(this) { resource ->
+        authViewModel.registerState.observe(this) { resource ->
             when (resource) {
                 is Resource.Loading -> setLoading(true)
                 is Resource.Success -> {
                     setLoading(false)
-                    AppLogger.i(TAG, "Account created, navigating to MainActivity")
-                    startActivity(Intent(this, MainActivity::class.java))
+                    AppLogger.i(TAG, "Account created, returning to LoginActivity to sign in")
+                    Toast.makeText(this, R.string.create_account_success, Toast.LENGTH_LONG).show()
                     finish()
                 }
                 is Resource.Error -> {
