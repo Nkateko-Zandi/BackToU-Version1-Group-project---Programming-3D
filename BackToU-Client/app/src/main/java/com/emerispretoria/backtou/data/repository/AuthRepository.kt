@@ -81,6 +81,7 @@ private suspend fun runAuthCall(
     }
 }
 
+
 /** Clears the backend session and local cache. Firebase/Google sign-out happens in the UI layer. */
 suspend fun logout() {
     sessionManager.clearSession()

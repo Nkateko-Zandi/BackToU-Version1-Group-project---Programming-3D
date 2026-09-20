@@ -6,7 +6,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:fillViewport="true"
-    android:background="#FFFFFF">
+    android:background="@color/backtou_surface">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -26,8 +26,8 @@
                 android:id="@+id/tvGreeting"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:text="Hello Nomsa"
-                android:textColor="#000000"
+                android:text="Hello"
+                android:textColor="@color/backtou_on_surface"
                 android:textSize="22sp"
                 android:textStyle="bold"
                 app:layout_constraintEnd_toStartOf="@id/btnNotifications"
@@ -40,7 +40,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="2dp"
                 android:text="What are you looking for today"
-                android:textColor="#333333"
+                android:textColor="@color/backtou_on_surface_muted"
                 android:textSize="14sp"
                 app:layout_constraintEnd_toStartOf="@id/btnNotifications"
                 app:layout_constraintStart_toStartOf="parent"
@@ -55,7 +55,7 @@
                 android:src="@android:drawable/ic_dialog_info"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintTop_toTopOf="parent"
-                app:tint="#000000" />
+                app:tint="@color/backtou_on_surface" />
 
         </androidx.constraintlayout.widget.ConstraintLayout>
 
@@ -65,7 +65,7 @@
             android:layout_width="match_parent"
             android:layout_height="52dp"
             android:layout_marginTop="14dp"
-            app:cardBackgroundColor="#F5F5F5"
+            app:cardBackgroundColor="@color/backtou_background"
             app:cardCornerRadius="6dp"
             app:cardElevation="0dp">
 
@@ -82,7 +82,7 @@
                     android:layout_height="24dp"
                     android:contentDescription="Search"
                     android:src="@android:drawable/ic_menu_search"
-                    app:tint="#000000" />
+                    app:tint="@color/backtou_on_surface" />
 
                 <TextView
                     android:layout_width="0dp"
@@ -90,7 +90,7 @@
                     android:layout_marginStart="10dp"
                     android:layout_weight="1"
                     android:text="Search for items"
-                    android:textColor="#000000"
+                    android:textColor="@color/backtou_on_surface"
                     android:textSize="14sp" />
 
                 <ImageView
@@ -98,7 +98,7 @@
                     android:layout_height="20dp"
                     android:contentDescription="Search items"
                     android:src="@android:drawable/ic_menu_edit"
-                    app:tint="#000000" />
+                    app:tint="@color/backtou_on_surface" />
 
             </LinearLayout>
 
@@ -110,7 +110,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="20dp"
             android:text="Quick Action"
-            android:textColor="#000000"
+            android:textColor="@color/backtou_on_surface"
             android:textSize="15sp"
             android:textStyle="bold" />
 
@@ -209,7 +209,7 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:text="Browse by category"
-                android:textColor="#000000"
+                android:textColor="@color/backtou_on_surface"
                 android:textSize="15sp"
                 android:textStyle="bold" />
 
@@ -219,7 +219,7 @@
                 android:layout_height="wrap_content"
                 android:padding="6dp"
                 android:text="See all"
-                android:textColor="#2964D0"
+                android:textColor="@color/backtou_primary"
                 android:textSize="14sp"
                 android:textStyle="bold" />
 
@@ -241,10 +241,10 @@
                     android:id="@+id/categoryElectronics"
                     android:layout_width="80dp"
                     android:layout_height="42dp"
-                    android:background="#F5F5F5"
+                    android:background="@color/backtou_background"
                     android:gravity="center"
                     android:text="Electronics"
-                    android:textColor="#000000"
+                    android:textColor="@color/backtou_on_surface"
                     android:textSize="12sp" />
 
                 <TextView
@@ -252,10 +252,10 @@
                     android:layout_width="70dp"
                     android:layout_height="42dp"
                     android:layout_marginStart="4dp"
-                    android:background="#F5F5F5"
+                    android:background="@color/backtou_background"
                     android:gravity="center"
                     android:text="Bags"
-                    android:textColor="#000000"
+                    android:textColor="@color/backtou_on_surface"
                     android:textSize="12sp" />
 
                 <TextView
@@ -263,10 +263,10 @@
                     android:layout_width="70dp"
                     android:layout_height="42dp"
                     android:layout_marginStart="4dp"
-                    android:background="#F5F5F5"
+                    android:background="@color/backtou_background"
                     android:gravity="center"
                     android:text="Books"
-                    android:textColor="#000000"
+                    android:textColor="@color/backtou_on_surface"
                     android:textSize="12sp" />
 
                 <TextView
@@ -274,10 +274,10 @@
                     android:layout_width="70dp"
                     android:layout_height="42dp"
                     android:layout_marginStart="4dp"
-                    android:background="#F5F5F5"
+                    android:background="@color/backtou_background"
                     android:gravity="center"
                     android:text="Keys"
-                    android:textColor="#000000"
+                    android:textColor="@color/backtou_on_surface"
                     android:textSize="12sp" />
 
                 <TextView
@@ -285,10 +285,10 @@
                     android:layout_width="70dp"
                     android:layout_height="42dp"
                     android:layout_marginStart="4dp"
-                    android:background="#F5F5F5"
+                    android:background="@color/backtou_background"
                     android:gravity="center"
                     android:text="Other"
-                    android:textColor="#000000"
+                    android:textColor="@color/backtou_on_surface"
                     android:textSize="12sp" />
 
             </LinearLayout>
@@ -308,7 +308,7 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:text="Recent Items"
-                android:textColor="#000000"
+                android:textColor="@color/backtou_on_surface"
                 android:textSize="15sp"
                 android:textStyle="bold" />
 
@@ -319,7 +319,7 @@
                 android:layout_height="wrap_content"
                 android:padding="6dp"
                 android:text="View report"
-                android:textColor="#2964D0"
+                android:textColor="@color/backtou_primary"
                 android:textSize="14sp"
                 android:textStyle="bold" />
 
@@ -334,7 +334,7 @@
             android:visibility="gone"
             app:cardCornerRadius="8dp"
             app:cardElevation="0dp"
-            app:strokeColor="#D9D9D9"
+            app:strokeColor="@color/backtou_outline"
             app:strokeWidth="1dp">
 
             <LinearLayout
@@ -363,7 +363,7 @@
                         android:id="@+id/tvRecentItemOneName"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:textColor="#000000"
+                        android:textColor="@color/backtou_on_surface"
                         android:textSize="15sp"
                         android:textStyle="bold" />
 
@@ -372,7 +372,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
-                        android:textColor="#333333"
+                        android:textColor="@color/backtou_on_surface_muted"
                         android:textSize="13sp" />
 
                     <TextView
@@ -380,7 +380,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
-                        android:textColor="#666666"
+                        android:textColor="@color/backtou_on_surface_muted"
                         android:textSize="13sp" />
 
                 </LinearLayout>
@@ -398,7 +398,7 @@
             android:visibility="gone"
             app:cardCornerRadius="8dp"
             app:cardElevation="0dp"
-            app:strokeColor="#D9D9D9"
+            app:strokeColor="@color/backtou_outline"
             app:strokeWidth="1dp">
 
             <LinearLayout
@@ -427,7 +427,7 @@
                         android:id="@+id/tvRecentItemTwoName"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:textColor="#000000"
+                        android:textColor="@color/backtou_on_surface"
                         android:textSize="15sp"
                         android:textStyle="bold" />
 
@@ -436,7 +436,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
-                        android:textColor="#333333"
+                        android:textColor="@color/backtou_on_surface_muted"
                         android:textSize="13sp" />
 
                     <TextView
@@ -444,7 +444,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
-                        android:textColor="#666666"
+                        android:textColor="@color/backtou_on_surface_muted"
                         android:textSize="13sp" />
 
                 </LinearLayout>

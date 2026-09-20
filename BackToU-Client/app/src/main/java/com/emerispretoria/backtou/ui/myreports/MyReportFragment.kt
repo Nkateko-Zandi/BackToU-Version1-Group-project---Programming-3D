@@ -71,6 +71,7 @@ class MyReportFragment : Fragment() {
                     binding.progressMyReports.visibility = View.VISIBLE
                 }
                 is Resource.Success -> {
+                    binding.progressMyReports.visibility = View.GONE
                     //Converts the API report data ItemEntity objects
                     //that can displayed by the My Reports adapter
                     myReports = result.data.map { item ->
@@ -144,14 +145,10 @@ class MyReportFragment : Fragment() {
      * Updates the status tabs so the currently selected filter is highlighted.
      */
     private fun updateSelectedFilter(selectedStatus: String) {
-        val selectedColour = ContextCompat.getColor(requireContext(),R.color.my_reports_blue)
-
-        val defaultColour = ContextCompat.getColor(requireContext(), R.color.my_reports_filter_background)
-
-        val white =
-            ContextCompat.getColor(requireContext(), android.R.color.white)
-        val black =
-            ContextCompat.getColor(requireContext(), android.R.color.black)
+        val selectedColour = ContextCompat.getColor(requireContext(), R.color.backtou_primary)
+        val defaultColour = ContextCompat.getColor(requireContext(), R.color.backtou_background)
+        val selectedTextColour = ContextCompat.getColor(requireContext(), R.color.backtou_on_primary)
+        val defaultTextColour = ContextCompat.getColor(requireContext(), R.color.backtou_on_surface)
 
         val filters = mapOf(
             "ACTIVE" to binding.tvActive,
@@ -161,13 +158,12 @@ class MyReportFragment : Fragment() {
         )
 
         filters.forEach { (status, textView) ->
-
             if (status == selectedStatus) {
                 textView.setBackgroundColor(selectedColour)
-                textView.setTextColor(white)
+                textView.setTextColor(selectedTextColour)
             } else {
                 textView.setBackgroundColor(defaultColour)
-                textView.setTextColor(black)
+                textView.setTextColor(defaultTextColour)
             }
         }
     }
