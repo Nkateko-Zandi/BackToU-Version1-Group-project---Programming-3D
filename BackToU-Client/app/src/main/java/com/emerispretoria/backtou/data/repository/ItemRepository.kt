@@ -157,6 +157,27 @@ class ItemRepository(
             Resource.Error("Couldn't load your reports: ${t.message}")
         }
     }
+    // Member 3 - Gets the full details of a selected item using its ID
+    suspend fun getItem(itemId: Int): Resource<ItemDto> {
+        return try {
+
+            val response = apiService.getItem(itemId)
+            val item = response.body()
+
+            if (response.isSuccessful && item != null) {
+                Resource.Success(item)
+            } else {
+                Resource.Error(
+                    "Couldn't load item details (HTTP ${response.code()})."
+                )
+            }
+
+        } catch (io: IOException) {
+            Resource.Error("No internet connection.")
+        } catch (t: Throwable) {
+            Resource.Error("Couldn't load item details: ${t.message}")
+        }
+    }
     private suspend fun safeInsert(entity: ItemEntity): Long {
         return try {
             itemDao.insertItem(entity)

@@ -52,6 +52,20 @@
             android:id="@+id/action_chooser_to_found"
             app:destination="@id/reportFoundFragment" />
     </fragment>
+ <!-- Member 3 - Displays the full details of a selected item-->
+    <fragment
+        android:id="@+id/itemDetailsFragment"
+        android:name="com.emerispretoria.backtou.ui.myreports.ItemDetailsFragment"
+        android:label="Item Details"
+        tools:layout="@layout/fragment_item_details">
+
+        <!-- ID of the item selected by the user -->
+        <argument
+            android:name="itemId"
+            app:argType="integer"
+            android:defaultValue="-1" />
+
+    </fragment>
 
     <fragment
         android:id="@+id/reportLostFragment"
