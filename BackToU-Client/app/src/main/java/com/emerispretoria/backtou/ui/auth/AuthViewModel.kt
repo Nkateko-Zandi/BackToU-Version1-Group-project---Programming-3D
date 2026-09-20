@@ -31,7 +31,22 @@ class AuthViewModel(private val authRepository: AuthRepository) : ViewModel() {
 
     fun isAlreadyLoggedIn(): Boolean = authRepository.isLoggedIn()
 
+    fun register(fullName: String, email: String, password: String) {
+        _loginState.value = Resource.Loading
+        viewModelScope.launch {
+            _loginState.value = authRepository.registerWithPassword(fullName, email, password)
+        }
+    }
+
+    fun loginWithPassword(email: String, password: String) {
+        _loginState.value = Resource.Loading
+        viewModelScope.launch {
+            _loginState.value = authRepository.loginWithPassword(email, password)
+        }
+    }
     companion object {
         private const val TAG = "AuthViewModel"
     }
+
+
 }

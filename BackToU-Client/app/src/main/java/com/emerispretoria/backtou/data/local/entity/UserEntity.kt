@@ -2,6 +2,7 @@ package com.emerispretoria.backtou.data.local.entity
 
 import androidx.room.Entity
 import androidx.room.PrimaryKey
+import com.google.gson.annotations.SerializedName
 
 /**
  * Local cache of the signed-in user's profile row, mirroring the `Users`
@@ -13,7 +14,7 @@ import androidx.room.PrimaryKey
 data class UserEntity(
     @PrimaryKey
     val id: Int,
-    val firebaseUid: String,
+    @SerializedName("firebaseUid") val firebaseUid: String?,
     val fullName: String,
     val email: String,
     val biometricEnabled: Boolean,

@@ -15,6 +15,27 @@
     <string name="login_error_misconfigured">Sign-in failed (app not registered for Google sign-in on this build). Check logcat BackToU/LoginActivity for the status code.</string>
     <string name="login_terms_notice">By continuing you agree to use BackToU responsibly within your campus community.</string>
 
+    //Create an account manually
+    <string name="login_divider_or">OR</string>
+    <string name="login_email_hint">Email</string>
+    <string name="login_password_hint">Password</string>
+    <string name="login_sign_in_button">Log In</string>
+    <string name="login_no_account_prompt">Don\'t have an account? Create one</string>
+    <string name="login_error_invalid_email">Enter a valid email address.</string>
+
+    <string name="create_account_title">Create Account</string>
+    <string name="create_account_subtitle">Sign up with your details — no Google account needed.</string>
+    <string name="create_account_full_name_hint">Full name</string>
+    <string name="create_account_email_hint">Email</string>
+    <string name="create_account_password_hint">Password</string>
+    <string name="create_account_confirm_password_hint">Confirm password</string>
+    <string name="create_account_button">Create Account</string>
+    <string name="create_account_have_account_prompt">Already have an account? Log in</string>
+    <string name="create_account_error_name">Enter your full name.</string>
+    <string name="create_account_error_email">Enter a valid email address.</string>
+    <string name="create_account_error_password">Password must be at least 8 characters.</string>
+    <string name="create_account_error_password_mismatch">Passwords don\'t match.</string>
+
     <!-- Profile -->
     <string name="profile_title">My Profile</string>
     <string name="profile_full_name_label">Full name</string>

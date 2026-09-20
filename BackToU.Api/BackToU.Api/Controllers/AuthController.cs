@@ -26,6 +26,8 @@ namespace BackToU.Api.Controllers
         }
 
         public sealed record LoginRequest(string IdToken, string? FullName, string? Email);
+        public sealed record RegisterRequest(string FullName, string Email, string Password);
+        public sealed record PasswordLoginRequest(string Email, string Password);
 
         [HttpPost("login")]
         public async Task<IActionResult> Login([FromBody] LoginRequest request)
@@ -57,25 +59,34 @@ namespace BackToU.Api.Controllers
 
             _logger.LogInformation("POST /api/auth/login uid={Uid} email={Email}", uid, email);
 
-            var user = await _db.Users
-                .Include(u => u.Campus)
-                .FirstOrDefaultAsync(u => u.FirebaseUid == uid);
-
+            var user = await _db.Users.Include(u => u.Campus).FirstOrDefaultAsync(u => u.FirebaseUid == uid);
             bool isNewUser = user is null;
 
             if (user is null)
             {
-                var defaultCampusId = await _db.Campuses.Select(c => (int?)c.Id).FirstOrDefaultAsync();
+                // A password account may already exist for this email - link the
+                // Google identity to it instead of creating a duplicate row.
+                user = await _db.Users.Include(u => u.Campus)
+                    .FirstOrDefaultAsync(u => u.Email.ToLower() == email.ToLower());
 
-                user = new User
+                if (user is not null)
                 {
-                    FirebaseUid = uid,
-                    FullName = fullName,
-                    Email = email,
-                    ProfileImageUrl = pictureUrl,
-                    CampusId = defaultCampusId
-                };
-                _db.Users.Add(user);
+                    user.FirebaseUid = uid;
+                    isNewUser = false;
+                }
+                else
+                {
+                    var defaultCampusId = await _db.Campuses.Select(c => (int?)c.Id).FirstOrDefaultAsync();
+                    user = new User
+                    {
+                        FirebaseUid = uid,
+                        FullName = fullName,
+                        Email = email,
+                        ProfileImageUrl = pictureUrl,
+                        CampusId = defaultCampusId
+                    };
+                    _db.Users.Add(user);
+                }
             }
             else
             {
@@ -86,37 +97,91 @@ namespace BackToU.Api.Controllers
             }
 
             await _db.SaveChangesAsync();
-
             if (user.Campus is null && user.CampusId is not null)
                 await _db.Entry(user).Reference(u => u.Campus).LoadAsync();
 
-            var sessionToken = IssueSessionToken(user);
-
-            return Ok(new
-            {
-                sessionToken,
-                user = new
-                {
-                    id = user.Id,
-                    firebaseUid = user.FirebaseUid,
-                    fullName = user.FullName,
-                    email = user.Email,
-                    biometricEnabled = user.BiometricEnabled,
-                    campusId = user.CampusId,
-                    campusName = user.Campus?.Name,
-                    profileImageUrl = user.ProfileImageUrl,
-                    phoneNumber = user.PhoneNumber,
-                    createdAt = user.CreatedAt.ToString("o"),
-                    updatedAt = user.UpdatedAt.ToString("o")
-                },
-                isNewUser
-            });
+            return Ok(BuildLoginResponse(user, isNewUser));
         }
+
+        [HttpPost("register")]
+        public async Task<IActionResult> Register([FromBody] RegisterRequest request)
+        {
+            if (string.IsNullOrWhiteSpace(request.FullName) ||
+                string.IsNullOrWhiteSpace(request.Email) ||
+                string.IsNullOrWhiteSpace(request.Password))
+                return BadRequest(new { message = "fullName, email and password are all required." });
+
+            if (request.Password.Length < 8)
+                return BadRequest(new { message = "Password must be at least 8 characters." });
+
+            var emailLower = request.Email.Trim().ToLower();
+            var exists = await _db.Users.AnyAsync(u => u.Email.ToLower() == emailLower);
+            if (exists)
+                return Conflict(new { message = "An account with this email already exists." });
+
+            var defaultCampusId = await _db.Campuses.Select(c => (int?)c.Id).FirstOrDefaultAsync();
+
+            var user = new User
+            {
+                FullName = request.FullName.Trim(),
+                Email = request.Email.Trim(),
+                PasswordHash = BCrypt.Net.BCrypt.HashPassword(request.Password),
+                CampusId = defaultCampusId
+            };
+            _db.Users.Add(user);
+            await _db.SaveChangesAsync();
+
+            if (user.CampusId is not null)
+                await _db.Entry(user).Reference(u => u.Campus).LoadAsync();
+
+            _logger.LogInformation("POST /api/auth/register email={Email}", user.Email);
+            return Ok(BuildLoginResponse(user, isNewUser: true));
+        }
+
+        [HttpPost("login-password")]
+        public async Task<IActionResult> LoginWithPassword([FromBody] PasswordLoginRequest request)
+        {
+            if (string.IsNullOrWhiteSpace(request.Email) || string.IsNullOrWhiteSpace(request.Password))
+                return BadRequest(new { message = "email and password are required." });
+
+            var emailLower = request.Email.Trim().ToLower();
+            var user = await _db.Users.Include(u => u.Campus)
+                .FirstOrDefaultAsync(u => u.Email.ToLower() == emailLower);
+
+            if (user is null || user.PasswordHash is null ||
+                !BCrypt.Net.BCrypt.Verify(request.Password, user.PasswordHash))
+            {
+                _logger.LogWarning("POST /api/auth/login-password failed for email={Email}", request.Email);
+                return Unauthorized(new { message = "Incorrect email or password." });
+            }
+
+            _logger.LogInformation("POST /api/auth/login-password email={Email}", user.Email);
+            return Ok(BuildLoginResponse(user, isNewUser: false));
+        }
+
+        private object BuildLoginResponse(User user, bool isNewUser) => new
+        {
+            sessionToken = IssueSessionToken(user),
+            user = new
+            {
+                id = user.Id,
+                firebaseUid = user.FirebaseUid,
+                fullName = user.FullName,
+                email = user.Email,
+                biometricEnabled = user.BiometricEnabled,
+                campusId = user.CampusId,
+                campusName = user.Campus?.Name,
+                profileImageUrl = user.ProfileImageUrl,
+                phoneNumber = user.PhoneNumber,
+                createdAt = user.CreatedAt.ToString("o"),
+                updatedAt = user.UpdatedAt.ToString("o")
+            },
+            isNewUser
+        };
 
         private string IssueSessionToken(User user)
         {
-            var key = _config["Jwt:Key"]
-                ?? throw new InvalidOperationException("Jwt:Key is not configured.");
+            var key = _config["Jwt:Key"] ?? throw new InvalidOperationException("Jwt:Key is not configured.");
             var issuer = _config["Jwt:Issuer"] ?? "BackToU.Api";
             var audience = _config["Jwt:Audience"] ?? "BackToU.Client";
             var expiryMinutes = int.TryParse(_config["Jwt:ExpiryMinutes"], out var m) ? m : 43200;
@@ -127,15 +192,12 @@ namespace BackToU.Api.Controllers
             var claims = new[]
             {
                 new Claim(JwtRegisteredClaimNames.Sub, user.Id.ToString()),
-                new Claim("firebase_uid", user.FirebaseUid),
                 new Claim(JwtRegisteredClaimNames.Email, user.Email),
                 new Claim(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString())
             };
 
             var token = new JwtSecurityToken(
-                issuer: issuer,
-                audience: audience,
-                claims: claims,
+                issuer: issuer, audience: audience, claims: claims,
                 expires: DateTime.UtcNow.AddMinutes(expiryMinutes),
                 signingCredentials: credentials);
 

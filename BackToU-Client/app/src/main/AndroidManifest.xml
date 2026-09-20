@@ -2,6 +2,10 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <uses-feature
+        android:name="android.hardware.camera"
+        android:required="false" />
+
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.CAMERA" />
@@ -21,19 +25,21 @@
         android:usesCleartextTraffic="true"
         tools:targetApi="31">
 
-        <!-- Entry point: decides (via SessionManager) whether to show the
+        <!--
+             Entry point: decides (via SessionManager) whether to show the
              login flow or go straight to MainActivity for an already
-             signed-in user. -->
+             signed-in user.
+        -->
         <activity
             android:name=".ui.auth.LoginActivity"
             android:exported="true"
             android:theme="@style/Theme.BackToUClient.NoActionBar">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
+
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-
         <activity
             android:name=".ui.main.MainActivity"
             android:exported="false"
@@ -49,6 +55,10 @@
                 android:resource="@xml/file_paths" />
         </provider>
 
+        <activity
+            android:name=".ui.auth.CreateAccountActivity"
+            android:exported="false"
+            android:theme="@style/Theme.BackToUClient.NoActionBar" />
     </application>
 
 </manifest>
