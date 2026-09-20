@@ -11,6 +11,7 @@ import com.emerispretoria.backtou.data.local.entity.ItemEntity
 import com.emerispretoria.backtou.databinding.FragmentMyReportsBinding
 import com.emerispretoria.backtou.R
 import androidx.lifecycle.ViewModelProvider
+import androidx.navigation.fragment.findNavController
 import com.emerispretoria.backtou.BackToUApplication
 import com.emerispretoria.backtou.data.repository.ItemRepository
 import com.emerispretoria.backtou.util.Resource
@@ -198,10 +199,22 @@ class MyReportFragment : Fragment() {
     }
 
     private fun openReportDetails(item: ItemEntity) {
-        /* Report details navigation will be added after the my reports
-        * list and filtering functionality is complete*/
+        /* Opens the details screen for the selected report*/
+        val itemId = item.id
+        //Only opens the details screen when the item has a server Id
+        if(itemId != null){
+            val bundle = Bundle().apply {
+                putInt("itemId", itemId)
+            }
+            findNavController().navigate(
+                R.id.itemDetailsFragment,
+                bundle
+            )
+        }else {
+            Snackbar.make(binding.root,"Item details are not available yet",
+                Snackbar.LENGTH_SHORT).show()
+        }
     }
-
     override fun onDestroyView() {
         super.onDestroyView()
         // Fragment views can be destroyed while the Fragment still exists,
