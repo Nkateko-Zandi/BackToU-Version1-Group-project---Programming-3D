@@ -178,6 +178,26 @@ class ItemRepository(
             Resource.Error("Couldn't load item details: ${t.message}")
         }
     }
+    //Member 3 - Gets the most recent items for the dashboard
+    suspend fun geteRecentItems(): Resource<List<ItemDto>> {
+        return try {
+            val response = apiService.getItems()
+            val items = response.body()
+
+            if(response.isSuccessful && items != null){
+                //Display the latest two items on the dashboard
+                val recentItems = items.sortedByDescending { it.id }.take(3)
+
+                Resource.Success(recentItems)
+            }else {
+                Resource.Error("Couldn't load recent items (HTTP ${response.code()})")
+            }
+        }catch (io: IOException){
+            Resource.Error("No internet connection")
+        }catch (t: Throwable){
+            Resource.Error("Couldn't load recent items: ${t.message}")
+        }
+    }
     private suspend fun safeInsert(entity: ItemEntity): Long {
         return try {
             itemDao.insertItem(entity)
