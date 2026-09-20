@@ -170,18 +170,39 @@ class LoginActivity : AppCompatActivity() {
         }
     }
 
-    private fun firebaseSignIn(idToken: String, fallbackName: String?, fallbackEmail: String?) {
+    private fun firebaseSignIn(googleIdToken: String, fallbackName: String?, fallbackEmail: String?) {
         setLoading(true)
-        val credential = GoogleAuthProvider.getCredential(idToken, null)
+        val credential = GoogleAuthProvider.getCredential(googleIdToken, null)
         firebaseAuth.signInWithCredential(credential)
             .addOnSuccessListener { result ->
                 val firebaseUser = result.user
-                AppLogger.i(TAG, "Firebase sign-in succeeded (uid=${firebaseUser?.uid})")
-                authViewModel.completeLogin(
-                    idToken = idToken,
-                    fullName = firebaseUser?.displayName ?: fallbackName,
-                    email = firebaseUser?.email ?: fallbackEmail
-                )
+                if (firebaseUser == null) {
+                    AppLogger.e(TAG, "Firebase sign-in succeeded but returned no user")
+                    setLoading(false)
+                    showError(getString(R.string.login_error_generic))
+                    return@addOnSuccessListener
+                }
+                AppLogger.i(TAG, "Firebase sign-in succeeded (uid=${firebaseUser.uid}), fetching Firebase ID token")
+                firebaseUser.getIdToken(false)
+                    .addOnSuccessListener { tokenResult ->
+                        val firebaseIdToken = tokenResult.token
+                        if (firebaseIdToken == null) {
+                            AppLogger.e(TAG, "Firebase getIdToken returned a null token")
+                            setLoading(false)
+                            showError(getString(R.string.login_error_generic))
+                            return@addOnSuccessListener
+                        }
+                        authViewModel.completeLogin(
+                            idToken = firebaseIdToken,
+                            fullName = firebaseUser.displayName ?: fallbackName,
+                            email = firebaseUser.email ?: fallbackEmail
+                        )
+                    }
+                    .addOnFailureListener { exception ->
+                        AppLogger.e(TAG, "Failed to fetch Firebase ID token", exception)
+                        setLoading(false)
+                        showError(getString(R.string.login_error_generic))
+                    }
             }
             .addOnFailureListener { exception ->
                 AppLogger.e(TAG, "Firebase sign-in failed", exception)
