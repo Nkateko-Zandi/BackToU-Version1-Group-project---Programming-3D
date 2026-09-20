@@ -16,20 +16,12 @@
         tools:layout="@layout/fragment_home">
     </fragment>
 
+    <!-- Member 3- Browse, search and filter lost and found items-->
     <fragment
         android:id="@+id/searchFragment"
-        android:name="com.emerispretoria.backtou.ui.placeholder.PlaceholderFragment"
+        android:name="com.emerispretoria.backtou.ui.search.SearchFragment"
         android:label="@string/nav_search"
-        tools:layout="@layout/fragment_placeholder">
-        <argument
-            android:name="screenTitle"
-            app:argType="string"
-            android:defaultValue="Search" />
-        <argument
-            android:name="screenDescription"
-            app:argType="string"
-            android:defaultValue="Item search and filters will live here." />
-    </fragment>
+        tools:layout="@layout/fragment_placeholder" />
 
     <!-- Member 2 — Chooser replaces placeholder so Bottom Nav Create shows Lost/Found options -->
     <fragment
