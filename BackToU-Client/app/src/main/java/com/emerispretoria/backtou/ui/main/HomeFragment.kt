@@ -18,6 +18,8 @@ import com.emerispretoria.backtou.databinding.FragmentHomeBinding
 import com.emerispretoria.backtou.util.Resource
 import com.emerispretoria.backtou.util.ViewModelFactory
 import com.google.android.material.snackbar.Snackbar
+import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.launch
 
 class HomeFragment : Fragment() {
 
@@ -46,6 +48,8 @@ class HomeFragment : Fragment() {
         setupClickListeners()
         // Uses the shared application dependencies to create the repository
         val app = requireActivity().application as BackToUApplication
+
+        loadGreeting(app)
 
         val repo = ItemRepository(
             app.apiService,
@@ -105,6 +109,16 @@ class HomeFragment : Fragment() {
             }
         }
     }
+
+    private fun loadGreeting(app: BackToUApplication) {
+        val userId = app.sessionManager.getUserId() ?: return
+        viewLifecycleOwner.lifecycleScope.launch {
+            val user = app.database.userDao().getUserOnce(userId)
+            val firstName = user?.fullName?.trim()?.split(" ")?.firstOrNull()
+            binding.tvGreeting.text = if (!firstName.isNullOrBlank()) "Hello $firstName" else "Hello"
+        }
+    }
+
     //Observes the recent items returned by the Home ViewModel
     private fun observeRecentItems(){
         viewModel.recentItemsState.observe(viewLifecycleOwner) { result ->
