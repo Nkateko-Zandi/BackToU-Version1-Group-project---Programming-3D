@@ -4,9 +4,12 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.ImageView
+import android.widget.TextView
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
 import androidx.navigation.fragment.findNavController
+import com.bumptech.glide.Glide
 import com.emerispretoria.backtou.BackToUApplication
 import com.emerispretoria.backtou.R
 import com.emerispretoria.backtou.data.remote.dto.ItemDto
@@ -124,7 +127,70 @@ class HomeFragment : Fragment() {
     }
 
     private fun displayRecentItems() {
-        TODO("Not yet implemented")
+        bindRecentItemCard(
+            index = 0,
+            card = binding.cardRecentItemOne,
+            image = binding.imgRecentItemOne,
+            name = binding.tvRecentItemOneName,
+            location = binding.tvRecentItemOneLocation,
+            info = binding.tvRecentItemOneInfo
+        )
+        bindRecentItemCard(
+            index = 1,
+            card = binding.cardRecentItemTwo,
+            image = binding.imgRecentItemTwo,
+            name = binding.tvRecentItemTwoName,
+            location = binding.tvRecentItemTwoLocation,
+            info = binding.tvRecentItemTwoInfo
+        )
+    }
+
+    private fun bindRecentItemCard(
+        index: Int,
+        card: View,
+        image: ImageView,
+        name: TextView,
+        location: TextView,
+        info: TextView
+    ) {
+        val item = recentItems.getOrNull(index)
+        if (item == null) {
+            card.visibility = View.GONE
+            return
+        }
+
+        card.visibility = View.VISIBLE
+        name.text = item.name
+        location.text = item.safeCollectionLocation ?: "Location not available"
+
+        val typeLabel = if (item.type.equals("FOUND", ignoreCase = true)) "Found" else "Lost"
+        info.text = "${timeAgo(item.dateReported)} - $typeLabel"
+
+        val imageUrl = item.images?.firstOrNull()
+        if (imageUrl != null) {
+            Glide.with(this)
+                .load(imageUrl)
+                .placeholder(R.mipmap.ic_launcher)
+                .error(R.mipmap.ic_launcher)
+                .into(image)
+        } else {
+            image.setImageResource(R.mipmap.ic_launcher)
+        }
+    }
+
+    // Falls back to the raw string if the date can't be parsed, rather than crashing again.
+    private fun timeAgo(isoDate: String): String {
+        return try {
+            val reportedAt = java.time.OffsetDateTime.parse(isoDate)
+            val minutes = java.time.Duration.between(reportedAt, java.time.OffsetDateTime.now()).toMinutes()
+            when {
+                minutes < 60 -> "${minutes}m ago"
+                minutes < 1440 -> "${minutes / 60}h ago"
+                else -> "${minutes / 1440}d ago"
+            }
+        } catch (e: Exception) {
+            isoDate
+        }
     }
 
     //Opens the details screen for the selected dashboard item
