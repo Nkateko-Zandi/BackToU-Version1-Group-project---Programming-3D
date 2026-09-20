@@ -16,47 +16,67 @@ import retrofit2.Response
 
 
 class AuthRepository(
-private val apiService: ApiService,
-private val userDao: UserDao,
-private val sessionManager: SessionManager
+        private val apiService: ApiService,
+        private val userDao: UserDao,
+        private val sessionManager: SessionManager
 ) {
 
-suspend fun loginWithGoogle(idToken: String, fullName: String?, email: String?): Resource<UserEntity> =
-runAuthCall("Google login") { apiService.login(LoginRequest(idToken, fullName, email)) }
+    suspend fun loginWithGoogle(idToken: String, fullName: String?, email: String?): Resource<UserEntity> =
+        runAuthCall("Google login") { apiService.login(LoginRequest(idToken, fullName, email)) }
 
-suspend fun registerWithPassword(fullName: String, email: String, password: String): Resource<UserEntity> =
-runAuthCall("Register") { apiService.register(RegisterRequest(fullName, email, password)) }
+    suspend fun loginWithPassword(email: String, password: String): Resource<UserEntity> =
+        runAuthCall("Password login") { apiService.loginWithPassword(PasswordLoginRequest(email, password)) }
 
-suspend fun loginWithPassword(email: String, password: String): Resource<UserEntity> =
-runAuthCall("Password login") { apiService.loginWithPassword(PasswordLoginRequest(email, password)) }
-
-private suspend fun runAuthCall(
-    action: String,
-        call: suspend () -> Response<LoginResponse>
-        ): Resource<UserEntity> {
-return try {
-        val response = call()
-        val body = response.body()
-when {
-    response.isSuccessful && body != null -> {
-    sessionManager.saveSession(body.sessionToken, body.user.id)
-    val entity = body.user.toEntity()
-    userDao.upsert(entity)
-    AppLogger.i(TAG, "$action succeeded for user id=${body.user.id} (new=${body.isNewUser})")
-    Resource.Success(entity)
-}
+    suspend fun registerWithPassword(fullName: String, email: String, password: String): Resource<Unit> {
+        return try {
+            val response = apiService.register(RegisterRequest(fullName, email, password))
+        when {
+            response.isSuccessful && response.body() != null -> {
+            AppLogger.i(TAG, "Register succeeded for email=$email (session discarded, user must log in)")
+            Resource.Success(Unit)
+    }
     response.code() == 409 -> Resource.Error("An account with this email already exists.")
-    response.code() == 401 -> Resource.Error("Incorrect email or password.")
-else -> {
-    AppLogger.w(TAG, "$action rejected by server: HTTP ${response.code()}")
+    else -> {
+        AppLogger.w(TAG, "Register rejected by server: HTTP ${response.code()}")
         Resource.Error("Request was rejected by the server (HTTP ${response.code()}).")
         }
     }
-} catch (io: IOException) {
-    AppLogger.e(TAG, "$action failed - no network", io)
-    Resource.Error("No internet connection. Connect and try again.", io)
-} catch (t: Throwable) {
-    AppLogger.e(TAG, "$action failed unexpectedly", t)
+    } catch (io: IOException) {
+        AppLogger.e(TAG, "Register failed - no network", io)
+        Resource.Error("No internet connection. Connect and try again.", io)
+    } catch (t: Throwable) {
+        AppLogger.e(TAG, "Register failed unexpectedly", t)
+        Resource.Error("Something went wrong. Please try again.", t)
+    }
+}
+
+private suspend fun runAuthCall(
+    action: String,
+    call: suspend () -> Response<LoginResponse>
+): Resource<UserEntity> {
+    return try {
+        val response = call()
+        val body = response.body()
+    when {
+        response.isSuccessful && body != null -> {
+        sessionManager.saveSession(body.sessionToken, body.user.id)
+        val entity = body.user.toEntity()
+        userDao.upsert(entity)
+        AppLogger.i(TAG, "$action succeeded for user id=${body.user.id} (new=${body.isNewUser})")
+        Resource.Success(entity)
+    }
+        response.code() == 409 -> Resource.Error("An account with this email already exists.")
+        response.code() == 401 -> Resource.Error("Incorrect email or password.")
+    else -> {
+        AppLogger.w(TAG, "$action rejected by server: HTTP ${response.code()}")
+        Resource.Error("Request was rejected by the server (HTTP ${response.code()}).")
+        }
+    }
+    } catch (io: IOException) {
+        AppLogger.e(TAG, "$action failed - no network", io)
+        Resource.Error("No internet connection. Connect and try again.", io)
+    } catch (t: Throwable) {
+        AppLogger.e(TAG, "$action failed unexpectedly", t)
         Resource.Error("Something went wrong. Please try again.", t)
     }
 }
@@ -71,8 +91,8 @@ suspend fun logout() {
 fun isLoggedIn(): Boolean = sessionManager.isLoggedIn()
 
 companion object {
-    private const val TAG = "AuthRepository"
-    }
+private const val TAG = "AuthRepository"
+}
 }
 
 fun UserDto.toEntity(): UserEntity = UserEntity(

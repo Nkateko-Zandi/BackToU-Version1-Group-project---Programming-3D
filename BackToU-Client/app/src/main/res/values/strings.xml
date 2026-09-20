@@ -22,6 +22,7 @@
     <string name="login_sign_in_button">Log In</string>
     <string name="login_no_account_prompt">Don\'t have an account? Create one</string>
     <string name="login_error_invalid_email">Enter a valid email address.</string>
+    <string name="create_account_success">Account created! Please log in.</string>
 
     <string name="create_account_title">Create Account</string>
     <string name="create_account_subtitle">Sign up with your details — no Google account needed.</string>
