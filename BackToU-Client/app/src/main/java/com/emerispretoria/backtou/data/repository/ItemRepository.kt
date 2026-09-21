@@ -15,6 +15,7 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 import java.util.TimeZone
+import com.emerispretoria.backtou.data.remote.dto.CampusDto
 
 /**
  * Member 2 — wires [ApiService] + [ItemDao] for lost/found reporting.
@@ -244,6 +245,25 @@ class ItemRepository(
             }
 
         } catch (io: IOException) {
+            Resource.Error("No internet connection.")
+        } catch (t: Throwable) {
+            Resource.Error(
+                "Couldn't load categories: ${t.message}"
+            )
+        }
+    }
+    //Member 3 - Gets campuses used by the Search filters
+    suspend fun getCampuses(): Resource<List<CampusDto>>{
+        return try {
+            val response = apiService.getCampuses()
+            val campuses = response.body()
+
+            if (response.isSuccessful && campuses != null){
+                Resource.Success(campuses)
+            }else {
+                Resource.Error("Couldn't load campuses (HTTP${response.code()}")
+            }
+        }catch (io: IOException) {
             Resource.Error("No internet connection.")
         } catch (t: Throwable) {
             Resource.Error(

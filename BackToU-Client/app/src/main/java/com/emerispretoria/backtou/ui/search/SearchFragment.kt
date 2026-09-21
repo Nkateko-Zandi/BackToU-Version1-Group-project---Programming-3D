@@ -17,6 +17,7 @@ import com.emerispretoria.backtou.util.Resource
 import com.emerispretoria.backtou.util.ViewModelFactory
 import com.google.android.material.snackbar.Snackbar
 import com.emerispretoria.backtou.data.remote.dto.CategoryDto
+import com.emerispretoria.backtou.data.remote.dto.ItemDto
 
 /**
  * Member 3 - Allows users to browse, search and filter
@@ -43,6 +44,8 @@ class SearchFragment : Fragment() {
     private var campuses: List<CampusDto> = emptyList()
     private var selectedCampusId: Int? = null
     private var selectedDate: String? = null
+    //Controls how the search results are sorted
+    private var selectedSort: String ="ALL"
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -68,11 +71,33 @@ class SearchFragment : Fragment() {
         setupViewModel()
         setupRecyclerView()
         setupClickListeners()
+
         observeSearchResults()
         observeCategories()
+        observeCampuses()
+
+        //Load filter data from the API
+        viewModel.loadCategories()
+        viewModel.loadCampuses()
 
         // Ensures "All" is selected when the screen first opens
         updateStatusSelection()
+    }
+
+    private fun observeCampuses() {
+        viewModel.campusesState.observe(viewLifecycleOwner) {result ->
+            when( result){
+                is Resource.Loading -> {
+                    //No seperate loader needed
+                }
+                is Resource.Success -> {
+                    campuses = result.data
+                }
+                is Resource.Error -> {
+                    Snackbar.make(binding.root, result.message, Snackbar.LENGTH_LONG).show()
+                }
+            }
+        }
     }
 
     /**
@@ -163,6 +188,9 @@ class SearchFragment : Fragment() {
         binding.btnDateFilter.setOnClickListener {
             showDatePicker()
         }
+        binding.btnSortFilter.setOnClickListener {
+            showSortDialog()
+        }
         // Apply the current search criteria
         binding.btnApplyFilters.setOnClickListener {
             applyFilters()
@@ -173,6 +201,59 @@ class SearchFragment : Fragment() {
             clearFilters()
         }
     }
+
+    private fun showSortDialog() {
+        val options = arrayOf(
+            "All","Newest first","Oldest first","Name A-Z"
+        )
+        androidx.appcompat.app.AlertDialog.Builder(requireContext())
+            .setTitle("Sort By")
+            .setItems(options) { _, position ->
+                when(position) {
+                    0 -> {
+                        selectedSort = "ALL"
+                        binding.btnSortFilter.text =
+                            "Sort By\nAll"
+                    }
+
+                    1 -> {
+                        selectedSort = "NEWEST"
+                        binding.btnSortFilter.text =
+                            "Sort By\nNewest first"
+                    }
+
+                    2 -> {
+                        selectedSort = "OLDEST"
+                        binding.btnSortFilter.text =
+                            "Sort By\nOldest first"
+                    }
+
+                    3 -> {
+                        selectedSort = "NAME"
+                        binding.btnSortFilter.text =
+                            "Sort By\nName A-Z"
+                    }
+                }
+            }.show()
+    }
+    private fun sortItems(
+        items: List<ItemDto>
+    ): List<ItemDto> {
+        return when (selectedSort){
+            "NEWEST" -> {
+                items.sortedByDescending { it.dateReported }
+            }
+            "OLDEST" -> {
+                items.sortedBy { it.dateReported }
+            }
+            "NAME" -> {
+                items.sortedBy { it.name.lowercase() }
+            }
+            else -> items
+        }
+
+    }
+
     private fun showDatePicker() {
         val calendar = java.util.Calendar.getInstance()
         val year = calendar.get(java.util.Calendar.YEAR)
@@ -318,22 +399,16 @@ class SearchFragment : Fragment() {
                 }
 
                 is Resource.Success -> {
+                    binding.progressSearch.visibility = View.GONE
 
-                    binding.progressSearch.visibility =
-                        View.GONE
+                    // Sort the results using the selected option
+                    val items = sortItems(result.data)
 
-                    val items = result.data
-
-                    // Display the API results
                     searchAdapter.submitList(items)
 
-                    // Display an empty state when nothing matched
                     binding.tvNoResults.visibility =
-                        if (items.isEmpty()) {
-                            View.VISIBLE
-                        } else {
-                            View.GONE
-                        }
+                        if (items.isEmpty()) View.VISIBLE else View.GONE
+
                 }
 
                 is Resource.Error -> {
@@ -437,6 +512,7 @@ class SearchFragment : Fragment() {
         selectedCategoryId = null
         selectedCampusId = null
         selectedDate = null
+        selectedSort = "ALL"
 
         // Reset filter labels
         binding.btnCategoryFilter.text =
