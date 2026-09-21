@@ -4,6 +4,7 @@ import com.emerispretoria.backtou.data.local.dao.ItemDao
 import com.emerispretoria.backtou.data.local.entity.ItemEntity
 import com.emerispretoria.backtou.data.local.entity.ItemImageEntity
 import com.emerispretoria.backtou.data.remote.ApiService
+import com.emerispretoria.backtou.data.remote.dto.CategoryDto
 import com.emerispretoria.backtou.data.remote.dto.CreateItemRequest
 import com.emerispretoria.backtou.data.remote.dto.ItemDto
 import com.emerispretoria.backtou.data.session.SessionManager
@@ -225,6 +226,29 @@ class ItemRepository(
             Resource.Error("No internet connection")
         }catch (t: Throwable){
             Resource.Error("Couldn't search for items: ${t.message}")
+        }
+    }
+    // Member 3 - Gets categories used by the Search filters
+    suspend fun getCategories(): Resource<List<CategoryDto>> {
+
+        return try {
+            val response = apiService.getCategories()
+            val categories = response.body()
+
+            if (response.isSuccessful && categories != null) {
+                Resource.Success(categories)
+            } else {
+                Resource.Error(
+                    "Couldn't load categories (HTTP ${response.code()})."
+                )
+            }
+
+        } catch (io: IOException) {
+            Resource.Error("No internet connection.")
+        } catch (t: Throwable) {
+            Resource.Error(
+                "Couldn't load categories: ${t.message}"
+            )
         }
     }
     private suspend fun safeInsert(entity: ItemEntity): Long {
