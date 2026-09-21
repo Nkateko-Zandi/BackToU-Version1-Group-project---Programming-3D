@@ -45,7 +45,8 @@ class MyReportFragment : Fragment() {
         val repo = ItemRepository(
             app.apiService,
             app.database.itemDao(),
-            app.sessionManager
+            app.sessionManager,
+            app
         )
         //Initailise the ViewModel using the shared repository for loading the user's reports
         viewModel = ViewModelProvider(

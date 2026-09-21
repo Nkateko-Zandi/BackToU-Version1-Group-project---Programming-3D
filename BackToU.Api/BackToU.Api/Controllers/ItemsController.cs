@@ -1,7 +1,8 @@
-using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
 using BackToU.Api.Data;
 using BackToU.Api.Models;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 
 namespace BackToU.Api.Controllers
 {
@@ -11,11 +12,13 @@ namespace BackToU.Api.Controllers
     {
         private readonly AppDbContext _db;
         private readonly ILogger<ItemsController> _logger;
+        private readonly IWebHostEnvironment _env;
 
-        public ItemsController(AppDbContext db, ILogger<ItemsController> logger)
+        public ItemsController(AppDbContext db, ILogger<ItemsController> logger, IWebHostEnvironment env)
         {
             _db = db;
             _logger = logger;
+            _env = env;
         }
 
         [HttpGet]
@@ -242,27 +245,46 @@ namespace BackToU.Api.Controllers
         }
 
         [HttpPost("{id:int}/images")]
-        public async Task<IActionResult> UploadImage(int id, [FromBody] UploadImageRequest request)
+        [RequestSizeLimit(10_000_000)] // 10 MB per image
+        public async Task<IActionResult> UploadImage(int id, IFormFile file)
         {
-            _logger.LogInformation("POST /api/items/{Id}/images", id);
+            _logger.LogInformation("POST /api/items/{Id}/images - {FileName} ({Size} bytes)", id, file?.FileName, file?.Length);
+
             var item = await _db.Items.FindAsync(id);
             if (item == null)
                 return NotFound(new { message = $"Item {id} not found." });
 
-            if (string.IsNullOrWhiteSpace(request.ImageUrl))
-                return BadRequest(new { message = "Image URL is required." });
+            if (file == null || file.Length == 0)
+                return BadRequest(new { message = "An image file is required." });
+
+            var allowedExtensions = new[] { ".jpg", ".jpeg", ".png", ".webp" };
+            var extension = Path.GetExtension(file.FileName).ToLowerInvariant();
+            if (string.IsNullOrEmpty(extension) || !allowedExtensions.Contains(extension))
+                extension = ".jpg";
+
+            var fileName = $"{Guid.NewGuid()}{extension}";
+            var uploadsFolder = Path.Combine(_env.ContentRootPath, "wwwroot", "uploads", "items");
+            Directory.CreateDirectory(uploadsFolder);
+
+            var filePath = Path.Combine(uploadsFolder, fileName);
+            using (var stream = new FileStream(filePath, FileMode.Create))
+            {
+                await file.CopyToAsync(stream);
+            }
+
+            var relativeUrl = $"/uploads/items/{fileName}";
 
             var image = new ItemImage
             {
                 ItemId = id,
-                ImageUrl = request.ImageUrl.Trim(),
+                ImageUrl = relativeUrl,
                 UploadedAt = DateTime.UtcNow
             };
 
             _db.ItemImages.Add(image);
             await _db.SaveChangesAsync();
 
-            _logger.LogInformation("Image uploaded for item {Id}: {Url}", id, request.ImageUrl);
+            _logger.LogInformation("Image saved for item {Id}: {Url}", id, relativeUrl);
             return Ok(new { id = image.Id, imageUrl = image.ImageUrl, uploadedAt = image.UploadedAt });
         }
 
@@ -274,6 +296,7 @@ namespace BackToU.Api.Controllers
             description = item.Description,
             categoryId = item.CategoryId,
             locationId = item.LocationId,
+            locationName = item.Location?.Building,
             dateReported = item.DateReported.ToString("yyyy-MM-dd"),
             timeReported = item.TimeReported,
             status = item.Status,

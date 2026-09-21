@@ -13,12 +13,15 @@ import com.emerispretoria.backtou.data.remote.dto.SettingsDto
 import com.emerispretoria.backtou.data.remote.dto.SyncItemsRequest
 import com.emerispretoria.backtou.data.remote.dto.UpdateProfileRequest
 import com.emerispretoria.backtou.data.remote.dto.UserDto
+import okhttp3.MultipartBody
 import retrofit2.Response
 import retrofit2.http.Body
 import retrofit2.http.DELETE
 import retrofit2.http.GET
+import retrofit2.http.Multipart
 import retrofit2.http.POST
 import retrofit2.http.PUT
+import retrofit2.http.Part
 import retrofit2.http.Path
 import retrofit2.http.Query
 
@@ -83,8 +86,9 @@ interface ApiService {
     @DELETE("api/items/{id}")
     suspend fun deleteItem(@Path("id") id: Int): Response<Unit>
 
+    @Multipart
     @POST("api/items/{id}/images")
-    suspend fun uploadImage(@Path("id") id: Int, @Body request: Map<String, String>): Response<Unit>
+    suspend fun uploadItemImage(@Path("id") itemId: Int,@Part file: MultipartBody.Part): Response<Unit>
 
     // ---- Browse / search / recovery (Member 3) ----
 
