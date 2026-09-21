@@ -10,12 +10,16 @@ jobs:
   build-and-test:
     runs-on: ubuntu-latest
 
+    defaults:
+      run:
+        working-directory: ./BackToU-Client
+
     steps:
       # Get the project code
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      # Set up Java for the Android project
+      # Set up Java for the Android/Gradle build
       - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
@@ -23,14 +27,14 @@ jobs:
           java-version: "17"
           cache: gradle
 
-      # Allow Gradle to run on the GitHub Linux machine
+      # Allow Gradle to run on the Linux runner
       - name: Make Gradle executable
         run: chmod +x ./gradlew
 
-      # Build the Android application
+      # Build the BackToU Android application
       - name: Build debug application
         run: ./gradlew assembleDebug
 
-      # Run unit tests
+      # Run the BackToU unit tests
       - name: Run unit tests
         run: ./gradlew testDebugUnitTest
