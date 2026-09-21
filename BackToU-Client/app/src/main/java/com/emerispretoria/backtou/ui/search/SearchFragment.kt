@@ -111,7 +111,8 @@ class SearchFragment : Fragment() {
         val repository = ItemRepository(
             app.apiService,
             app.database.itemDao(),
-            app.sessionManager
+            app.sessionManager,
+            app
         )
 
         viewModel = ViewModelProvider(

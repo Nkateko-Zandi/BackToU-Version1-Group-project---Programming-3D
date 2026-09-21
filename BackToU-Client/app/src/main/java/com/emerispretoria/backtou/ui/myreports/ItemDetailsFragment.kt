@@ -11,6 +11,7 @@ import com.bumptech.glide.Glide
 import com.emerispretoria.backtou.BackToUApplication
 import com.emerispretoria.backtou.R
 import com.emerispretoria.backtou.data.remote.dto.ItemDto
+import com.emerispretoria.backtou.data.remote.dto.toAbsoluteImageUrl
 import com.emerispretoria.backtou.data.repository.ItemRepository
 import com.emerispretoria.backtou.databinding.FragmentItemDetailsBinding
 import com.emerispretoria.backtou.util.Resource
@@ -57,7 +58,8 @@ class ItemDetailsFragment : Fragment() {
         val repo = ItemRepository(
             app.apiService,
             app.database.itemDao(),
-            app.sessionManager
+            app.sessionManager,
+            app
         )
 
         // Initialises the ViewModel used to load the selected item's details
@@ -141,10 +143,10 @@ class ItemDetailsFragment : Fragment() {
         }
 
         binding.tvLocation.text =
-            item.safeCollectionLocation ?: "Location not available"
+            item.locationName ?: item.safeCollectionLocation ?: "Location not available"
 
         // Displays the first item image when one is available
-        val imageUrl = item.images?.firstOrNull()
+        val imageUrl = item.images?.firstOrNull()?.toAbsoluteImageUrl()
 
         if (imageUrl != null) {
             Glide.with(this)

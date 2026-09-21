@@ -1,5 +1,7 @@
 package com.emerispretoria.backtou.data.repository
 
+import android.content.Context
+import android.net.Uri
 import com.emerispretoria.backtou.data.local.dao.ItemDao
 import com.emerispretoria.backtou.data.local.entity.ItemEntity
 import com.emerispretoria.backtou.data.local.entity.ItemImageEntity
@@ -16,6 +18,9 @@ import java.util.Date
 import java.util.Locale
 import java.util.TimeZone
 import com.emerispretoria.backtou.data.remote.dto.CampusDto
+import okhttp3.MultipartBody
+import okhttp3.MediaType.Companion.toMediaTypeOrNull
+import okhttp3.RequestBody.Companion.toRequestBody
 
 /**
  * Member 2 — wires [ApiService] + [ItemDao] for lost/found reporting.
@@ -24,7 +29,8 @@ import com.emerispretoria.backtou.data.remote.dto.CampusDto
 class ItemRepository(
     private val apiService: ApiService,
     private val itemDao: ItemDao,
-    private val sessionManager: SessionManager
+    private val sessionManager: SessionManager,
+    private val context: Context
 ) {
 
     suspend fun createItem(
@@ -81,13 +87,10 @@ class ItemRepository(
                         ItemImageEntity(itemLocalId = localId, remoteId = null, imageUrl = it, uploadedAt = nowIso)
                     }
                     itemDao.insertImages(imgs)
-                    // Upload each photo reference to API (prototype stores URL string)
+                    // Actually upload the photo bytes to the API - the local content:// URI
+                    // only means something on this device, so we read it and send the file itself.
                     imageUrls.take(3).forEach { url ->
-                        try {
-                            val up = apiService.uploadImage(body.id, mapOf("imageUrl" to url))
-                            if (up.isSuccessful) AppLogger.d(TAG, "Photo uploaded for ${body.id} url=$url")
-                            else AppLogger.w(TAG, "Photo upload rejected ${up.code()} for ${body.id}")
-                        } catch (e: Exception) { AppLogger.w(TAG, "Photo upload failed for ${body.id}", e) }
+                        uploadImageFile(body.id, url)
                     }
                 }
                 AppLogger.i(TAG, "Item created server id=${body.id} type=$type")
@@ -283,6 +286,26 @@ class ItemRepository(
         }
     }
 
+    private suspend fun uploadImageFile(itemId: Int, uriString: String) {
+        try {
+            val uri = Uri.parse(uriString)
+            val resolver = context.contentResolver
+            val bytes = resolver.openInputStream(uri)?.use { it.readBytes() } ?: return
+            val mimeType = resolver.getType(uri) ?: "image/jpeg"
+            val extension = when {
+                mimeType.contains("png") -> "png"
+                mimeType.contains("webp") -> "webp"
+                else -> "jpg"
+            }
+            val requestBody = bytes.toRequestBody(mimeType.toMediaTypeOrNull())
+            val part = MultipartBody.Part.createFormData("file", "photo_$itemId.$extension", requestBody)
+            val up = apiService.uploadItemImage(itemId, part)
+            if (up.isSuccessful) AppLogger.d(TAG, "Photo uploaded for $itemId")
+            else AppLogger.w(TAG, "Photo upload rejected ${up.code()} for $itemId")
+        } catch (e: Exception) {
+            AppLogger.w(TAG, "Photo upload failed for $itemId", e)
+        }
+    }
     private fun isoNow(): String {
         val sdf = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss'Z'", Locale.US)
         sdf.timeZone = TimeZone.getTimeZone("UTC")

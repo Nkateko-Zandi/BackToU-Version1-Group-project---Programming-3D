@@ -15,6 +15,7 @@ data class ItemDto(
     @SerializedName("description") val description: String,
     @SerializedName("categoryId") val categoryId: Int?,
     @SerializedName("locationId") val locationId: Int?,
+    @SerializedName("locationName") val locationName: String? = null,
     @SerializedName("dateReported") val dateReported: String,
     @SerializedName("timeReported") val timeReported: String?,
     @SerializedName("status") val status: String,
@@ -33,3 +34,7 @@ data class CreateItemRequest(
     @SerializedName("timeReported") val timeReported: String? = null,
     @SerializedName("safeCollectionLocation") val safeCollectionLocation: String? = null
 )
+
+fun String.toAbsoluteImageUrl(): String =
+    if (this.startsWith("http")) this
+    else com.emerispretoria.backtou.BuildConfig.API_BASE_URL.trimEnd('/') + this

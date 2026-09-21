@@ -71,7 +71,7 @@ class ReportFoundItemFragment : Fragment() {
         AppLogger.d(TAG, "ReportFoundItemFragment onViewCreated")
         Configuration.getInstance().userAgentValue = requireContext().packageName
         val app = requireActivity().application as BackToUApplication
-        val repo = com.emerispretoria.backtou.data.repository.ItemRepository(app.apiService, app.database.itemDao(), app.sessionManager)
+        val repo = com.emerispretoria.backtou.data.repository.ItemRepository(app.apiService, app.database.itemDao(), app.sessionManager, app)
         viewModel = ViewModelProvider(this, ViewModelFactory { ItemViewModel(repo) })[ItemViewModel::class.java]
 
         binding.toolbarReportFound.setNavigationOnClickListener { findNavController().navigateUp() }

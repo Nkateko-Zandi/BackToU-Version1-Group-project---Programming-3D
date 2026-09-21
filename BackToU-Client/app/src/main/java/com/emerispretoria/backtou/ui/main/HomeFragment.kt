@@ -19,6 +19,7 @@ import com.emerispretoria.backtou.util.Resource
 import com.emerispretoria.backtou.util.ViewModelFactory
 import com.google.android.material.snackbar.Snackbar
 import androidx.lifecycle.lifecycleScope
+import com.emerispretoria.backtou.data.remote.dto.toAbsoluteImageUrl
 import kotlinx.coroutines.launch
 
 class HomeFragment : Fragment() {
@@ -54,7 +55,8 @@ class HomeFragment : Fragment() {
         val repo = ItemRepository(
             app.apiService,
             app.database.itemDao(),
-            app.sessionManager
+            app.sessionManager,
+            app
         )
 
         // Initialises the ViewModel used to load recent dashboard items
@@ -175,12 +177,12 @@ class HomeFragment : Fragment() {
 
         card.visibility = View.VISIBLE
         name.text = item.name
-        location.text = item.safeCollectionLocation ?: "Location not available"
+        location.text = item.locationName ?: item.safeCollectionLocation ?: "Location not available"
 
         val typeLabel = if (item.type.equals("FOUND", ignoreCase = true)) "Found" else "Lost"
         info.text = "${timeAgo(item.dateReported)} - $typeLabel"
 
-        val imageUrl = item.images?.firstOrNull()
+        val imageUrl = item.images?.firstOrNull()?.toAbsoluteImageUrl()
         if (imageUrl != null) {
             Glide.with(this)
                 .load(imageUrl)

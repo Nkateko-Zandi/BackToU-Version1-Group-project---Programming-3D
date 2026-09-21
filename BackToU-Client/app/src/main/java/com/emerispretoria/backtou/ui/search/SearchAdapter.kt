@@ -6,6 +6,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
 import com.emerispretoria.backtou.R
 import com.emerispretoria.backtou.data.remote.dto.ItemDto
+import com.emerispretoria.backtou.data.remote.dto.toAbsoluteImageUrl
 import com.emerispretoria.backtou.databinding.ItemSearchResultBinding
 
 /**
@@ -57,13 +58,13 @@ class SearchAdapter(
             binding.tvSearchItemName.text = item.name
 
             binding.tvSearchItemLocation.text =
-                item.safeCollectionLocation ?: "Location not available"
+                item.locationName ?: item.safeCollectionLocation ?: "Location not available"
 
             binding.tvSearchItemInfo.text =
                 "${formatType(item.type)} • ${item.dateReported}"
 
             // Display the first image uploaded with the report
-            val imageUrl = item.images.firstOrNull()
+            val imageUrl = item.images.firstOrNull()?.toAbsoluteImageUrl()
 
             if (imageUrl != null) {
                 Glide.with(binding.root.context)
