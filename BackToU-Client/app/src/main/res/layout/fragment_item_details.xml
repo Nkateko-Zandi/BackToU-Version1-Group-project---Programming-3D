@@ -4,7 +4,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@android:color/white">
+    android:background="@color/backtou_surface">
 
     <!-- Top bar -->
     <ImageButton
@@ -19,14 +19,14 @@
         android:src="@android:drawable/ic_media_previous"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:tint="#000000" />
+        app:tint="@color/backtou_on_surface" />
 
     <TextView
         android:id="@+id/tvDetailsTitle"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Details"
-        android:textColor="#000000"
+        android:textColor="@color/backtou_on_surface"
         android:textSize="20sp"
         android:textStyle="bold"
         app:layout_constraintBottom_toBottomOf="@id/btnBack"
@@ -61,7 +61,7 @@
                 android:layout_gravity="center_horizontal"
                 app:cardCornerRadius="4dp"
                 app:cardElevation="0dp"
-                app:strokeColor="#D9D9D9"
+                app:strokeColor="@color/backtou_outline"
                 app:strokeWidth="1dp">
 
                 <ImageView
@@ -80,10 +80,10 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                app:cardBackgroundColor="@android:color/white"
+                app:cardBackgroundColor="@color/backtou_surface"
                 app:cardCornerRadius="4dp"
                 app:cardElevation="0dp"
-                app:strokeColor="#D9D9D9"
+                app:strokeColor="@color/backtou_outline"
                 app:strokeWidth="1dp">
 
                 <LinearLayout
@@ -98,7 +98,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="iPhone 13"
-                        android:textColor="#000000"
+                        android:textColor="@color/backtou_on_surface"
                         android:textSize="18sp"
                         android:textStyle="bold" />
 
@@ -113,7 +113,7 @@
                             android:layout_width="100dp"
                             android:layout_height="wrap_content"
                             android:text="Category"
-                            android:textColor="#000000"
+                            android:textColor="@color/backtou_on_surface"
                             android:textSize="14sp" />
 
                         <TextView
@@ -122,7 +122,7 @@
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:text="Phone"
-                            android:textColor="#000000"
+                            android:textColor="@color/backtou_on_surface"
                             android:textSize="14sp" />
 
                     </LinearLayout>
@@ -139,7 +139,7 @@
                             android:layout_width="100dp"
                             android:layout_height="wrap_content"
                             android:text="Found At"
-                            android:textColor="#000000"
+                            android:textColor="@color/backtou_on_surface"
                             android:textSize="14sp" />
 
                         <TextView
@@ -148,7 +148,7 @@
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:text="Library"
-                            android:textColor="#000000"
+                            android:textColor="@color/backtou_on_surface"
                             android:textSize="14sp" />
 
                     </LinearLayout>
@@ -165,7 +165,7 @@
                             android:layout_width="100dp"
                             android:layout_height="wrap_content"
                             android:text="Date Found"
-                            android:textColor="#000000"
+                            android:textColor="@color/backtou_on_surface"
                             android:textSize="14sp" />
 
                         <TextView
@@ -174,7 +174,7 @@
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:text="20 August 2026, 10:30 AM"
-                            android:textColor="#000000"
+                            android:textColor="@color/backtou_on_surface"
                             android:textSize="14sp" />
 
                     </LinearLayout>
@@ -190,7 +190,7 @@
                             android:layout_width="100dp"
                             android:layout_height="wrap_content"
                             android:text="Status"
-                            android:textColor="#000000"
+                            android:textColor="@color/backtou_on_surface"
                             android:textSize="14sp" />
 
                         <TextView
@@ -199,7 +199,7 @@
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:text="Active"
-                            android:textColor="#000000"
+                            android:textColor="@color/backtou_on_surface"
                             android:textSize="14sp" />
 
                     </LinearLayout>
@@ -215,7 +215,7 @@
                             android:layout_width="100dp"
                             android:layout_height="wrap_content"
                             android:text="Description"
-                            android:textColor="#000000"
+                            android:textColor="@color/backtou_on_surface"
                             android:textSize="14sp" />
 
                         <TextView
@@ -224,7 +224,7 @@
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:text="Black iPhone 13, with a grey cover"
-                            android:textColor="#000000"
+                            android:textColor="@color/backtou_on_surface"
                             android:textSize="14sp" />
 
                     </LinearLayout>
@@ -237,9 +237,9 @@
                         android:layout_marginTop="28dp"
                         android:text="Contact Finder"
                         android:textAllCaps="false"
-                        android:textColor="@android:color/white"
+                        android:textColor="@color/backtou_on_primary"
                         android:textStyle="bold"
-                        app:backgroundTint="#2964D0"
+                        app:backgroundTint="@color/backtou_primary"
                         app:cornerRadius="6dp" />
 
                     <!-- Report item -->
@@ -250,11 +250,11 @@
                         android:layout_marginTop="10dp"
                         android:text="Report This Item"
                         android:textAllCaps="false"
-                        android:textColor="#2964D0"
+                        android:textColor="@color/backtou_primary"
                         android:textStyle="bold"
-                        app:backgroundTint="@android:color/white"
+                        app:backgroundTint="@color/backtou_surface"
                         app:cornerRadius="6dp"
-                        app:strokeColor="#2964D0"
+                        app:strokeColor="@color/backtou_primary"
                         app:strokeWidth="2dp" />
 
                 </LinearLayout>
