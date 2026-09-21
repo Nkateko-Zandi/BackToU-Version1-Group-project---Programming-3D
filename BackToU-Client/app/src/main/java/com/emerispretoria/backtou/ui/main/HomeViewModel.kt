@@ -19,6 +19,6 @@ class HomeViewModel (
     //Loads the most recent items for the dashboard
     fun loadRecentItems() {
         _recentItemsState.value = Resource.Loading
-        viewModelScope.launch { _recentItemsState.value = itemRepository.geteRecentItems() }
+        viewModelScope.launch { _recentItemsState.value = itemRepository.getRecentItems() }
     }
 }

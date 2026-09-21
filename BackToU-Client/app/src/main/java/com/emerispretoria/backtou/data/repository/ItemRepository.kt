@@ -4,6 +4,7 @@ import com.emerispretoria.backtou.data.local.dao.ItemDao
 import com.emerispretoria.backtou.data.local.entity.ItemEntity
 import com.emerispretoria.backtou.data.local.entity.ItemImageEntity
 import com.emerispretoria.backtou.data.remote.ApiService
+import com.emerispretoria.backtou.data.remote.dto.CategoryDto
 import com.emerispretoria.backtou.data.remote.dto.CreateItemRequest
 import com.emerispretoria.backtou.data.remote.dto.ItemDto
 import com.emerispretoria.backtou.data.session.SessionManager
@@ -14,6 +15,7 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 import java.util.TimeZone
+import com.emerispretoria.backtou.data.remote.dto.CampusDto
 
 /**
  * Member 2 — wires [ApiService] + [ItemDao] for lost/found reporting.
@@ -179,7 +181,7 @@ class ItemRepository(
         }
     }
     //Member 3 - Gets the most recent items for the dashboard
-    suspend fun geteRecentItems(): Resource<List<ItemDto>> {
+    suspend fun getRecentItems(): Resource<List<ItemDto>> {
         return try {
             val response = apiService.getItems()
             val items = response.body()
@@ -196,6 +198,77 @@ class ItemRepository(
             Resource.Error("No internet connection")
         }catch (t: Throwable){
             Resource.Error("Couldn't load recent items: ${t.message}")
+        }
+    }
+    //Member 3 - Searches for items using the selected search filters
+    suspend fun searchItems (
+        keyword: String? = null,
+        categoryId: Int? = null,
+        campusId: Int? = null,
+        type: String? = null,
+        date: String? = null
+    ): Resource<List<ItemDto>>{
+        return try{
+            val response = apiService.searchItems(
+                keyword = keyword,
+                categoryId = categoryId,
+                campusId= campusId,
+                type = type,
+                date = date
+            )
+            val items = response.body()
+
+            if (response.isSuccessful && items != null){
+                Resource.Success(items)
+            }else {
+                Resource.Error("Couldn't search for items (HTTP ${response.code()}")
+            }
+        }catch (io: IOException){
+            Resource.Error("No internet connection")
+        }catch (t: Throwable){
+            Resource.Error("Couldn't search for items: ${t.message}")
+        }
+    }
+    // Member 3 - Gets categories used by the Search filters
+    suspend fun getCategories(): Resource<List<CategoryDto>> {
+
+        return try {
+            val response = apiService.getCategories()
+            val categories = response.body()
+
+            if (response.isSuccessful && categories != null) {
+                Resource.Success(categories)
+            } else {
+                Resource.Error(
+                    "Couldn't load categories (HTTP ${response.code()})."
+                )
+            }
+
+        } catch (io: IOException) {
+            Resource.Error("No internet connection.")
+        } catch (t: Throwable) {
+            Resource.Error(
+                "Couldn't load categories: ${t.message}"
+            )
+        }
+    }
+    //Member 3 - Gets campuses used by the Search filters
+    suspend fun getCampuses(): Resource<List<CampusDto>>{
+        return try {
+            val response = apiService.getCampuses()
+            val campuses = response.body()
+
+            if (response.isSuccessful && campuses != null){
+                Resource.Success(campuses)
+            }else {
+                Resource.Error("Couldn't load campuses (HTTP${response.code()}")
+            }
+        }catch (io: IOException) {
+            Resource.Error("No internet connection.")
+        } catch (t: Throwable) {
+            Resource.Error(
+                "Couldn't load categories: ${t.message}"
+            )
         }
     }
     private suspend fun safeInsert(entity: ItemEntity): Long {
