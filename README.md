@@ -1,11 +1,17 @@
 # BackToU — Campus Lost & Found
 
-> **PROG7314 Part 2 — ST10443456** | `prog7314-2026-prog7314-2026-part2-st10443456` | Branch: `docs/readme-technical-report`
+> **PROG7314 Part 2 — ST10443456** | `prog7314-2026-prog7314-2026-part2-st10443456`
 
 [![Android CI](https://github.com/EMGPPT/prog7314-2026-prog7314-2026-part2-st10443456/actions/workflows/android-ci.yml/badge.svg)](https://github.com/EMGPPT/prog7314-2026-prog7314-2026-part2-st10443456/actions/workflows/android-ci.yml) [![Release v1.0.0](https://img.shields.io/badge/Release-v1.0.0-success)](https://github.com/EMGPPT/prog7314-2026-prog7314-2026-part2-st10443456/releases/tag/v1.0.0)
 ![Kotlin](https://img.shields.io/badge/Kotlin-2.0-purple) ![Android](https://img.shields.io/badge/Android-SDK_36-green) ![API](https://img.shields.io/badge/API-.NET_10-blue)
 
-> **Deployment:** **[v1.0.0 — GitHub Release](https://github.com/EMGPPT/prog7314-2026-prog7314-2026-part2-st10443456/releases/tag/v1.0.0)** — published APK (`app-debug.apk`) + source. Cloud API: `https://backtou-api-hxhfbrdve5bjdtg4.southafricanorth-01.azurewebsites.net` (Release `BACKTOU_API_BASE_URL_RELEASE` in `BackToU-Client/gradle.properties:10`).
+## Links
+
+DEPLOY LINK: https://github.com/EMGPPT/prog7314-2026-prog7314-2026-part2-st10443456/releases/tag/v1.0.0
+
+YOUTUBE VIDEO LINK 1: _pending — will be added_
+
+YOUTUBE VIDEO LINK 2: _pending — will be added_
 
 ---
 
@@ -238,8 +244,7 @@ jobs:
 
 ### 3.4 Versioning & Releases
 
-- **App version:** `versionCode 1`, `versionName 0.1.0-prototype` (`app/build.gradle.kts:14`) — published as **[v1.0.0](https://github.com/EMGPPT/prog7314-2026-prog7314-2026-part2-st10443456/releases/tag/v1.0.0)**.
-- **Release:** [v1.0.0 — GitHub Release](https://github.com/EMGPPT/prog7314-2026-prog7314-2026-part2-st10443456/releases/tag/v1.0.0) contains `app-debug.apk` + `app-release.apk` (signed with `release.keystore`) + `BackToU.Api` publish. Install via `adb -s 127.0.0.1:5555 install -r app-debug.apk` or download from Release assets.
+- **App version:** `versionCode 1`, `versionName 0.1.0-prototype` (`app/build.gradle.kts:14`).
 - **.gitignore:** Covers `build/`, `.gradle/`, `local.properties`, `*.keystore` (except `debug.keystore` for team debug), `bin/obj/.vs` for API.
 
 ---
@@ -290,9 +295,7 @@ prog7314-2026-prog7314-2026-part2-st10443456/
 
 ---
 
-## 6. How to Run & Deployment
-
-> **Deploy — [v1.0.0 Release](https://github.com/EMGPPT/prog7314-2026-prog7314-2026-part2-st10443456/releases/tag/v1.0.0):** Download `app-debug.apk`/`app-release.apk` from Release assets. API hosted at `https://backtou-api-hxhfbrdve5bjdtg4.southafricanorth-01.azurewebsites.net` (`health: /api/items` → `200`).
+## 6. How to Run
 
 ### Prerequisites
 
