@@ -153,3 +153,10 @@
         app:layout_constraintTop_toBottomOf="@id/statusContainer" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
+    <!--
+ - Android.developer, 2026. ConstraintLayout. [online] Available at: https://developer.android.com/develop/ui/views/layout/constraint-layout [Accessed 20 September 2026]
+ - Android.developer, 2026. RecyclerView. [online] Available at: https://developer.android.com/develop/ui/views/layout/recyclerview [Accessed 20 September 2026]
+- Android.developer, 2026.Material Components for Android Cards. [online] Available at:  https://developer.android.com/design/ui/mobile/guides/components/material-overview [Accessed 20 September 2026]
+-Geeksforgeeks, 2025. Android ui layouts. [online] Available at: https://www.geeksforgeeks.org/android/android-ui-layouts/ [Accessed 20 September 2026]
+
+    -->

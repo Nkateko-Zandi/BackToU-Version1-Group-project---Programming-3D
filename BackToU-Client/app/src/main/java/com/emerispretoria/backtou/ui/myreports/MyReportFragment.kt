@@ -17,14 +17,14 @@ import com.emerispretoria.backtou.data.repository.ItemRepository
 import com.emerispretoria.backtou.util.Resource
 import com.emerispretoria.backtou.util.ViewModelFactory
 import com.google.android.material.snackbar.Snackbar
-
+/*line 21 - 222 adapted from android.developer, 2026:*/
 class MyReportFragment : Fragment() {
     private var _binding: FragmentMyReportsBinding? = null
     private val binding get() = _binding!!
 
     private lateinit var reportsAdapter: MyReportsAdapter
     private lateinit var viewModel: MyReportsViewModel
-    // REST API connection - reports belonging to the logged-in user
+    // REST API connection - reports belonging to the logged-in user - adapted from android.developer, 2026
     private var myReports: List<ItemEntity> = emptyList()
 
     override fun onCreateView(
@@ -49,6 +49,7 @@ class MyReportFragment : Fragment() {
             app
         )
         //Initailise the ViewModel using the shared repository for loading the user's reports
+        //adapted from android.developer, 2026
         viewModel = ViewModelProvider(
             this, ViewModelFactory{ MyReportsViewModel(repo)}
         )[MyReportsViewModel::class.java]
@@ -114,7 +115,7 @@ class MyReportFragment : Fragment() {
 
     /**
      * Filters the reports according to the status selected by the user.
-     */
+    adapted from android.developer, 2026*/
     private fun filterReports(status: String) {
         val filteredReports = myReports.filter {
             it.status.equals(status, ignoreCase = true)
@@ -144,7 +145,7 @@ class MyReportFragment : Fragment() {
     }
     /**
      * Updates the status tabs so the currently selected filter is highlighted.
-     */
+    adapted from android.developer, 2026*/
     private fun updateSelectedFilter(selectedStatus: String) {
         val selectedColour = ContextCompat.getColor(requireContext(), R.color.backtou_primary)
         val defaultColour = ContextCompat.getColor(requireContext(), R.color.backtou_background)
@@ -196,7 +197,7 @@ class MyReportFragment : Fragment() {
     }
 
     private fun openReportDetails(item: ItemEntity) {
-        /* Opens the details screen for the selected report*/
+        /* Opens the details screen for the selected report - adapted from android.developer, 2026*/
         val itemId = item.id
         //Only opens the details screen when the item has a server Id
         if(itemId != null){
@@ -219,3 +220,10 @@ class MyReportFragment : Fragment() {
         _binding = null
     }
 }
+/* Reference List
+Android.developer, 2026. Fragments. [online] Available at: https://developer.android.com/guide/fragments [Accessed 18 September 2026]
+Android.developer, 2026. ViewModel overview. [online] Available at: https://developer.android.com/topic/libraries/architecture/viewmodel [Accessed 17 September 2026]
+Android.developer, 2026. Create dynamic lists with RecyclerView. [online] Available at: https://developer.android.com/develop/ui/views/layout/recyclerview [Accessed 18 September 2026]
+Android.developer, 2026. View binding. [online] Available at: https://developer.android.com/topic/libraries/view-binding [Accessed 16 September 2026]
+Android.developer, 2026. Navigation. [online] Available at: https://developer.android.com/guide/navigation [Accessed 18 September 2026]
+* */

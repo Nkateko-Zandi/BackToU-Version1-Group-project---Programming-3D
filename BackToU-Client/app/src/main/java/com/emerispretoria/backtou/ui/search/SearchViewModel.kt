@@ -11,7 +11,8 @@ import com.emerispretoria.backtou.data.repository.ItemRepository
 import com.emerispretoria.backtou.util.Resource
 import kotlinx.coroutines.launch
 
-/* Member 3 - Handles searching and filtering lost and found items */
+/* Member 3 - Handles searching and filtering lost and found items
+* Line 16 - 91 adapted from android.developer, 2026*/
 class SearchViewModel(
     private val itemRepository: ItemRepository
 ) : ViewModel() {
@@ -40,7 +41,7 @@ class SearchViewModel(
     /*
      * Searches for items using the selected filters.
      * Null values mean that a filter has not been selected.
-     */
+     adapted from android.developer, 2026*/
     fun searchItems(
         keyword: String? = null,
         categoryId: Int? = null,
@@ -64,7 +65,7 @@ class SearchViewModel(
         }
     }
 
-    // Loads the available item categories from the API
+    // Loads the available item categories from the API -adapted from android.developer, 2026
     fun loadCategories() {
 
         _categoriesState.value = Resource.Loading
@@ -76,7 +77,7 @@ class SearchViewModel(
         }
     }
 
-    // Loads the available campuses from the API
+    // Loads the available campuses from the API - adapted from android.developer, 2026
     fun loadCampuses() {
 
         _campusesState.value = Resource.Loading
@@ -88,3 +89,8 @@ class SearchViewModel(
         }
     }
 }
+/*Reference List
+Android.developer, 2026. ViewModel overview- https://developer.android.com/topic/libraries/architecture/viewmodel [Accessed 21 September 2026]
+Android.developer, 2026. Extend LiveData - https://developer.android.com/topic/libraries/architecture/livedata [Accessed 21 September 2026]
+Android.developer, 2026. Kotlin coroutines on Android - https://developer.android.com/kotlin/coroutines [Accessed 21 September 2026]
+* */

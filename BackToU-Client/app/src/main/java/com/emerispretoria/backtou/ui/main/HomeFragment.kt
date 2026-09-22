@@ -21,14 +21,14 @@ import com.google.android.material.snackbar.Snackbar
 import androidx.lifecycle.lifecycleScope
 import com.emerispretoria.backtou.data.remote.dto.toAbsoluteImageUrl
 import kotlinx.coroutines.launch
-
+/*line 27 - 231 adapted from android.developer, 2026:*/
 class HomeFragment : Fragment() {
 
     private var _binding: FragmentHomeBinding? = null
     private val binding get() = _binding!!
     private lateinit var viewModel: HomeViewModel
 
-    //Stores the recent items displayed on the dashboard
+    //Stores the recent items displayed on the dashboard -  adapted from android developer, 2026:
     private var recentItems: List<ItemDto> = emptyList()
 
     override fun onCreateView(
@@ -47,7 +47,7 @@ class HomeFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
 
         setupClickListeners()
-        // Uses the shared application dependencies to create the repository
+        // Uses the shared application dependencies to create the repository - adapted from android developer, 2026:
         val app = requireActivity().application as BackToUApplication
 
         loadGreeting(app)
@@ -59,7 +59,7 @@ class HomeFragment : Fragment() {
             app
         )
 
-        // Initialises the ViewModel used to load recent dashboard items
+        // Initialises the ViewModel used to load recent dashboard items -  adapted from android developer, 2026:
         viewModel = ViewModelProvider(
             this,
             ViewModelFactory { HomeViewModel(repo) }
@@ -68,7 +68,7 @@ class HomeFragment : Fragment() {
         setupClickListeners()
         observeRecentItems()
 
-        // Loads the latest items displayed on the dashboard
+        // Loads the latest items displayed on the dashboard -  adapted from android developer, 2026:
         viewModel.loadRecentItems()
     }
 
@@ -121,7 +121,7 @@ class HomeFragment : Fragment() {
         }
     }
 
-    //Observes the recent items returned by the Home ViewModel
+    //Observes the recent items returned by the Home ViewModel -  adapted from android developer, 2026:
     private fun observeRecentItems(){
         viewModel.recentItemsState.observe(viewLifecycleOwner) { result ->
             when (result) {
@@ -194,7 +194,7 @@ class HomeFragment : Fragment() {
         }
     }
 
-    // Falls back to the raw string if the date can't be parsed, rather than crashing again.
+    // Falls back to the raw string if the date can't be parsed, rather than crashing again.  adapted from android developer, 2026:
     private fun timeAgo(isoDate: String): String {
         return try {
             val reportedAt = java.time.OffsetDateTime.parse(isoDate)
@@ -209,7 +209,7 @@ class HomeFragment : Fragment() {
         }
     }
 
-    //Opens the details screen for the selected dashboard item
+    //Opens the details screen for the selected dashboard item - adapted from android developer, 2026:
     private fun openItemDetails(item: ItemDto) {
         val itemId = item.id
         if (itemId != null) {
@@ -229,3 +229,10 @@ class HomeFragment : Fragment() {
         _binding = null
     }
 }
+/* Reference List
+Android.developer, 2026. Fragments. [online] Available at: https://developer.android.com/guide/fragments [Accessed 18 September 2026]
+Android.developer, 2026. ViewModel overview. [online] Available at: https://developer.android.com/topic/libraries/architecture/viewmodel [Accessed 17 September 2026]
+Android.developer, 2026. Create dynamic lists with RecyclerView. [online] Available at: https://developer.android.com/develop/ui/views/layout/recyclerview [Accessed 18 September 2026]
+Android.developer, 2026. View binding. [online] Available at: https://developer.android.com/topic/libraries/view-binding [Accessed 16 September 2026]
+Android.developer, 2026. Navigation. [online] Available at: https://developer.android.com/guide/navigation [Accessed 18 September 2026]
+* */

@@ -139,7 +139,7 @@ class ItemRepository(
 
     suspend fun getPendingCount(): Int = itemDao.getPendingSyncItems().size
 
-    //Member 3 - Get reports created by the logged-in user
+    //Member 3 - Get reports created by the logged-in user, adapted from android.developer, 2026; Geeksforgeeks, 2025; GitHub, 2025:
     suspend fun getMyReports(): Resource<List<ItemDto>>{
         val userId = sessionManager.getUserId()?: return Resource.Error("User is not logged in")
         return try{
@@ -162,7 +162,7 @@ class ItemRepository(
             Resource.Error("Couldn't load your reports: ${t.message}")
         }
     }
-    // Member 3 - Gets the full details of a selected item using its ID
+    // Member 3 - Gets the full details of a selected item using its ID - adapted from android.developer, 2026; Geeksforgeeks, 2025; GitHub, 2025:
     suspend fun getItem(itemId: Int): Resource<ItemDto> {
         return try {
 
@@ -183,7 +183,7 @@ class ItemRepository(
             Resource.Error("Couldn't load item details: ${t.message}")
         }
     }
-    //Member 3 - Gets the most recent items for the dashboard
+    //Member 3 - Gets the most recent items for the dashboard - adapted from android.developer, 2026; Geeksforgeeks, 2025; GitHub, 2025:
     suspend fun getRecentItems(): Resource<List<ItemDto>> {
         return try {
             val response = apiService.getItems()
@@ -203,7 +203,7 @@ class ItemRepository(
             Resource.Error("Couldn't load recent items: ${t.message}")
         }
     }
-    //Member 3 - Searches for items using the selected search filters
+    //Member 3 - Searches for items using the selected search filters - adapted from android.developer, 2026; Geeksforgeeks, 2025; GitHub, 2025:
     suspend fun searchItems (
         keyword: String? = null,
         categoryId: Int? = null,
@@ -232,7 +232,7 @@ class ItemRepository(
             Resource.Error("Couldn't search for items: ${t.message}")
         }
     }
-    // Member 3 - Gets categories used by the Search filters
+    // Member 3 - Gets categories used by the Search filters - adapted from android.developer, 2026; Geeksforgeeks, 2025; GitHub, 2025:
     suspend fun getCategories(): Resource<List<CategoryDto>> {
 
         return try {
@@ -255,7 +255,7 @@ class ItemRepository(
             )
         }
     }
-    //Member 3 - Gets campuses used by the Search filters
+    //Member 3 - Gets campuses used by the Search filters - adapted from android.developer, 2026; Geeksforgeeks, 2025; GitHub, 2025:
     suspend fun getCampuses(): Resource<List<CampusDto>>{
         return try {
             val response = apiService.getCampuses()
@@ -314,3 +314,11 @@ class ItemRepository(
 
     companion object { private const val TAG = "ItemRepository" }
 }
+/*Reference List
+Android.developer, 2026. Kotlin coroutines on Android. [online] Available at: https://developer.android.com/kotlin/coroutines [Accessed 19 September 2026]
+Android.developer, 2026. Data layer. [online] Available at: https://developer.android.com/topic/architecture/data-layer [Accessed 17 September 2026]
+Geeksforgeeks, 2025. Retrofit with Kotlin Coroutine in Android. [online] Available at: https://www.geeksforgeeks.org/kotlin/retrofit-with-kotlin-coroutine-in-android/ [Accessed 20 September 2026]
+GitHub, 2025. RetroFit adapter. [online] Available at: https://github.com/lysine-dev/retrofit/tree/trunk/retrofit-adapters [Accessed 18 September 2026]
+
+
+* */

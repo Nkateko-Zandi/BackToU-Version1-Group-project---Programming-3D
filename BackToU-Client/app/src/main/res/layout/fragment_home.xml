@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-
+<!--line 3 - 458 adapted from android.developer, 2026;Geeksforgeeks, 2025-->
 <androidx.core.widget.NestedScrollView
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -17,7 +17,7 @@
         android:paddingEnd="16dp"
         android:paddingBottom="24dp">
 
-        <!-- Greeting and notification -->
+        <!-- Greeting and notification - adapted from android.developer, 2026;Geeksforgeeks, 2025 -->
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content">
@@ -59,7 +59,7 @@
 
         </androidx.constraintlayout.widget.ConstraintLayout>
 
-        <!-- Search -->
+        <!-- Search- adapted from android.developer, 2026;Geeksforgeeks, 2025-->
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/cardSearch"
             android:layout_width="match_parent"
@@ -120,7 +120,7 @@
             android:layout_marginTop="10dp"
             android:orientation="horizontal">
 
-            <!-- Report Lost -->
+            <!-- Report Lost - adapted from android.developer, 2026;Geeksforgeeks, 2025 -->
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/cardReportLost"
                 android:layout_width="0dp"
@@ -157,7 +157,7 @@
 
             </com.google.android.material.card.MaterialCardView>
 
-            <!-- Report Found -->
+            <!-- Report Found - adapted from android.developer, 2026;Geeksforgeeks, 2025 -->
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/cardReportFound"
                 android:layout_width="0dp"
@@ -196,7 +196,7 @@
 
         </LinearLayout>
 
-        <!-- Browse by Category -->
+        <!-- Browse by Category- adapted from android.developer, 2026;Geeksforgeeks, 2025- -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -295,7 +295,7 @@
 
         </HorizontalScrollView>
 
-        <!-- Recent Items heading -->
+        <!-- Recent Items heading- adapted from android.developer, 2026- -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -325,7 +325,7 @@
 
         </LinearLayout>
 
-        <!-- Recent Item 1 -->
+        <!-- Recent Item 1 -adapted from android.developer, 2026 ;Geeksforgeeks, 2025-->
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/cardRecentItemOne"
             android:layout_width="match_parent"
@@ -389,7 +389,7 @@
 
         </com.google.android.material.card.MaterialCardView>
 
-        <!-- Recent Item 2 -->
+        <!-- Recent Item 2- adapted from android.developer, 2026;Geeksforgeeks, 2025-->
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/cardRecentItemTwo"
             android:layout_width="match_parent"
@@ -456,3 +456,10 @@
     </LinearLayout>
 
 </androidx.core.widget.NestedScrollView>
+<!-- Reference List
+- Android.developer, 2026. ConstraintLayout. [online] Available at: https://developer.android.com/develop/ui/views/layout/constraint-layout [Accessed 20 September 2026]
+- Android. developer, 2026. RecyclerView.  [online] Available at:  https://developer.android.com/develop/ui/views/layout/recyclerview [Accessed 20 September 2026]
+- Android.developer, 2026. Material Components for Android Cards.  [online] Available at: https://developer.android.com/design/ui/mobile/guides/components/material-overview [Accessed 20 September 2026]
+- Geeksforgeeks, 2025. android ui layouts.  [online] Available at:  https://www.geeksforgeeks.org/android/android-ui-layouts/ [Accessed 20 September 2026]
+
+->

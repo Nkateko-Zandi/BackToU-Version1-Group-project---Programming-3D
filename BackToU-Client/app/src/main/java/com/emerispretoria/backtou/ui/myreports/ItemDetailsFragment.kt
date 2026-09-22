@@ -17,7 +17,7 @@ import com.emerispretoria.backtou.databinding.FragmentItemDetailsBinding
 import com.emerispretoria.backtou.util.Resource
 import com.emerispretoria.backtou.util.ViewModelFactory
 import com.google.android.material.snackbar.Snackbar
-
+/*Line 21 - 177 adapted from android.developer, 2026; GitHub, (s.a):*/
 class ItemDetailsFragment : Fragment() {
 
     private var _binding: FragmentItemDetailsBinding? = null
@@ -25,7 +25,7 @@ class ItemDetailsFragment : Fragment() {
 
     private lateinit var viewModel: ItemDetailsViewModel
 
-    // Stores the ID of the item selected by the user
+    // Stores the ID of the item selected by the user - adapted from android.developer, 2026; GitHub, (s.a):
     private var itemId: Int = -1
 
     override fun onCreateView(
@@ -49,7 +49,7 @@ class ItemDetailsFragment : Fragment() {
     ) {
         super.onViewCreated(view, savedInstanceState)
 
-        // Gets the selected item's ID from the navigation arguments
+        // Gets the selected item's ID from the navigation arguments - adapted from android.developer, 2026; GitHub, (s.a):
         itemId = arguments?.getInt("itemId", -1) ?: -1
 
         // Uses the shared application dependencies to create the repository
@@ -62,7 +62,7 @@ class ItemDetailsFragment : Fragment() {
             app
         )
 
-        // Initialises the ViewModel used to load the selected item's details
+        // Initialises the ViewModel used to load the selected item's details - adapted from android.developer, 2026; GitHub, (s.a):
         viewModel = ViewModelProvider(
             this,
             ViewModelFactory { ItemDetailsViewModel(repo) }
@@ -89,7 +89,7 @@ class ItemDetailsFragment : Fragment() {
         }
     }
 
-    // Observes the selected item's details returned by the ViewModel
+    // Observes the selected item's details returned by the ViewModel - adapted from android.developer, 2026; GitHub, (s.a):
     private fun observeItemDetails() {
 
         viewModel.itemDetailsState.observe(viewLifecycleOwner) { result ->
@@ -125,7 +125,7 @@ class ItemDetailsFragment : Fragment() {
         }
     }
 
-    // Displays the selected item's information on the Details screen
+    // Displays the selected item's information on the Details screen - adapted from android.developer, 2026; GitHub, (s.a):
     private fun displayItemDetails(item: ItemDto) {
 
         binding.tvItemName.text = item.name
@@ -159,7 +159,7 @@ class ItemDetailsFragment : Fragment() {
         }
     }
 
-    // Converts API status values into readable text
+    // Converts API status values into readable text - adapted from android.developer, 2026; GitHub, (s.a):
     private fun formatStatus(status: String): String {
         return when (status.uppercase()) {
             "ACTIVE" -> "Active"
@@ -176,3 +176,11 @@ class ItemDetailsFragment : Fragment() {
         _binding = null
     }
 }
+/* Reference List
+Android.developer, 2026. Fragments. [online] Available at: https://developer.android.com/guide/fragments [Accessed 18 September 2026]
+Android.developer, 2026. ViewModel overview. [online] Available at: https://developer.android.com/topic/libraries/architecture/viewmodel [Accessed 17 September 2026]
+Android.developer, 2026. Create dynamic lists with RecyclerView. [online] Available at: https://developer.android.com/develop/ui/views/layout/recyclerview [Accessed 18 September 2026]
+Android.developer, 2026. View binding. [online] Available at: https://developer.android.com/topic/libraries/view-binding [Accessed 16 September 2026]
+Android.developer, 2026. Navigation. [online] Available at: https://developer.android.com/guide/navigation [Accessed 18 September 2026]
+GitHub, 2026. Glide - https://github.com/bumptech/glide [Accessed 20 September 2026]
+* */

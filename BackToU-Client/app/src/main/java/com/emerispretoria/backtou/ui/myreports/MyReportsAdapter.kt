@@ -6,7 +6,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.emerispretoria.backtou.data.local.entity.ItemEntity
 import com.emerispretoria.backtou.data.repository.ItemRepository
 import com.emerispretoria.backtou.databinding.ItemMyReportBinding
-
+/*line 10 - 93 adapted from android.developer, 2026; Github, (s.a)*/
 class MyReportsAdapter(
     private val onItemClick: (ItemEntity) -> Unit
 ) : RecyclerView.Adapter<MyReportsAdapter.MyReportViewHolder>() {
@@ -14,6 +14,7 @@ class MyReportsAdapter(
     private val items = mutableListOf<ItemEntity>()
 
     // Replace the reports currently displayed in the RecyclerView
+    //adapted from android.developer, 2026; Github, (s.a)
     fun submitList(newItems: List<ItemEntity>) {
         items.clear()
         items.addAll(newItems)
@@ -42,7 +43,7 @@ class MyReportsAdapter(
     }
 
     override fun getItemCount(): Int = items.size
-
+    // Helps display my report adapted from android.developer, 2026; Github, (s.a):
     inner class MyReportViewHolder(
         private val binding: ItemMyReportBinding
     ) : RecyclerView.ViewHolder(binding.root) {
@@ -69,7 +70,7 @@ class MyReportsAdapter(
                 onItemClick(item)
             }
         }
-
+        //Returns lowercase when uppercase - adapted from android.developer, 2026; Github, (s.a):
         private fun formatType(type: String): String{
             return when (type.uppercase()){
                 "LOST" -> "Lost"
@@ -77,6 +78,7 @@ class MyReportsAdapter(
                 else -> type
             }
         }
+        //Returns lowercase when uppercase - adapted from android.developer, 2026; Github, (s.a):
         private fun formatStatus(status : String): String {
             return when (status.uppercase()) {
                 "ACTIVE" -> "Active"
@@ -88,3 +90,8 @@ class MyReportsAdapter(
         }
     }
 }
+/* Reference List
+Android.developer, 2026. Create dynamic lists with RecyclerView -https://developer.android.com/develop/ui/views/layout/recyclerview [Accessed 17 September 2026]
+Android.developer, 2026. View binding - https://developer.android.com/topic/libraries/view-binding [Accessed 19 September 2026]
+GitHub, 2026. Glide - https://github.com/bumptech/glide [Accessed 18 September 2026]
+* */

@@ -24,7 +24,7 @@ android {
         buildConfigField(
             "String",
             "API_BASE_URL",
-            "${project.findProperty("BACKTOU_API_BASE_URL_DEBUG") ?: "\"http://192.168.1.65:5156/\""}"
+            "${project.findProperty("BACKTOU_API_BASE_URL_DEBUG") ?: "\"http://192.168.0.145:5156/\""}"
         )
     }
 
@@ -43,7 +43,7 @@ android {
             buildConfigField(
                 "String",
                 "API_BASE_URL",
-                "${project.findProperty("BACKTOU_API_BASE_URL_DEBUG") ?: "\"http://192.168.1.65:5156/\""}"
+                "${project.findProperty("BACKTOU_API_BASE_URL_DEBUG") ?: "\"http://192.168.0.145:5156/\""}"
             )
         }
         release {
