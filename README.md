@@ -9,9 +9,9 @@
 
 DEPLOY LINK: https://github.com/EMGPPT/prog7314-2026-prog7314-2026-part2-st10443456/releases/tag/v1.0.0
 
-YOUTUBE VIDEO LINK 1: _pending — will be added_
+YOUTUBE VIDEO LINK 1: https://youtu.be/c-u6h8cAWx8
 
-YOUTUBE VIDEO LINK 2: _pending — will be added_
+YOUTUBE VIDEO LINK 2: https://youtu.be/tY12NTx4tZU
 
 ---
 
