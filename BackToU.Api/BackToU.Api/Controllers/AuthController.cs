@@ -209,5 +209,5 @@ namespace BackToU.Api.Controllers
     }
 }
 //references
-//Google., 2026. Verify ID Tokens using the Firebase Admin SDK. Available at: https://firebase.google.com/docs/auth/admin/verify-id-tokens (Accessed: 22 September 2026).
-//Microsoft., 2026. JWT bearer authentication in ASP.NET Core. Available at: https://learn.microsoft.com/en-us/aspnet/core/security/authentication/jwt-authn (Accessed: 22 September 2026).
+//Google., 2026. Verify ID Tokens using the Firebase Admin SDK. Available at: https://firebase.google.com/docs/auth/admin/verify-id-tokens (Accessed: 20 September 2026).
+//Microsoft., 2026. JWT bearer authentication in ASP.NET Core. Available at: https://learn.microsoft.com/en-us/aspnet/core/security/authentication/jwt-authn (Accessed: 20 September 2026).
