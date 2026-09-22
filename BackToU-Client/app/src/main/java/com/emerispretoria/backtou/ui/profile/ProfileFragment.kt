@@ -25,9 +25,8 @@ import com.google.android.material.snackbar.Snackbar
 import com.google.firebase.auth.FirebaseAuth
 
 /**
- * "Create and connect the User Profile screen" (Member 1 scope). Shows the
- * signed-in user's details fetched from `GET /api/users/me`, lets them
- * edit name/phone/campus, and hosts Log out.
+ * "Create and connect the User Profile screen"
+ * Class adopted from Android Developers (2026) & Android Developers (s.a.)
  */
 class ProfileFragment : Fragment() {
 
@@ -45,7 +44,7 @@ class ProfileFragment : Fragment() {
         _binding = FragmentProfileBinding.inflate(inflater, container, false)
         return binding.root
     }
-
+    //adopted from Android Developers (s.a.)
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         AppLogger.d(TAG, "ProfileFragment onViewCreated")
@@ -77,6 +76,7 @@ class ProfileFragment : Fragment() {
         viewModel.loadProfile()
     }
 
+    //Adopted from Android Developers (2026)
     private fun observeViewModel() {
         viewModel.profileState.observe(viewLifecycleOwner) { resource ->
             binding.swipeRefreshProfile.isRefreshing = false
@@ -157,7 +157,7 @@ class ProfileFragment : Fragment() {
         AppLogger.d(TAG, "Submitting profile edit")
         viewModel.saveProfile(fullName, phone, campusId)
     }
-
+    //Adopted from Android Developers (2026)
     private fun confirmLogout() {
         MaterialAlertDialogBuilder(requireContext())
             .setTitle(R.string.profile_logout_confirm_title)
@@ -177,7 +177,7 @@ class ProfileFragment : Fragment() {
             GoogleSignInOptions.DEFAULT_SIGN_IN
         ).signOut()
     }
-
+    //Adopted from Android Developers (s.a)
     private fun returnToLogin() {
         val intent = Intent(requireActivity(), LoginActivity::class.java).apply {
             flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
@@ -185,13 +185,14 @@ class ProfileFragment : Fragment() {
         startActivity(intent)
         requireActivity().finish()
     }
-
+    //Adopted from Android Developers (s.a)
     private fun resolveValidationMessage(key: String): String = when (key) {
         ProfileViewModel.VALIDATION_NAME_ERROR -> getString(R.string.error_invalid_name)
         ProfileViewModel.VALIDATION_PHONE_ERROR -> getString(R.string.error_invalid_phone)
         else -> key
     }
 
+    //Adopted from Android Developers (2026)
     private fun showMessage(message: String) {
         Snackbar.make(binding.root, message, Snackbar.LENGTH_LONG).show()
     }
@@ -205,3 +206,7 @@ class ProfileFragment : Fragment() {
         private const val TAG = "ProfileFragment"
     }
 }
+/**
+ * Android Developers (s.a.) ViewModel overview. Available at: https://developer.android.com/topic/libraries/architecture/viewmodel (Accessed: 19 September 2026).
+ * Android Developers (2026) LiveData overview. Available at: https://developer.android.com/topic/libraries/architecture/livedata (Accessed: 19 September 2026).
+ */

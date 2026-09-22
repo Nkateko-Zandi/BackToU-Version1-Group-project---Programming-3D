@@ -7,16 +7,7 @@ import androidx.security.crypto.MasterKey
 import com.emerispretoria.backtou.util.AppLogger
 
 /**
- * Persists the signed-in state (backend session token + current user id)
- * in an [EncryptedSharedPreferences] file so the token is not readable if
- * the device storage is extracted, and so the app can auto-sign-in a
- * returning user without re-hitting Google every launch.
- *
- * Used by [com.emerispretoria.backtou.data.remote.AuthInterceptor] to
- * attach the bearer token to outgoing requests, and by
- * [com.emerispretoria.backtou.ui.auth.LoginActivity] /
- * [com.emerispretoria.backtou.ui.profile.ProfileFragment] to decide
- * whether the user is logged in and to clear the session on logout.
+ * Interface adopted from Android Developers (s.a.) which Persists the signed-in state (backend session token + current user id)
  */
 class SecureSessionManager(context: Context) : SessionManager {
 
@@ -56,6 +47,7 @@ class SecureSessionManager(context: Context) : SessionManager {
         AppLogger.i(TAG, "Session cleared (logout)")
     }
 
+    //Android Developers (s.a.)
     companion object {
         private const val TAG = "SessionManager"
         private const val PREFS_FILE_NAME = "backtou_secure_session"
@@ -64,3 +56,7 @@ class SecureSessionManager(context: Context) : SessionManager {
         private const val NO_USER_ID = -1
     }
 }
+
+/**References
+Android Developers (s.a.) Guide to app architecture. Available at: https://developer.android.com/topic/architecture (Accessed: 15 September 2026).
+ */

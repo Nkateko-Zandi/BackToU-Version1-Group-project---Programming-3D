@@ -8,9 +8,8 @@ import com.emerispretoria.backtou.databinding.ActivityMainBinding
 import com.emerispretoria.backtou.util.AppLogger
 
 /**
- * Post-login shell: hosts the bottom-navigation graph ([R.navigation.nav_graph])
- * shared by every member's screens (Home/Search/Report/Chat belong to
- * Member 2 & 3; Settings/Profile belong to this member).
+ * Post-login shell: hosts the bottom-navigation graph
+ * Class adopted from Android Developers (s.a.)
  */
 class MainActivity : AppCompatActivity() {
 
@@ -37,3 +36,6 @@ class MainActivity : AppCompatActivity() {
         private const val TAG = "MainActivity"
     }
 }
+/**
+ * Android Developers (s.a.) Navigate between destinations. Available at: https://developer.android.com/guide/navigation/navigate (Accessed: 19 September 2026). Android Developers (n.d.) Bottom navigation. Available at: https://developer.android.com/develop/ui/views/components/bottom-navigation-view (Accessed: 22 September 2026).
+ */

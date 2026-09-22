@@ -4,15 +4,8 @@ import android.util.Log
 import com.emerispretoria.backtou.BuildConfig
 
 /**
- * Thin wrapper around [android.util.Log] used across the app so every log
- * line is prefixed consistently and verbose/debug logs are automatically
- * dropped from release builds (they still run in debug so behaviour during
- * grading/demoing is unaffected).
- *
- * Every module should log through here rather than calling [Log] directly,
- * per the assignment requirement to "incorporate functional logging... to
- * demonstrate a clear programmatic understanding of the application's
- * lifecycle and state transitions".
+ * Thin wrapper around [android.util.Log] used across the app
+ * Object adopted from Android Developers (2026)
  */
 object AppLogger {
 
@@ -40,3 +33,6 @@ object AppLogger {
 
     private fun prefixed(tag: String) = "$GLOBAL_PREFIX/$tag"
 }
+/**
+ * Android Developers., 2026. Guide to app architecture. Available at: https://developer.android.com/topic/architecture (Accessed: 19 September 2026).
+ */

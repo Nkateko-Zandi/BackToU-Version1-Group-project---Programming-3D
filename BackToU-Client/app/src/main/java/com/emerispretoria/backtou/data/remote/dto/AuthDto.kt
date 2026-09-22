@@ -3,11 +3,8 @@ package com.emerispretoria.backtou.data.remote.dto
 import com.google.gson.annotations.SerializedName
 
 /**
- * Body for `POST /api/auth/login`. The Android app never talks to the
- * database directly (per the Part 1 design) - it signs the user in with
- * Google/Firebase, then hands the Firebase ID token to the custom API so
- * the server can verify it (via the Firebase Admin SDK) and return/create
- * the matching `Users` row.
+ * Body for `POST /api/auth/login`.
+ * //classes Adopted from Square Inc (2026).
  */
 data class LoginRequest(
     @SerializedName("idToken") val idToken: String,
@@ -30,3 +27,6 @@ data class PasswordLoginRequest(
     @SerializedName("email") val email: String,
     @SerializedName("password") val password: String
 )
+/**
+Square Inc., 2026. OkHttp. Available at: https://square.github.io/okhttp/ (Accessed: 22 September 2026).
+ */

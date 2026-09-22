@@ -8,15 +8,8 @@ import com.emerispretoria.backtou.data.session.SessionManager
 import com.emerispretoria.backtou.util.AppLogger
 /**
  * Application entry point. Owns the process-wide singletons (database,
- * network client, session manager) so every screen reaches them the same
- * way instead of each constructing its own copy.
- *
- * There is no DI framework (Hilt/Koin) in this prototype: with three people
- * touching the same module concurrently, a hand-rolled service locator is
- * easier for everyone to read and merge than debugging annotation
- * processing across branches. It can be swapped for Hilt later without
- * touching call sites, since screens only ever reach these through
- * [BackToUApplication.database] / [.sessionManager] / [.apiService].
+ * network client, session manager)
+ * Class adopted from Android Developers (s.a)
  */
 class BackToUApplication : Application() {
 
@@ -44,3 +37,6 @@ class BackToUApplication : Application() {
         private const val TAG = "BackToUApplication"
     }
 }
+/**
+ * Android Developers (s.a) Navigate between destinations. Available at: https://developer.android.com/guide/navigation/navigate (Accessed: 19 September 2026).
+ */

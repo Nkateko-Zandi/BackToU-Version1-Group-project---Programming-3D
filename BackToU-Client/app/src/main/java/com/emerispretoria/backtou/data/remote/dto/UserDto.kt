@@ -2,7 +2,9 @@ package com.emerispretoria.backtou.data.remote.dto
 
 import com.google.gson.annotations.SerializedName
 
-/** Mirrors the `Users` table exposed by `GET /api/users/me`. */
+/** Mirrors the `Users` table
+ * class Adopted from Square Inc (2026).
+ */
 data class UserDto(
     @SerializedName("id") val id: Int,
     @SerializedName("firebaseUid") val firebaseUid: String,
@@ -23,3 +25,6 @@ data class UpdateProfileRequest(
     @SerializedName("phoneNumber") val phoneNumber: String?,
     @SerializedName("campusId") val campusId: Int?
 )
+/**
+Square Inc., 2026. OkHttp. Available at: https://square.github.io/okhttp/ (Accessed: 22 September 2026).
+ */

@@ -14,7 +14,7 @@ import com.emerispretoria.backtou.util.Resource
 import java.io.IOException
 import retrofit2.Response
 
-
+//Class adopted from Android Developers (s.a.)
 class AuthRepository(
         private val apiService: ApiService,
         private val userDao: UserDao,
@@ -49,7 +49,7 @@ class AuthRepository(
         Resource.Error("Something went wrong. Please try again.", t)
     }
 }
-
+    //Android Developers (s.a.)
 private suspend fun runAuthCall(
     action: String,
     call: suspend () -> Response<LoginResponse>
@@ -82,13 +82,16 @@ private suspend fun runAuthCall(
 }
 
 
-/** Clears the backend session and local cache. Firebase/Google sign-out happens in the UI layer. */
+/** Clears the backend session and local cache.
+ * Android Developers (s.a.)
+ */
 suspend fun logout() {
     sessionManager.clearSession()
     userDao.clearAll()
     AppLogger.i(TAG, "Local session and cached user cleared")
 }
 
+    //Android Developers (s.a.)
 fun isLoggedIn(): Boolean = sessionManager.isLoggedIn()
 
 companion object {
@@ -96,6 +99,7 @@ private const val TAG = "AuthRepository"
 }
 }
 
+//Android Developers (s.a.)
 fun UserDto.toEntity(): UserEntity = UserEntity(
     id = id,
     firebaseUid = firebaseUid,
@@ -109,3 +113,6 @@ fun UserDto.toEntity(): UserEntity = UserEntity(
     createdAt = createdAt,
     updatedAt = updatedAt
 )
+/**
+ * Android Developers (s.a.) Guide to app architecture. Available at: https://developer.android.com/topic/architecture (Accessed: 18 September 2026)
+ */

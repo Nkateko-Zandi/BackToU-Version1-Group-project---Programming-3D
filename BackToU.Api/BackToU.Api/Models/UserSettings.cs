@@ -2,6 +2,7 @@
 
 namespace BackToU.Api.Models
 {
+    //Class adoted from Microsoft (2026)
     public class UserSettings
     {
         [Key]
@@ -22,3 +23,5 @@ namespace BackToU.Api.Models
         public string Theme { get; set; } = "system";
     }
 }
+
+//Microsoft., 2026. Entity Framework Core — Creating and configuring a model. Available at: https://learn.microsoft.com/en-us/ef/core/modeling/ (Accessed: 20 September 2026).

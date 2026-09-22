@@ -288,22 +288,29 @@ namespace BackToU.Api.Controllers
             return Ok(new { id = image.Id, imageUrl = image.ImageUrl, uploadedAt = image.UploadedAt });
         }
 
-        private static object MapToDto(Item item) => new
+        private object MapToDto(Item item)
         {
-            id = item.Id,
-            type = item.Type,
-            name = item.Name,
-            description = item.Description,
-            categoryId = item.CategoryId,
-            locationId = item.LocationId,
-            locationName = item.Location?.Building,
-            dateReported = item.DateReported.ToString("yyyy-MM-dd"),
-            timeReported = item.TimeReported,
-            status = item.Status,
-            createdBy = item.CreatedBy,
-            safeCollectionLocation = item.SafeCollectionLocation,
-            images = item.Images.Select(img => img.ImageUrl).ToList()
-        };
+            var baseUrl = $"{Request.Scheme}://{Request.Host}";
+
+            return new
+            {
+                id = item.Id,
+                type = item.Type,
+                name = item.Name,
+                description = item.Description,
+                categoryId = item.CategoryId,
+                locationId = item.LocationId,
+                locationName = item.Location?.Building,
+                dateReported = item.DateReported.ToString("yyyy-MM-dd"),
+                timeReported = item.TimeReported,
+                status = item.Status,
+                createdBy = item.CreatedBy,
+                safeCollectionLocation = item.SafeCollectionLocation,
+                images = item.Images.Select(img =>
+                    img.ImageUrl.StartsWith("http") ? img.ImageUrl : $"{baseUrl}{img.ImageUrl}"
+                ).ToList()
+            };
+        }
     }
 
     public sealed record CreateItemRequest(

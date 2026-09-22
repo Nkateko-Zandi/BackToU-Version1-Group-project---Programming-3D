@@ -31,22 +31,16 @@ import com.google.firebase.auth.GoogleAuthProvider
  * in to the app using single sign-on (SSO)" requirement via Google
  * Sign-In + Firebase Authentication:
  *
- * 1. Google Sign-In returns an ID token for the chosen Google account.
- * 2. Firebase Auth exchanges it for a [com.google.firebase.auth.FirebaseUser]
- *    (this is what gives us "SSO" rather than a bare OAuth token).
- * 3. [AuthViewModel] hands the same ID token to the custom REST API so the
- *    backend can verify it and return/create the matching `Users` row -
- *    per the Part 1 design, the app never talks to the database directly.
- *
- * A returning user with a saved session skips straight to [MainActivity].
  */
 class LoginActivity : AppCompatActivity() {
 
+    //Google Developers (s.a.)
     private lateinit var binding: ActivityLoginBinding
     private lateinit var googleSignInClient: GoogleSignInClient
     private lateinit var authViewModel: AuthViewModel
     private val firebaseAuth: FirebaseAuth by lazy { FirebaseAuth.getInstance() }
 
+    //Method Adopted from Google Developers (s.a.)
     private val signInLauncher = registerForActivityResult(
         ActivityResultContracts.StartActivityForResult()
     ) { result ->
@@ -54,6 +48,7 @@ class LoginActivity : AppCompatActivity() {
         handleGoogleSignInResult(task)
     }
 
+    //Method Adopted from Google Developers (s.a.)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityLoginBinding.inflate(layoutInflater)
@@ -90,6 +85,7 @@ class LoginActivity : AppCompatActivity() {
             signInLauncher.launch(googleSignInClient.signInIntent)
         }
 
+        //Method Adopted from Google Developers (s.a.)
         binding.buttonPasswordSignIn.setOnClickListener {
             val email = binding.editLoginEmail.text?.toString().orEmpty().trim()
             val password = binding.editLoginPassword.text?.toString().orEmpty()
@@ -120,11 +116,7 @@ class LoginActivity : AppCompatActivity() {
         }
     }
 
-    /**
-     * BlueStacks/emulator Play Services can be missing or outdated, which
-     * makes the account picker fail instantly and surface as "cancelled".
-     * Fail fast with the real message instead.
-     */
+    //Method Adopted from Google Developers (s.a.)
     private fun checkPlayServices(): Boolean {
         val availability = GoogleApiAvailability.getInstance()
             .isGooglePlayServicesAvailable(this)
@@ -144,6 +136,7 @@ class LoginActivity : AppCompatActivity() {
         googleSignInClient = GoogleSignIn.getClient(this, gso)
     }
 
+    //Method Adopted from Google Developers (s.a.)
     private fun handleGoogleSignInResult(task: com.google.android.gms.tasks.Task<com.google.android.gms.auth.api.signin.GoogleSignInAccount>) {
         try {
             val account = task.getResult(ApiException::class.java)
@@ -170,6 +163,7 @@ class LoginActivity : AppCompatActivity() {
         }
     }
 
+    //Method adopted from Google Firebase (s.a.)
     private fun firebaseSignIn(googleIdToken: String, fallbackName: String?, fallbackEmail: String?) {
         setLoading(true)
         val credential = GoogleAuthProvider.getCredential(googleIdToken, null)
@@ -211,6 +205,7 @@ class LoginActivity : AppCompatActivity() {
             }
     }
 
+    //Google Developers (s.a.)
     private fun observeLoginState() {
         authViewModel.loginState.observe(this) { resource ->
             when (resource) {
@@ -228,6 +223,7 @@ class LoginActivity : AppCompatActivity() {
         }
     }
 
+    //Google Developers (s.a.)
     private fun setLoading(isLoading: Boolean) {
         binding.progressSignIn.visibility = if (isLoading) android.view.View.VISIBLE else android.view.View.GONE
         binding.textSignInStatus.visibility = if (isLoading) android.view.View.VISIBLE else android.view.View.GONE
@@ -235,16 +231,24 @@ class LoginActivity : AppCompatActivity() {
         binding.buttonGoogleSignIn.isEnabled = !isLoading
     }
 
+    //Google Developers (s.a.)
     private fun showError(message: String) {
         Toast.makeText(this, message, Toast.LENGTH_LONG).show()
     }
 
+    //Google Developers (s.a.)
     private fun goToMain() {
         startActivity(Intent(this, MainActivity::class.java))
         finish()
     }
 
+    //Google Developers (s.a.)
     companion object {
         private const val TAG = "LoginActivity"
     }
 }
+
+/**
+ * Google Developers (s.a.) Integrating Google Sign-In into your Android app. Available at: https://developers.google.com/identity/sign-in/android (Accessed: 18 September 2026).
+ * Google Firebase (s.a.) Authenticate Using Google Sign-In with Android. Available at: https://firebase.google.com/docs/auth/android/google-signin (Accessed: 18 September 2026).
+ */

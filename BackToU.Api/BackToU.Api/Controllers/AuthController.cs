@@ -14,6 +14,7 @@ namespace BackToU.Api.Controllers
     [Route("api/[controller]")]
     public class AuthController : ControllerBase
     {
+        //Method adopted from Google (2026)
         private readonly AppDbContext _db;
         private readonly IConfiguration _config;
         private readonly ILogger<AuthController> _logger;
@@ -24,11 +25,12 @@ namespace BackToU.Api.Controllers
             _config = config;
             _logger = logger;
         }
-
+        //Method adopted from Google (2026)
         public sealed record LoginRequest(string IdToken, string? FullName, string? Email);
         public sealed record RegisterRequest(string FullName, string Email, string Password);
         public sealed record PasswordLoginRequest(string Email, string Password);
 
+        //Method adopted from Google (2026)
         [HttpPost("login")]
         public async Task<IActionResult> Login([FromBody] LoginRequest request)
         {
@@ -102,7 +104,7 @@ namespace BackToU.Api.Controllers
 
             return Ok(BuildLoginResponse(user, isNewUser));
         }
-
+        //Microsoft (2026)
         [HttpPost("register")]
         public async Task<IActionResult> Register([FromBody] RegisterRequest request)
         {
@@ -138,6 +140,7 @@ namespace BackToU.Api.Controllers
             return Ok(BuildLoginResponse(user, isNewUser: true));
         }
 
+        //Microsoft (2026)
         [HttpPost("login-password")]
         public async Task<IActionResult> LoginWithPassword([FromBody] PasswordLoginRequest request)
         {
@@ -158,7 +161,7 @@ namespace BackToU.Api.Controllers
             _logger.LogInformation("POST /api/auth/login-password email={Email}", user.Email);
             return Ok(BuildLoginResponse(user, isNewUser: false));
         }
-
+        //Microsoft (2026)
         private object BuildLoginResponse(User user, bool isNewUser) => new
         {
             sessionToken = IssueSessionToken(user),
@@ -178,7 +181,7 @@ namespace BackToU.Api.Controllers
             },
             isNewUser
         };
-
+        //Microsoft (2026)
         private string IssueSessionToken(User user)
         {
             var key = _config["Jwt:Key"] ?? throw new InvalidOperationException("Jwt:Key is not configured.");
@@ -205,3 +208,6 @@ namespace BackToU.Api.Controllers
         }
     }
 }
+//references
+//Google., 2026. Verify ID Tokens using the Firebase Admin SDK. Available at: https://firebase.google.com/docs/auth/admin/verify-id-tokens (Accessed: 20 September 2026).
+//Microsoft., 2026. JWT bearer authentication in ASP.NET Core. Available at: https://learn.microsoft.com/en-us/aspnet/core/security/authentication/jwt-authn (Accessed: 20 September 2026).

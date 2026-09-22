@@ -2,6 +2,7 @@ package com.emerispretoria.backtou.data.remote.dto
 
 import com.google.gson.annotations.SerializedName
 
+//classes Adopted from Square Inc (2026).
 data class CategoryDto(
     @SerializedName("id") val id: Int,
     @SerializedName("name") val name: String,
@@ -21,3 +22,6 @@ data class CampusDto(
     @SerializedName("name") val name: String,
     @SerializedName("city") val city: String
 )
+/**
+Square Inc., 2026. OkHttp. Available at: https://square.github.io/okhttp/ (Accessed: 22 September 2026).
+ */

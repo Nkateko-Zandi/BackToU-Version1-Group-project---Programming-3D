@@ -12,6 +12,7 @@ import com.emerispretoria.backtou.util.Resource
 import com.emerispretoria.backtou.util.Validators
 import kotlinx.coroutines.launch
 
+//Class adopted from Android Developers (2026) & Android Developers (s.a.)
 class ProfileViewModel(
     private val userRepository: UserRepository,
     private val authRepository: AuthRepository
@@ -34,9 +35,8 @@ class ProfileViewModel(
     }
 
     /**
-     * Validates locally before ever hitting the network, per the
-     * requirement that invalid input is handled gracefully rather than
-     * crashing or silently failing server-side.
+     * Validates locally before ever hitting the network,
+     * Method adopted from Android Developers (s.a.)
      */
     fun saveProfile(fullName: String, phone: String, campusId: Int?) {
         if (!Validators.isValidFullName(fullName)) {
@@ -73,10 +73,14 @@ class ProfileViewModel(
             _logoutComplete.value = true
         }
     }
-
+    //Method adopted from Android Developers (2026)
     companion object {
         private const val TAG = "ProfileViewModel"
         const val VALIDATION_NAME_ERROR = "error_invalid_name"
         const val VALIDATION_PHONE_ERROR = "error_invalid_phone"
     }
 }
+/**
+ * Android Developers (s.a.) ViewModel overview. Available at: https://developer.android.com/topic/libraries/architecture/viewmodel (Accessed: 19 September 2026).
+ * Android Developers (2026) LiveData overview. Available at: https://developer.android.com/topic/libraries/architecture/livedata (Accessed: 19 September 2026).
+ */

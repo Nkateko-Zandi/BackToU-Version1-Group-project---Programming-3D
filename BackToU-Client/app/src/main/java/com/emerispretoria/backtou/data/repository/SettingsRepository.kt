@@ -10,13 +10,8 @@ import com.emerispretoria.backtou.util.Resource
 import java.io.IOException
 
 /**
- * Backs the Settings screen. Reads/writes go through `GET/PUT
- * /api/users/settings` and are always mirrored into Room so preferences
- * are available offline. If a save happens without connectivity, it is
- * kept locally with `isSynced = false` and [pushPendingChanges] retries it
- * next time the repository gets a chance to talk to the server (called
- * opportunistically from [getSettings]) - a small-scale version of the
- * "offline mode with sync" requirement, scoped to this member's feature.
+ * Backs the Settings screen.
+ * Class Adopted from Android Developers (2026)
  */
 class SettingsRepository(
     private val apiService: ApiService,
@@ -49,7 +44,7 @@ class SettingsRepository(
             fallbackToCache(userId, "Something went wrong loading settings.")
         }
     }
-
+    // Android Developers (2026)
     suspend fun saveSettings(settings: SettingsEntity): Resource<SettingsEntity> {
         return try {
             val response = apiService.updateSettings(settings.toDto())
@@ -76,7 +71,7 @@ class SettingsRepository(
             Resource.Error("Something went wrong saving settings.", t)
         }
     }
-
+//Android Developers (2026)
     private suspend fun pushPendingChanges() {
         val pending = settingsDao.getUnsyncedSettings() ?: return
         try {
@@ -89,7 +84,7 @@ class SettingsRepository(
             AppLogger.d(TAG, "Still offline - pending settings change not synced yet")
         }
     }
-
+   // Android Developers (2026)
     private suspend fun fallbackToCache(userId: Int, errorMessage: String): Resource<SettingsEntity> {
         val cached = settingsDao.getSettingsOnce(userId)
         return if (cached != null) {
@@ -103,7 +98,7 @@ class SettingsRepository(
         private const val TAG = "SettingsRepository"
     }
 }
-
+//Android Developers (2026)
 fun SettingsDto.toEntity(userId: Int, isSynced: Boolean) = SettingsEntity(
     userId = userId,
     biometricEnabled = biometricEnabled,
@@ -123,3 +118,7 @@ fun SettingsEntity.toDto() = SettingsDto(
     preferredLanguage = preferredLanguage,
     theme = theme
 )
+
+/** References
+ * Android Developers., 2026. Guide to app architecture. Available at: https://developer.android.com/topic/architecture (Accessed: 19 September 2026).
+ */
