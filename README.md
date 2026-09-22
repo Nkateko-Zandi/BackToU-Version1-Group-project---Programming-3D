@@ -273,64 +273,18 @@ prog7314-2026-prog7314-2026-part2-st10443456/
 
 ## 5. Screenshots
 
-> **Instructions for you:** Take the screenshots listed below on the **SM-S908E** device (`127.0.0.1:5555` — BlueStacks). Use `Win+Shift+S` or device screenshot, save as PNG, then drag-drop them into this chat. I will move each to `docs/screenshots/<filename>.png` and the `![alt](...)` below will render automatically.
->
-> **Naming convention:** `01_*.png` … `12_*.png` as below.
-
-| # | Screenshot needed | File | Status |
+| # | Screenshot | File | Status |
 |---|---|---|---|
-| 1 | **GitHub — Branches & Graph** (`git branch -a` + `git log --graph --all --oneline -20` or GitHub Branches page) | `01_github_branches.png` | ⬜ Paste here |
-| 2 | **GitHub Actions — Successful Run** (Actions → Android CI → green check on `main` or this branch) | `02_github_actions.png` | ⬜ Paste here |
-| 3 | **Android Studio — Project Structure** (Project pane showing `data/local`, `data/remote`, `ui/*`) | `03_project_structure.png` | ⬜ Paste here |
-| 4 | **App — Login / Register** | `04_auth.png` | ⬜ Paste here |
-| 5 | **App — Dashboard / Recent Items** | `05_dashboard.png` | ⬜ Paste here |
-| 6 | **App — Report Lost** (form + category/location) | `06_report_lost.png` | ⬜ Paste here |
-| 7 | **App — Report Found + Photo/Map step** | `07_report_found_photo_map.png` | ⬜ Paste here |
-| 8 | **App — Search & Filters** (keyword + category/campus/date) | `08_search_filters.png` | ⬜ Paste here |
-| 9 | **App — Item Details + Claim** | `09_item_details.png` | ⬜ Paste here |
-| 10 | **App — My Reports / Offline indicator** | `10_my_reports.png` | ⬜ Paste here |
-| 11 | **API — Swagger/OpenAPI or `GET /api/items` 200** (`http://localhost:5000/openapi/v1.json` or `GET /api/items` via Postman/`wget`) | `11_api_items.png` | ⬜ Paste here |
-| 12 | **Tests — 22 Passed** (`dotnet test` output) | `12_tests_passed.png` | ⬜ Paste here |
+| 1 | **GitHub — Branches** (Default `main`, Recent `docs/readme-technical-report` ✓, `feature/report-photos-connect`, `feature/report-screens`, `fix/sso-cancelled`, `feature/lost-found-api` + Other branches) | `01_github_branches.png` | ✅ Added |
+| 2 | **GitHub Actions — Android CI runs** (4× red `Fixed bugs & deployment` / `Fix ci/cd fail` on `feature/fix-backtou-bugs`, then 9× green including `Merge pull request #20`, `#19`, `Add GitHub Actions CI`, `Enhance Android CI workflow`) | `02_github_actions.png` | ✅ Added |
 
 ### Embedded Screenshots
 
-<!-- Paste images → I will save them; these links will then render -->
-
 ![GitHub Branches](docs/screenshots/01_github_branches.png)
-*Fig 1 — Branching model: `main` + `feature/*` / `fix/*` / `docs/*`.*
+*Fig 1 — Branching model on GitHub: `main` (Default), Recent `docs/readme-technical-report` (this branch, 6 min ago) plus `feature/report-photos-connect`, `feature/report-screens`, `fix/sso-cancelled`, `feature/lost-found-api`. Other branches show `origin/feature/*` and `origin/gapfix/add-users-firebase` — mirrors `git branch -a`.*
 
 ![GitHub Actions](docs/screenshots/02_github_actions.png)
-*Fig 2 — Android CI passing on push/PR to `main` (`.github/workflows/android-ci.yml:10`).*
-
-![Project Structure](docs/screenshots/03_project_structure.png)
-*Fig 3 — Layered Android project: `data/local` (Room), `data/remote` (Retrofit), `ui/*`.*
-
-![Auth](docs/screenshots/04_auth.png)
-*Fig 4 — Authentication (Firebase + `POST /api/auth/login`).*
-
-![Dashboard](docs/screenshots/05_dashboard.png)
-*Fig 5 — Dashboard with recent items from `GET /api/items`.*
-
-![Report Lost](docs/screenshots/06_report_lost.png)
-*Fig 6 — Report Lost flow: `ui/report/` → `CreateItemRequest` Type=LOST.*
-
-![Report Found + Photo/Map](docs/screenshots/07_report_found_photo_map.png)
-*Fig 7 — Report Found: photos + map + `safeCollectionLocation` (feature `report-photos-connect`).*
-
-![Search & Filters](docs/screenshots/08_search_filters.png)
-*Fig 8 — Search with category/campus/date filters and sorting.*
-
-![Item Details](docs/screenshots/09_item_details.png)
-*Fig 9 — Item details with images, location, and claim action.*
-
-![My Reports](docs/screenshots/10_my_reports.png)
-*Fig 10 — My Reports with offline/synced status from `AppDatabase`.*
-
-![API Items](docs/screenshots/11_api_items.png)
-*Fig 11 — `BackToU.Api` returning `200` on `GET /api/items` (13 seeded items).*
-
-![Tests Passed](docs/screenshots/12_tests_passed.png)
-*Fig 12 — `BackToU.Api.Tests` — 22 tests passed (InMemory).*
+*Fig 2 — GitHub Actions `Android CI` history: early red failures on `feature/fix-backtou-bugs` (`#14`–`#11`) followed by green passes (`#10`–`#2`) including `Merge pull request #20`/`#19` and `Add/Enhance Android CI workflow` on `github_CI/CL` — validates `.github/workflows/android-ci.yml:10` (`assembleDebug` + `testDebugUnitTest`).*
 
 ---
 
