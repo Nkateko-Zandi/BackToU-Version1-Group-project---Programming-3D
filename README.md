@@ -202,7 +202,7 @@ main (protected, default)
 1. Branch from `main`: `git checkout -b feature/<scope>`.
 2. Push with `git push -u origin feature/<scope>`.
 3. Open PR against `main` (template via GitHub UI).
-4. CI must pass (see §3.3) + peer review.
+4. CI must pass (see 3.3) + peer review.
 5. Squash or merge-commit, then delete branch. Observed: merge-commits retained (e.g. `f0cf946 Merge PR #19`).
 
 ### 3.3 GitHub Actions — Android CI
