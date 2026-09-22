@@ -18,6 +18,7 @@ import com.emerispretoria.backtou.util.ViewModelFactory
 import com.google.android.material.snackbar.Snackbar
 import com.emerispretoria.backtou.data.remote.dto.CategoryDto
 import com.emerispretoria.backtou.data.remote.dto.ItemDto
+import androidx.core.content.ContextCompat
 
 /**
  * Member 3 - Allows users to browse, search and filter
@@ -436,40 +437,39 @@ class SearchFragment : Fragment() {
      */
     private fun updateStatusSelection() {
 
-        val blue =
-            android.graphics.Color.parseColor("#2964D0")
+        val context = requireContext()
 
-        val white =
-            android.graphics.Color.WHITE
+        val selectedBackground = ContextCompat.getColor(context, R.color.backtou_primary)
+        val selectedText = ContextCompat.getColor(context, R.color.backtou_on_primary)
 
-        val black =
-            android.graphics.Color.BLACK
+        val unselectedBackground = ContextCompat.getColor(context, R.color.backtou_surface)
+        val unselectedText = ContextCompat.getColor(context, R.color.backtou_on_surface)
 
         // Reset all three options
-        binding.tvStatusAll.setBackgroundColor(white)
-        binding.tvStatusLost.setBackgroundColor(white)
-        binding.tvStatusFound.setBackgroundColor(white)
+        binding.tvStatusAll.setBackgroundColor(unselectedBackground)
+        binding.tvStatusLost.setBackgroundColor(unselectedBackground)
+        binding.tvStatusFound.setBackgroundColor(unselectedBackground)
 
-        binding.tvStatusAll.setTextColor(black)
-        binding.tvStatusLost.setTextColor(black)
-        binding.tvStatusFound.setTextColor(black)
+        binding.tvStatusAll.setTextColor(unselectedText)
+        binding.tvStatusLost.setTextColor(unselectedText)
+        binding.tvStatusFound.setTextColor(unselectedText)
 
         // Highlight the selected option
         when (selectedType) {
 
             null -> {
-                binding.tvStatusAll.setBackgroundColor(blue)
-                binding.tvStatusAll.setTextColor(white)
+                binding.tvStatusAll.setBackgroundColor(selectedBackground)
+                binding.tvStatusAll.setTextColor(selectedText)
             }
 
             "LOST" -> {
-                binding.tvStatusLost.setBackgroundColor(blue)
-                binding.tvStatusLost.setTextColor(white)
+                binding.tvStatusLost.setBackgroundColor(selectedBackground)
+                binding.tvStatusLost.setTextColor(selectedText)
             }
 
             "FOUND" -> {
-                binding.tvStatusFound.setBackgroundColor(blue)
-                binding.tvStatusFound.setTextColor(white)
+                binding.tvStatusFound.setBackgroundColor(selectedBackground)
+                binding.tvStatusFound.setTextColor(selectedText)
             }
         }
     }

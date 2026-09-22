@@ -35,6 +35,12 @@ android {
             keyAlias = "androiddebugkey"
             keyPassword = "android"
         }
+        create("release") {
+            storeFile = file("release.keystore")
+            storePassword ="BackToU@123"
+            keyAlias = "backtou_release"
+            keyPassword = "BackToU@123"
+        }
     }
 
     buildTypes {
@@ -48,6 +54,7 @@ android {
         }
         release {
             isMinifyEnabled = false
+            signingConfig = signingConfigs.getByName("release")
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
@@ -55,7 +62,7 @@ android {
             buildConfigField(
                 "String",
                 "API_BASE_URL",
-                "${project.findProperty("BACKTOU_API_BASE_URL_RELEASE") ?: "\"https://backtou-api.azurewebsites.net/\""}"
+                "${project.findProperty("BACKTOU_API_BASE_URL_RELEASE") ?: "\"https://backtou-api-hxhfbrdve5bjdtg4.southafricanorth-01.azurewebsites.net/\""}"
             )
         }
     }
