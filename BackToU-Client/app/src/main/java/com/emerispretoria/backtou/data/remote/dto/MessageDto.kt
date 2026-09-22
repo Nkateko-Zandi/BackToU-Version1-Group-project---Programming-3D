@@ -2,6 +2,7 @@ package com.emerispretoria.backtou.data.remote.dto
 
 import com.google.gson.annotations.SerializedName
 
+//classes Adopted from Square Inc (2026).
 data class MessageDto(
     @SerializedName("id") val id: Int,
     @SerializedName("chatId") val chatId: Int,
@@ -15,3 +16,6 @@ data class SendMessageRequest(
     @SerializedName("chatId") val chatId: Int,
     @SerializedName("content") val content: String
 )
+/**
+Square Inc., 2026. OkHttp. Available at: https://square.github.io/okhttp/ (Accessed: 22 September 2026).
+ */

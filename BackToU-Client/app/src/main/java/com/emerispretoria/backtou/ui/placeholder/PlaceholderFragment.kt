@@ -8,12 +8,8 @@ import androidx.fragment.app.Fragment
 import com.emerispretoria.backtou.databinding.FragmentPlaceholderBinding
 
 /**
- * Stand-in destination for the four bottom-navigation tabs owned by
- * Member 2 (Report) and Member 3 (Home, Search, Chat). Its only job is to
- * keep the bottom navigation - and therefore the whole app - running on a
- * device while those screens are being built; each member replaces their
- * destination's fragment class in `res/navigation/nav_graph.xml` once
- * their screen is ready, no other file needs to change.
+ * Stand-in destination for the four bottom-navigation
+ * Class adopted from Android Developers (s.a.)
  */
 class PlaceholderFragment : Fragment() {
 
@@ -47,3 +43,6 @@ class PlaceholderFragment : Fragment() {
         private const val ARG_DESCRIPTION = "screenDescription"
     }
 }
+/**
+ * Android Developers (s.a.) Navigate between destinations. Available at: https://developer.android.com/guide/navigation/navigate (Accessed: 19 September 2026).
+ */

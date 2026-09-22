@@ -3,6 +3,7 @@ using BackToU.Api.Models;
 
 namespace BackToU.Api.Data
 {
+    //Class adopted from Microsoft (2026)
     public class AppDbContext : DbContext
     {
         public AppDbContext(DbContextOptions<AppDbContext> options) : base(options) { }
@@ -76,3 +77,5 @@ namespace BackToU.Api.Data
         }
     }
 }
+
+//Microsoft., 2026. Entity Framework Core. Available at: https://learn.microsoft.com/en-us/ef/core/ (Accessed: 20 September 2026).

@@ -3,10 +3,8 @@ package com.emerispretoria.backtou.data.remote.dto
 import com.google.gson.annotations.SerializedName
 
 /**
- * Mirrors the `Items` table. Defined here as part of the shared API
- * contract (this member owns `data/remote`); Member 2 (create/report) and
- * Member 3 (browse/search/recovery) are the ones actually calling the
- * `/api/items*` endpoints day to day.
+ * Mirrors the `Items` table.
+ * //classes Adopted from Square Inc (2026).
  */
 data class ItemDto(
     @SerializedName("id") val id: Int,
@@ -38,3 +36,6 @@ data class CreateItemRequest(
 fun String.toAbsoluteImageUrl(): String =
     if (this.startsWith("http")) this
     else com.emerispretoria.backtou.BuildConfig.API_BASE_URL.trimEnd('/') + this
+/**
+Square Inc., 2026. OkHttp. Available at: https://square.github.io/okhttp/ (Accessed: 22 September 2026).
+ */

@@ -13,6 +13,7 @@ namespace BackToU.Api.Controllers
     [Authorize]
     public class UsersController : ControllerBase
     {
+        //Microsoft (2026)
         private readonly AppDbContext _db;
         private readonly ILogger<UsersController> _logger;
 
@@ -21,7 +22,7 @@ namespace BackToU.Api.Controllers
             _db = db;
             _logger = logger;
         }
-
+        //Microsoft (2026)
         public sealed record UpdateProfileRequest(string FullName, string? PhoneNumber, int? CampusId);
         public sealed record UpdateSettingsRequest(
             bool NotificationsEnabled, bool LostItemAlerts, bool MatchAlerts,
@@ -31,6 +32,7 @@ namespace BackToU.Api.Controllers
             int.Parse(User.FindFirstValue(JwtRegisteredClaimNames.Sub)
                 ?? throw new UnauthorizedAccessException("Token has no sub claim."));
 
+        //Method adopted from Google (2026)
         [HttpGet("me")]
         public async Task<IActionResult> GetMe()
         {
@@ -56,7 +58,7 @@ namespace BackToU.Api.Controllers
 
             return Ok(ToUserDto(user));
         }
-
+        //Method adopted from Google (2026)
         [HttpGet("settings")]
         public async Task<IActionResult> GetSettings()
         {
@@ -76,7 +78,7 @@ namespace BackToU.Api.Controllers
 
             return Ok(ToSettingsDto(settings, biometricEnabled));
         }
-
+        //Method adopted from Google (2026)
         [HttpPut("settings")]
         public async Task<IActionResult> UpdateSettings([FromBody] UpdateSettingsRequest request)
         {
@@ -104,6 +106,7 @@ namespace BackToU.Api.Controllers
             return Ok(ToSettingsDto(settings, biometricEnabled));
         }
 
+        //Microsoft (2026)
         private static object ToUserDto(User user) => new
         {
             id = user.Id,
@@ -118,7 +121,7 @@ namespace BackToU.Api.Controllers
             createdAt = user.CreatedAt.ToString("o"),
             updatedAt = user.UpdatedAt.ToString("o")
         };
-
+        //Microsoft (2026)
         private static object ToSettingsDto(UserSettings settings, bool biometricEnabled) => new
         {
             biometricEnabled,
@@ -130,3 +133,7 @@ namespace BackToU.Api.Controllers
         };
     }
 }
+
+//references
+//Google., 2026. Verify ID Tokens using the Firebase Admin SDK. Available at: https://firebase.google.com/docs/auth/admin/verify-id-tokens (Accessed: 22 September 2026).
+//Microsoft., 2026. JWT bearer authentication in ASP.NET Core. Available at: https://learn.microsoft.com/en-us/aspnet/core/security/authentication/jwt-authn (Accessed: 22 September 2026).

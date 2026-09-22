@@ -10,10 +10,8 @@ import com.emerispretoria.backtou.util.Resource
 import java.io.IOException
 
 /**
- * Backs the Profile screen: fetches the signed-in user from
- * `GET /api/users/me`, caches it in Room, and falls back to that cache
- * when the network call fails (e.g. no connectivity) so Profile still
- * shows something instead of an empty error screen.
+ * Backs the Profile screen:
+ * Class adopted from Android Developers (2026)
  */
 class UserRepository(
     private val apiService: ApiService,
@@ -44,6 +42,7 @@ class UserRepository(
         }
     }
 
+//Android Developers (2026)
     suspend fun updateProfile(
         fullName: String,
         phoneNumber: String?,
@@ -73,6 +72,7 @@ class UserRepository(
         }
     }
 
+    //Android Developers (2026)
     private suspend fun fallbackToCache(userId: Int?, errorMessage: String): Resource<UserEntity> {
         val cached = userId?.let { userDao.getUserOnce(it) }
         return if (cached != null) {
@@ -83,7 +83,11 @@ class UserRepository(
         }
     }
 
+    //Android Developers (2026)
     companion object {
         private const val TAG = "UserRepository"
     }
 }
+/** Reference
+ * Android Developers., 2026. Guide to app architecture. Available at: https://developer.android.com/topic/architecture (Accessed: 19 September 2026).
+ */

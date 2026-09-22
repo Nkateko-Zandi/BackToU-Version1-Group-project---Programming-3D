@@ -11,9 +11,6 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();
 builder.Services.AddOpenApi();
-builder.Services.AddSwaggerGen();
-
-
 
 // Database
 builder.Services.AddDbContext<AppDbContext>(options =>
@@ -88,20 +85,6 @@ using (var scope = app.Services.CreateScope())
 }
 
 app.MapOpenApi();
-
-Directory.CreateDirectory(Path.Combine(app.Environment.ContentRootPath, "wwwroot"));
-
-app.UseStaticFiles(new StaticFileOptions
-{
-<<<<<<< Updated upstream
-    app.UseSwagger();
-    app.UseSwaggerUI();
-}
-=======
-    FileProvider = new Microsoft.Extensions.FileProviders.PhysicalFileProvider(
-        Path.Combine(app.Environment.ContentRootPath, "wwwroot"))
-});
->>>>>>> Stashed changes
 
 Directory.CreateDirectory(Path.Combine(app.Environment.ContentRootPath, "wwwroot"));
 
