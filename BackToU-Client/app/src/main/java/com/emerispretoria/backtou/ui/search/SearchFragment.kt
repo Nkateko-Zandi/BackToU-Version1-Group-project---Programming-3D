@@ -22,7 +22,7 @@ import androidx.core.content.ContextCompat
 
 /**
  * Member 3 - Allows users to browse, search and filter
- * lost and found items.
+ * lost and found items - line 26 - 548 adapted from android.developer, 2026  .
  */
 class SearchFragment : Fragment() {
 
@@ -102,7 +102,7 @@ class SearchFragment : Fragment() {
     }
 
     /**
-     * Connects the Search screen to ItemRepository.
+     * Connects the Search screen to ItemRepository. adapted from android.developer, 2026
      */
     private fun setupViewModel() {
 
@@ -125,7 +125,7 @@ class SearchFragment : Fragment() {
     }
 
     /**
-     * Sets up the RecyclerView used to display search results.
+     * Sets up the RecyclerView used to display search results. adapted from android.developer, 2026
      */
     private fun setupRecyclerView() {
 
@@ -151,7 +151,7 @@ class SearchFragment : Fragment() {
     }
 
     /**
-     * Sets up the buttons and filter controls.
+     * Sets up the buttons and filter controls. adapted from android.developer, 2026
      */
     private fun setupClickListeners() {
 
@@ -203,7 +203,7 @@ class SearchFragment : Fragment() {
             clearFilters()
         }
     }
-
+/*Adapted from android.developer, 2026*/
     private fun showSortDialog() {
         val options = arrayOf(
             "All","Newest first","Oldest first","Name A-Z"
@@ -238,6 +238,7 @@ class SearchFragment : Fragment() {
                 }
             }.show()
     }
+    /*Sorts items - adapted from android.developer, 2026*/
     private fun sortItems(
         items: List<ItemDto>
     ): List<ItemDto> {
@@ -253,9 +254,8 @@ class SearchFragment : Fragment() {
             }
             else -> items
         }
-
     }
-
+//    adapted from android.developer, 2026
     private fun showDatePicker() {
         val calendar = java.util.Calendar.getInstance()
         val year = calendar.get(java.util.Calendar.YEAR)
@@ -277,7 +277,7 @@ class SearchFragment : Fragment() {
             year,month,day
         ).show()
     }
-
+//adapted from android.developer, 2026
     private fun showCampusDialog() {
         if (campuses.isEmpty()) {
             Snackbar.make(
@@ -314,7 +314,7 @@ class SearchFragment : Fragment() {
             }
             .show()
     }
-
+//adapted from android.developer, 2026. Shows a list of categories
     private fun showCategoryDialog() {
 
         if (categories.isEmpty()) {
@@ -358,7 +358,7 @@ class SearchFragment : Fragment() {
             .show()
     }
     /**
-     * Sends the current search criteria to the ViewModel.
+     * Sends the current search criteria to the ViewModel. adapted from android.developer, 2026
      */
     private fun applyFilters() {
 
@@ -381,7 +381,7 @@ class SearchFragment : Fragment() {
     }
 
     /**
-     * Observes results returned by the Search API.
+     * Observes results returned by the Search API. adapted from android.developer, 2026
      */
     private fun observeSearchResults() {
 
@@ -434,7 +434,7 @@ class SearchFragment : Fragment() {
     /**
      * Changes the appearance of All, Lost and Found
      * depending on the currently selected type.
-     */
+    adapted from android.developer, 2026*/
     private fun updateStatusSelection() {
 
         val context = requireContext()
@@ -499,7 +499,7 @@ class SearchFragment : Fragment() {
     }
     /**
      * Resets all Search filters to their default values.
-     */
+    adapted from android.developer, 2026*/
     private fun clearFilters() {
 
         // Clear keyword
@@ -540,9 +540,18 @@ class SearchFragment : Fragment() {
 
     /**
      * Clears View Binding when the Fragment view is destroyed.
-     */
+    adapted from android.developer, 2026*/
     override fun onDestroyView() {
         super.onDestroyView()
         _binding = null
     }
 }
+/* Reference List
+Android.developer, 2026. Fragments. [online] Available at: https://developer.android.com/guide/fragments [Accessed 18 September 2026]
+Android.developer, 2026. ViewModel overview. [online] Available at: https://developer.android.com/topic/libraries/architecture/viewmodel [Accessed 17 September 2026]
+Android.developer, 2026. Create dynamic lists with RecyclerView. [online] Available at: https://developer.android.com/develop/ui/views/layout/recyclerview [Accessed 18 September 2026]
+Android.developer, 2026. View binding. [online] Available at: https://developer.android.com/topic/libraries/view-binding [Accessed 16 September 2026]
+Android.developer, 2026. Navigation. [online] Available at: https://developer.android.com/guide/navigation [Accessed 18 September 2026]
+Android.developer, 2026. DatePickerDialog. [online] Available at: https://developer.android.com/reference/android/app/DatePickerDialog [Accessed 17 September 2026]
+
+* */

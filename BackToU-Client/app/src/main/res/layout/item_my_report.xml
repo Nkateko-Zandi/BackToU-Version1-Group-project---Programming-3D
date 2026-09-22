@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-
+<!--line 3 -109 adapted from android.developer,2026; github, 2025; geeksforgeeks, 2025   -->
 <com.google.android.material.card.MaterialCardView
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -18,7 +18,7 @@
         android:layout_width="match_parent"
         android:layout_height="100dp">
 
-        <!-- Item image -->
+        <!-- Item image - adapted from android.developer,2026; github, 2025; geeksforgeeks, 2025 -->
         <ImageView
             android:id="@+id/imgReportItem"
             android:layout_width="82dp"
@@ -30,7 +30,7 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 
-        <!-- Item name -->
+        <!-- Item name - adapted from android.developer,2026; github, 2025; geeksforgeeks, 2025 -->
         <TextView
             android:id="@+id/tvReportItemName"
             android:layout_width="0dp"
@@ -45,7 +45,7 @@
             app:layout_constraintStart_toEndOf="@id/imgReportItem"
             app:layout_constraintTop_toTopOf="parent" />
 
-        <!-- Location -->
+        <!-- Location - adapted from android.developer,2026; github, 2025; geeksforgeeks, 2025 -->
         <TextView
             android:id="@+id/tvReportLocation"
             android:layout_width="0dp"
@@ -107,3 +107,9 @@
     </androidx.constraintlayout.widget.ConstraintLayout>
 
 </com.google.android.material.card.MaterialCardView>
+<!-- Reference list
+- Android.developer, 2026. ConstraintLayout. [online] Available at: https://developer.android.com/develop/ui/views/layout/constraint-layout [Accessed 19 September 2026]
+- Android.developer, 2026. Material Components for Android Cards. [online] Available at: https://developer.android.com/design/ui/mobile/guides/components/material-overview [Accessed 19 September 2026]
+- Geeksforgeeks, 2025. Android ui layouts. [online] Available at:https://www.geeksforgeeks.org/android/android-ui-layouts/ [Accessed 19 September 2026]
+- GitHub, 2025. Cards. [online] Available at: https://github.com/material-components/material-components-android/blob/master/docs/components/Card.md [Accessed 19 September 2026]
+-->

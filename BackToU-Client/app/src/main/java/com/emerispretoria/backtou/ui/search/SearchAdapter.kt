@@ -11,7 +11,7 @@ import com.emerispretoria.backtou.databinding.ItemSearchResultBinding
 
 /**
  * Member 3 - Displays lost and found items in the Search results.
- */
+ line 15 - 96 adapted from android.developer, 2026; Github, (s.a)*/
 class SearchAdapter(
     private val onItemClick: (ItemDto) -> Unit
 ) : RecyclerView.Adapter<SearchAdapter.SearchViewHolder>() {
@@ -47,7 +47,7 @@ class SearchAdapter(
     }
 
     override fun getItemCount(): Int = items.size
-
+    // adapted from android.developer, 2026 :
     inner class SearchViewHolder(
         private val binding: ItemSearchResultBinding
     ) : RecyclerView.ViewHolder(binding.root) {
@@ -63,7 +63,7 @@ class SearchAdapter(
             binding.tvSearchItemInfo.text =
                 "${formatType(item.type)} • ${item.dateReported}"
 
-            // Display the first image uploaded with the report
+            // Display the first image uploaded with the report - adapted from Github, (s.a):
             val imageUrl = item.images.firstOrNull()?.toAbsoluteImageUrl()
 
             if (imageUrl != null) {
@@ -84,7 +84,7 @@ class SearchAdapter(
                 onItemClick(item)
             }
         }
-
+//Returns lowercase when uppercase - adapted from android.developer, 2026; Github, (s.a):
         private fun formatType(type: String): String {
             return when (type.uppercase()) {
                 "LOST" -> "Lost"
@@ -94,3 +94,8 @@ class SearchAdapter(
         }
     }
 }
+/* Reference List
+Android.developer, 2026. Create dynamic lists with RecyclerView -https://developer.android.com/develop/ui/views/layout/recyclerview [Accessed 17 September 2026]
+Android.developer, 2026. View binding - https://developer.android.com/topic/libraries/view-binding [Accessed 19 September 2026]
+GitHub, 2026. Glide - https://github.com/bumptech/glide [Accessed 18 September 2026]
+* */

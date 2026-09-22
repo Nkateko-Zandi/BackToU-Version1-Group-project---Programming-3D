@@ -8,8 +8,7 @@ import com.emerispretoria.backtou.data.remote.dto.ItemDto
 import com.emerispretoria.backtou.data.repository.ItemRepository
 import com.emerispretoria.backtou.util.Resource
 import kotlinx.coroutines.launch
-
-//Class Adopted from Android Developers (s.a.)
+/*line 12 - 23 adapted from android.developer, 2026:*/
 class HomeViewModel (
     private val itemRepository: ItemRepository
 ) : ViewModel() {
@@ -23,6 +22,8 @@ class HomeViewModel (
         viewModelScope.launch { _recentItemsState.value = itemRepository.getRecentItems() }
     }
 }
-/**
- * Android Developers (s.a.) Navigate between destinations. Available at: https://developer.android.com/guide/navigation/navigate (Accessed: 19 September 2026). Android Developers (n.d.) Bottom navigation. Available at: https://developer.android.com/develop/ui/views/components/bottom-navigation-view (Accessed: 22 September 2026).
- */
+/*Reference List
+Android.developer, 2026. ViewModel overview- https://developer.android.com/topic/libraries/architecture/viewmodel [Accessed 17 September 2026]
+Android.developer, 2026. Extend LiveData - https://developer.android.com/topic/libraries/architecture/livedata [Accessed 17 September 2026]
+Android.developer, 2026. Kotlin coroutines on Android - https://developer.android.com/kotlin/coroutines [Accessed 17 September 2026]
+* */
