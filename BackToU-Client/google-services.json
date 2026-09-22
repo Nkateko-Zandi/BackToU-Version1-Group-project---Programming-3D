@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "612507918919",
+    "project_id": "backtou-e7a3c",
+    "storage_bucket": "backtou-e7a3c.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:612507918919:android:0f9fd9d76c277708124762",
+        "android_client_info": {
+          "package_name": "com.emerispretoria.backtou"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "612507918919-1p6j37cq1bqlaftvs8rk25gq9dbk3pod.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.emerispretoria.backtou",
+            "certificate_hash": "d2bb9e1fde67c0af93e51fadd415a50b8cb8f55b"
+          }
+        },
+        {
+          "client_id": "612507918919-rmrsck8l53qp2tq4t0sd8sjvh2nvmrnp.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAgBwNyar1X0pyNRxSYX1NZED6UJen7G9A"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "612507918919-rmrsck8l53qp2tq4t0sd8sjvh2nvmrnp.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
