@@ -5,10 +5,8 @@ import androidx.room.PrimaryKey
 import com.google.gson.annotations.SerializedName
 
 /**
- * Local cache of the signed-in user's profile row, mirroring the `Users`
- * table from the Part 1 data model. Populated from `GET /api/users/me`
- * after login and read back whenever the device is offline so Profile can
- * still render something meaningful.
+ * Local cache of the signed-in user's profile row.
+ * class adopted from Android Developers (s.a.)
  */
 @Entity(tableName = "users")
 data class UserEntity(
@@ -25,3 +23,6 @@ data class UserEntity(
     val createdAt: String,
     val updatedAt: String
 )
+/**
+ * Android Developers (s.a.) Defining data using Room entities. Available at: https://developer.android.com/training/data-storage/room/defining-data (Accessed: 19 September 2026).
+ */

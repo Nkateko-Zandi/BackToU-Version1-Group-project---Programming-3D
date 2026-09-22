@@ -13,13 +13,7 @@ import com.emerispretoria.backtou.data.local.entity.MessageEntity
 import com.emerispretoria.backtou.data.local.entity.NotificationEntity
 import kotlinx.coroutines.flow.Flow
 
-/**
- * Basic read/write access for the remaining Part 1 data-model tables
- * (matches, claims, chats, messages, device tokens, notifications).
- * Grouped together because, unlike Users/Settings/Items, no screen in this
- * member's scope drives them yet - they exist so Member 2/3 have a ready
- * local cache instead of each defining their own ad-hoc DAO.
- */
+//Interface Adopted from Android Developers (s.a.)
 @Dao
 interface SupportDao {
 
@@ -59,3 +53,6 @@ interface SupportDao {
     @Query("UPDATE notifications SET isRead = 1 WHERE id = :notificationId")
     suspend fun markNotificationRead(notificationId: Int)
 }
+/** References
+ * Android Developers (s.a.) Access data using Room DAOs. Available at: https://developer.android.com/training/data-storage/room/accessing-data (Accessed: 19 September 2026).
+ */

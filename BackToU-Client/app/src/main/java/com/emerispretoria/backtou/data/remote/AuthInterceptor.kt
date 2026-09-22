@@ -5,10 +5,8 @@ import okhttp3.Interceptor
 import okhttp3.Response
 
 /**
- * Attaches the signed-in user's session token (see [SessionManager]) to
- * every outgoing API request as a bearer token, so the ASP.NET Core API
- * can identify who is calling without each repository having to remember
- * to add the header itself.
+ * Attaches the signed-in user's session token
+ * class Adopted from Square Inc (2026).
  */
 class AuthInterceptor(private val sessionManager: SessionManager) : Interceptor {
 
@@ -27,3 +25,6 @@ class AuthInterceptor(private val sessionManager: SessionManager) : Interceptor 
         return chain.proceed(request)
     }
 }
+/**
+Square Inc., 2026. OkHttp. Available at: https://square.github.io/okhttp/ (Accessed: 22 September 2026).
+ */

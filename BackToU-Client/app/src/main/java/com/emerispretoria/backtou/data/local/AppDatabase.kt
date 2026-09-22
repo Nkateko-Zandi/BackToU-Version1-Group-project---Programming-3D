@@ -26,16 +26,8 @@ import com.emerispretoria.backtou.data.local.entity.UserEntity
 import com.emerispretoria.backtou.util.AppLogger
 
 /**
- * The prototype's offline/local database (Room over SQLite), matching the
- * data model defined in the Part 1 planning & design document. This is the
- * mobile-side schema described there: the server owns the canonical copy
- * in MSSQL via the REST API, and this database is both an offline cache
- * for read screens and a staging area for actions made while offline
- * (per the assignment's "Offline mode with Sync" requirement).
- *
- * Single Room database, single source of truth for local persistence -
- * every member's DAO lives here rather than each screen opening its own
- * database instance.
+ * The prototype's offline/local database (Room over SQLite)
+ * Adopted from Android Developers (s.a.)
  */
 @Database(
     entities = [
@@ -88,3 +80,6 @@ abstract class AppDatabase : RoomDatabase() {
             ).build()
     }
 }
+/** References
+ * Android Developers (s.a.) Save data in a local database using Room. Available at: https://developer.android.com/training/data-storage/room (Accessed: 19 September 2026).
+ */

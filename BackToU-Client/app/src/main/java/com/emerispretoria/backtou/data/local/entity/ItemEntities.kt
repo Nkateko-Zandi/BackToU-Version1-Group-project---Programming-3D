@@ -7,14 +7,8 @@ import androidx.room.PrimaryKey
 
 /**
  * Local cache/offline-draft tables backing the "Items" (lost + found
- * reports) part of the Part 1 data model. These tables are set up here as
- * part of Member 1's database task; the screens that read and write them
- * (report forms, browse/search, recovery flow) belong to Member 2 / Member 3.
- *
- * [ItemEntity.localId] is an auto-generated local row id used before a
- * report has been synced to the server (offline creation); [ItemEntity.id]
- * holds the server-assigned id once `POST /api/sync/items` /
- * `POST /api/items` confirms it, and is null until then.
+ * reports)
+ * Class adopted from Android Developers (s.a.)
  */
 @Entity(
     tableName = "items",
@@ -76,3 +70,6 @@ data class ItemImageEntity(
     val imageUrl: String,
     val uploadedAt: String
 )
+/** References
+ * Android Developers (s.a.) Defining data using Room entities. Available at: https://developer.android.com/training/data-storage/room/defining-data (Accessed: 19 September 2026).
+ */

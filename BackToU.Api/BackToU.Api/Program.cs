@@ -1,9 +1,9 @@
+using Microsoft.EntityFrameworkCore;
 using BackToU.Api.Data;
 using BackToU.Api.Models;
 using FirebaseAdmin;
 using Google.Apis.Auth.OAuth2;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
-using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using System.Text;
 
@@ -11,36 +11,37 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();
 builder.Services.AddOpenApi();
-builder.Services.AddSwaggerGen();
 
 // Database
 builder.Services.AddDbContext<AppDbContext>(options =>
-    options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+    options.UseSqlServer(
+        builder.Configuration.GetConnectionString("DefaultConnection"),
+        sqlOptions => sqlOptions.EnableRetryOnFailure()));
 
 // Firebase Admin SDK - verifies ID tokens issued to the Android client by
 // the same Firebase project (see google-services.json on the client side).
 if (FirebaseApp.DefaultInstance is null)
 {
-    var credentialsPath = builder.Configuration["Firebase:CredentialsPath"]
-        ?? throw new InvalidOperationException("Firebase:CredentialsPath is not configured.");
+    var credentialsJson = builder.Configuration["Firebase:CredentialsJson"];
+    GoogleCredential credential;
 
-    FirebaseApp.Create(new AppOptions
+    if (!string.IsNullOrWhiteSpace(credentialsJson))
     {
-        Credential = GoogleCredential.FromFile(credentialsPath)
-    });
+        // Production (Azure): credentials come from an App Setting, no file on disk.
+        credential = GoogleCredential.FromJson(credentialsJson);
+    }
+    else
+    {
+        // Local dev: falls back to the file path from appsettings.Development.json.
+        var credentialsPath = builder.Configuration["Firebase:CredentialsPath"]
+            ?? throw new InvalidOperationException("Firebase:CredentialsPath or Firebase:CredentialsJson must be configured.");
+        credential = GoogleCredential.FromFile(credentialsPath);
+    }
+
+    FirebaseApp.Create(new AppOptions { Credential = credential });
 }
 
-// CORS for Android app
-builder.Services.AddCors(options =>
-{
-    options.AddPolicy("AllowAll", policy =>
-    {
-        policy.AllowAnyOrigin()
-              .AllowAnyMethod()
-              .AllowAnyHeader();
-    });
-});
-
+// JWT Bearer authentication - validates the session tokens AuthController issues
 var jwtKey = builder.Configuration["Jwt:Key"]
     ?? throw new InvalidOperationException("Jwt:Key is not configured.");
 
@@ -62,6 +63,17 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
 
 builder.Services.AddAuthorization();
 
+// CORS for Android app
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("AllowAll", policy =>
+    {
+        policy.AllowAnyOrigin()
+              .AllowAnyMethod()
+              .AllowAnyHeader();
+    });
+});
+
 var app = builder.Build();
 
 // Auto-create database and seed dropdown data
@@ -72,11 +84,7 @@ using (var scope = app.Services.CreateScope())
     SeedData.Seed(db);
 }
 
-if (app.Environment.IsDevelopment())
-{
-    app.UseSwagger();
-    app.UseSwaggerUI();
-}
+app.MapOpenApi();
 
 Directory.CreateDirectory(Path.Combine(app.Environment.ContentRootPath, "wwwroot"));
 

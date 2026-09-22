@@ -11,14 +11,8 @@ import com.emerispretoria.backtou.util.Resource
 import kotlinx.coroutines.launch
 
 /**
- * Drives [LoginActivity] and [CreateAccountActivity]. Google/Firebase
- * sign-in itself happens in the Activity (it needs an Activity context for
- * the sign-in intent); everything else - password login, registration -
- * goes straight through [AuthRepository].
- *
- * [registerState] is deliberately separate from [loginState]: creating an
- * account does not sign the user in (see [AuthRepository.registerWithPassword]),
- * so it can't share the same `Resource<UserEntity>` result type.
+ * Class Adopted from Android DevelopersA (s.a.) & Android DevelopersB (s.a.),
+ * Drives [LoginActivity] and [CreateAccountActivity].
  */
 class AuthViewModel(private val authRepository: AuthRepository) : ViewModel() {
 
@@ -28,6 +22,7 @@ class AuthViewModel(private val authRepository: AuthRepository) : ViewModel() {
     private val _registerState = MutableLiveData<Resource<Unit>>()
     val registerState: LiveData<Resource<Unit>> = _registerState
 
+    //DevelopersA (s.a.)
     fun completeLogin(idToken: String, fullName: String?, email: String?) {
         _loginState.value = Resource.Loading
         viewModelScope.launch {
@@ -35,14 +30,14 @@ class AuthViewModel(private val authRepository: AuthRepository) : ViewModel() {
             _loginState.value = authRepository.loginWithGoogle(idToken, fullName, email)
         }
     }
-
+    //Android DevelopersB (s.a.)
     fun loginWithPassword(email: String, password: String) {
         _loginState.value = Resource.Loading
         viewModelScope.launch {
             _loginState.value = authRepository.loginWithPassword(email, password)
         }
     }
-
+    //Android DevelopersB (s.a.)
     fun register(fullName: String, email: String, password: String) {
         _registerState.value = Resource.Loading
         viewModelScope.launch {
@@ -52,7 +47,12 @@ class AuthViewModel(private val authRepository: AuthRepository) : ViewModel() {
 
     fun isAlreadyLoggedIn(): Boolean = authRepository.isLoggedIn()
 
+    //Android DevelopersA (s.a.)
     companion object {
         private const val TAG = "AuthViewModel"
     }
 }
+/** References
+ * Android DevelopersA (s.a.) ViewModel overview. Available at: https://developer.android.com/topic/libraries/architecture/viewmodel (Accessed: 18 September 2026).
+ * Android DevelopersB (s.a.) LiveData overview. Available at: https://developer.android.com/topic/libraries/architecture/livedata (Accessed: 18 September 2026). JetBrains (n.d.) Coroutines guide. Kotlin documentation. Available at: https://kotlinlang.org/docs/coroutines-guide.html (Accessed: 22 September 2026).
+ */

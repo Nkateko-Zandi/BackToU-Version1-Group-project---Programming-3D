@@ -2,6 +2,7 @@
 
 namespace BackToU.Api.Models
 {
+    //Method adopted from Microsoft (2026)
     public class User
     {
         [Key]
@@ -34,3 +35,5 @@ namespace BackToU.Api.Models
         public DateTime UpdatedAt { get; set; } = DateTime.UtcNow;
     }
 }
+
+//c Entity Framework Core — Creating and configuring a model. Available at: https://learn.microsoft.com/en-us/ef/core/modeling/ (Accessed: 20 September 2026).

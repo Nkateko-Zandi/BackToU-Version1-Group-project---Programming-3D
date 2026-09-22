@@ -1,10 +1,8 @@
 package com.emerispretoria.backtou.util
 
 /**
- * Pure, Android-free input validation used by the auth/profile/settings
- * screens. Kept dependency-free (no Context, no Android APIs) so it is
- * trivial to unit test on the JVM and reusable from any screen in the app,
- * including ones other members add later (report forms, chat, etc.).
+ * Pure, Android-free input validation
+ * Class adopted from JetBrains., 2026.
  */
 object Validators {
 
@@ -35,3 +33,6 @@ object Validators {
 
     fun isNotBlank(value: String): Boolean = value.isNotBlank()
 }
+/**
+ * JetBrains., 2026. kotlin.text.Regex. Kotlin Standard Library. Available at: https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.text/-regex/ (Accessed: 19 September 2026).
+ */

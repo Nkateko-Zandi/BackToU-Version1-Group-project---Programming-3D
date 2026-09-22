@@ -9,11 +9,7 @@ import com.emerispretoria.backtou.data.local.entity.CategoryEntity
 import com.emerispretoria.backtou.data.local.entity.LocationEntity
 import kotlinx.coroutines.flow.Flow
 
-/**
- * DAO for the small, mostly-static lookup tables (campuses, locations,
- * categories) shared by Profile (campus picker) and the report/search
- * screens other members build.
- */
+//Interface Adopted from Android Developers (s.a.)
 @Dao
 interface ReferenceDao {
 
@@ -35,3 +31,6 @@ interface ReferenceDao {
     @Query("SELECT * FROM categories ORDER BY name ASC")
     fun observeCategories(): Flow<List<CategoryEntity>>
 }
+/** References
+ * Android Developers (s.a.) Access data using Room DAOs. Available at: https://developer.android.com/training/data-storage/room/accessing-data (Accessed: 19 September 2026).
+ */

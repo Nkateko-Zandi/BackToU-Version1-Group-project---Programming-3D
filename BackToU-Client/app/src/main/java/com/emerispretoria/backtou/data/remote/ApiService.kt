@@ -27,18 +27,12 @@ import retrofit2.http.Query
 
 /**
  * Single Retrofit contract for the whole app, matching the "Endpoint
- * Specification" table in the Part 1 design document. It is defined once
- * here (Member 1 owns `data/remote`) so everyone calls the same typed
- * methods instead of each screen hand-rolling its own network calls.
- *
- * Sections marked "Member 2" / "Member 3" are endpoints this member does
- * not call from any screen in this scope, but are declared so the rest of
- * the team has a ready client the moment the ASP.NET Core API exposes
- * them - see the REST API Structural Plan in the Part 1 design doc.
+ * Specification" table in the Part 1 design document.
+ * interface Adopted from Square Inc (2026).
  */
 interface ApiService {
 
-    // ---- Auth / Profile / Settings (Member 1) ----
+    // Auth / Profile / Settings
 
     @POST("api/auth/login")
     suspend fun login(@Body request: LoginRequest): Response<LoginResponse>
@@ -60,7 +54,7 @@ interface ApiService {
     @PUT("api/users/settings")
     suspend fun updateSettings(@Body request: SettingsDto): Response<SettingsDto>
 
-    // ---- Lost/Found reporting (Member 2) ----
+    // Lost/Found reporting
 
     @GET("api/items/categories")
     suspend fun getCategories(): Response<List<com.emerispretoria.backtou.data.remote.dto.CategoryDto>>
@@ -90,7 +84,7 @@ interface ApiService {
     @POST("api/items/{id}/images")
     suspend fun uploadItemImage(@Path("id") itemId: Int,@Part file: MultipartBody.Part): Response<Unit>
 
-    // ---- Browse / search / recovery (Member 3) ----
+    // Browse / search / recovery
 
     @GET("api/items/search")
     suspend fun searchItems(
@@ -101,7 +95,7 @@ interface ApiService {
         @Query("date") date: String? = null
     ): Response<List<ItemDto>>
 
-    // ---- Messaging (shared) ----
+    // Messaging (shared)
 
     @GET("api/messages")
     suspend fun getMessages(@Query("chatId") chatId: Int): Response<List<MessageDto>>
@@ -109,7 +103,7 @@ interface ApiService {
     @POST("api/messages")
     suspend fun sendMessage(@Body request: SendMessageRequest): Response<MessageDto>
 
-    // ---- Notifications (shared) ----
+    // Notifications (shared)
 
     @GET("api/notifications")
     suspend fun getNotifications(): Response<List<NotificationDto>>
@@ -117,8 +111,11 @@ interface ApiService {
     @PUT("api/notifications/{id}/read")
     suspend fun markNotificationRead(@Path("id") id: Int): Response<Unit>
 
-    // ---- Offline sync (Member 1 database + Member 2 reporting) ----
+    // Offline sync
 
     @POST("api/sync/items")
     suspend fun syncOfflineItems(@Body request: SyncItemsRequest): Response<List<ItemDto>>
 }
+/** References
+ * Square Inc., 2026. Retrofit. Available at: https://square.github.io/retrofit/ (Accessed: 19 September 2026).
+ */

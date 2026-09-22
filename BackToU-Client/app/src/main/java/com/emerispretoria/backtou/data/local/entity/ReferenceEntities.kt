@@ -6,10 +6,7 @@ import androidx.room.Index
 import androidx.room.PrimaryKey
 
 /**
- * Small, mostly-static lookup tables from the Part 1 data model
- * (`Campuses`, `Locations`, `Categories`). Grouped in one file since each
- * is only a handful of fields; they back campus/category pickers used
- * across Profile, Settings and (later) the report-item screens.
+Class adopted from Android Developers (s.a.)
  */
 
 @Entity(tableName = "campuses")
@@ -47,3 +44,6 @@ data class CategoryEntity(
     val name: String,
     val iconKey: String?
 )
+/** References
+ * Android Developers (s.a.) Defining data using Room entities. Available at: https://developer.android.com/training/data-storage/room/defining-data (Accessed: 19 September 2026).
+ */

@@ -22,8 +22,8 @@ import com.google.android.material.snackbar.Snackbar
 
 /**
  * "Create the Settings screen" + "allow users to change and save user
- * preferences" (Member 1 scope). Backed by `GET/PUT /api/users/settings`
- * with an offline-safe save via [SettingsRepository].
+ * preferences"
+ * Class adopted from Android Developers (s.a.) & Android Developers (2026)
  */
 class SettingsFragment : Fragment() {
 
@@ -43,7 +43,7 @@ class SettingsFragment : Fragment() {
         _binding = FragmentSettingsBinding.inflate(inflater, container, false)
         return binding.root
     }
-
+    //Adopted from Android Developers (s.a.)
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         AppLogger.d(TAG, "SettingsFragment onViewCreated")
@@ -72,7 +72,7 @@ class SettingsFragment : Fragment() {
         observeViewModel()
         viewModel.loadSettings()
     }
-
+    //Adopted from Android Developers (s.a.)
     private fun observeViewModel() {
         viewModel.settingsState.observe(viewLifecycleOwner) { resource ->
             when (resource) {
@@ -109,7 +109,7 @@ class SettingsFragment : Fragment() {
             }
         }
     }
-
+    //Adopted from Android Developers (2026)
     private fun applyToUi(settings: SettingsEntity) {
         binding.switchBiometric.isChecked = settings.biometricEnabled
         binding.switchNotifications.isChecked = settings.notificationsEnabled
@@ -122,7 +122,7 @@ class SettingsFragment : Fragment() {
             themeCodes.indexOf(settings.theme).coerceAtLeast(0)
         )
     }
-
+    //Adopted from Android Developers (s.a.)
     private fun saveCurrentSelections() {
         AppLogger.d(TAG, "Save settings tapped")
         viewModel.saveSettings(
@@ -134,7 +134,7 @@ class SettingsFragment : Fragment() {
             theme = themeCodes[binding.spinnerTheme.selectedItemPosition]
         )
     }
-
+    //Adopted from Android Developers (2026)
     private fun applyThemeChoice(theme: String) {
         val mode = when (theme) {
             "LIGHT" -> AppCompatDelegate.MODE_NIGHT_NO
@@ -143,7 +143,7 @@ class SettingsFragment : Fragment() {
         }
         AppCompatDelegate.setDefaultNightMode(mode)
     }
-
+    //Adopted from Android Developers (s.a.)
     private fun checkBiometricHardware() {
         val hasBiometricHardware = requireContext().packageManager
             .hasSystemFeature(PackageManager.FEATURE_FINGERPRINT)
@@ -153,7 +153,7 @@ class SettingsFragment : Fragment() {
             AppLogger.i(TAG, "Device has no biometric hardware - biometric toggle disabled")
         }
     }
-
+    //Adopted from Android Developers (s.a.)
     private fun showMessage(message: String) {
         Snackbar.make(binding.root, message, Snackbar.LENGTH_LONG).show()
     }
@@ -167,3 +167,7 @@ class SettingsFragment : Fragment() {
         private const val TAG = "SettingsFragment"
     }
 }
+/**
+ * Android Developers (s.a.) ViewModel overview. Available at: https://developer.android.com/topic/libraries/architecture/viewmodel (Accessed: 19 September 2026).
+ * Android Developers (2026) LiveData overview. Available at: https://developer.android.com/topic/libraries/architecture/livedata (Accessed: 19 September 2026).
+ */

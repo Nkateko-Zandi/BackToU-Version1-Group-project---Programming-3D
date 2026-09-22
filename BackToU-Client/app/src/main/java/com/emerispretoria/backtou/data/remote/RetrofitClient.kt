@@ -10,10 +10,8 @@ import retrofit2.converter.gson.GsonConverterFactory
 import java.util.concurrent.TimeUnit
 
 /**
- * Builds the single [ApiService] instance used across the app. The base
- * URL comes from [BuildConfig.API_BASE_URL] (set per build type in
- * `app/build.gradle.kts`) so switching between "local ASP.NET Core dev
- * server" and "deployed cloud API" never requires touching source code.
+ * Builds the single [ApiService] instance used across the app.
+ * Object adopted from Square Inc (2026)
  */
 object RetrofitClient {
 
@@ -49,3 +47,6 @@ object RetrofitClient {
             .create(ApiService::class.java)
     }
 }
+/** References
+Square Inc., 2026. Retrofit. Available at: https://square.github.io/retrofit/ (Accessed: 22 September 2026).
+ */

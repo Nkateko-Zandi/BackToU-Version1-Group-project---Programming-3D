@@ -4,9 +4,8 @@ import androidx.room.Entity
 import androidx.room.PrimaryKey
 
 /**
- * Local cache tables for messaging (`Chats`, `ChatParticipant`, `Messages`
- * in the Part 1 data model). Set up here as part of the shared database;
- * the chat UI itself is a user-defined feature owned by another member.
+ * Local cache tables for messaging
+ * Class adopted from Android Developers (s.a.)
  */
 
 @Entity(tableName = "chats")
@@ -34,3 +33,6 @@ data class MessageEntity(
     val sentAt: String,
     val isRead: Boolean
 )
+/** References
+ * Android Developers (s.a.) Defining data using Room entities. Available at: https://developer.android.com/training/data-storage/room/defining-data (Accessed: 19 September 2026).
+ */

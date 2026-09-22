@@ -5,10 +5,7 @@ import androidx.room.PrimaryKey
 
 /**
  * Local cache tables for `DeviceTokens` (push notification registration)
- * and `Notifications` from the Part 1 data model. Notifications are read
- * through here so the bell/notifications screen works offline; the FCM
- * wiring itself (POE-phase push notifications) registers tokens into
- * [DeviceTokenEntity] once implemented.
+ * Class adopted from Android Developers (s.a.)
  */
 
 @Entity(tableName = "device_tokens")
@@ -33,3 +30,6 @@ data class NotificationEntity(
     val isRead: Boolean,
     val createdAt: String
 )
+/** References
+ * Android Developers (s.a.) Defining data using Room entities. Available at: https://developer.android.com/training/data-storage/room/defining-data (Accessed: 19 September 2026).
+ */
